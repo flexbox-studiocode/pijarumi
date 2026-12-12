@@ -588,3 +588,112 @@ footer { color: #71637f; }
 .sound-button { width: 44px; height: 44px; flex: 0 0 auto; }
 #question-counter { color: #71637f; font-size: .875rem; white-space: nowrap; }
 @media(max-width:650px) { .hero-art .lumi-large { width: 130px; height: 130px; margin-left: -18px; } }
+
+/* Flexbox edition: a useful next step and one clear route through the unit. */
+.page-heading .eyebrow { color: #756285; letter-spacing: 1.2px; }
+.page-heading h1 { font-size: clamp(32px,3.1vw,46px); line-height: 1.16; letter-spacing: -1.9px; }
+.page-heading p { color: #70617e; }
+.hero { min-height: 290px; border-radius: 24px; background: #322441; }
+.hero-copy { padding: 30px 0 30px 30px; }
+.hero h2 { font-size: clamp(29px,2.6vw,38px); margin: 19px 0 11px; line-height: 1.2; }
+.hero p { margin: 0 0 17px; font-size: 1rem; }
+.hero .pill { padding: 0; border: 0; background: none; letter-spacing: 1.3px; font-size: .75rem; color: #d5c2e9; }
+.lesson-facts { display: flex; gap: 7px; margin-bottom: 22px; }
+.lesson-facts span { padding: 5px 9px; border: 1px solid #ffffff26; border-radius: 7px; color: #e2d6ed; font-size: .75rem; }
+.hero .primary { min-width: 158px; border-radius: 12px; }
+.hero-caption { font-size: .75rem; line-height: 1.6; }
+.hero-art .hello-bubble { display: none; }
+.hero-art .lumi-large { width: 220px; height: 220px; max-width: none; }
+.journey-heading { margin-top: 29px; }
+.journey-heading h2 { font-size: 23px; }
+.unit { border-radius: 22px; }
+.unit-header { padding: 23px; background: #f0eaf8; }
+.unit-header .unit-progress { display: none; }
+.unit-header h3 { margin-bottom: 5px; font-size: 18px; }
+.unit-icon { width: 48px; height: 48px; background: #e4d8f2; border-radius: 15px; }
+.unit-overview { padding: 23px 23px 2px; }
+.unit-overview>div { display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: .8125rem; color: #70617e; margin-bottom: 12px; }
+.unit-overview strong { color: #56396f; font-weight: 600; }
+#unit-meter { display: block; appearance: none; width: 100%; height: 8px; border: 0; border-radius: 10px; overflow: hidden; background: #eee8f4; color: #875ac6; }
+#unit-meter::-webkit-progress-bar { background: #eee8f4; border-radius: 10px; }
+#unit-meter::-webkit-progress-value { background: #875ac6; border-radius: 10px; }
+#unit-meter::-moz-progress-bar { background: #875ac6; border-radius: 10px; }
+.lesson-path { padding: 22px; background: #fff; gap: 12px; }
+.lesson-row, .lesson-row:nth-child(n) { display: flex; position: relative; align-items: center; gap: 16px; width: 100%; transform: none; margin: 0; padding: 17px; border: 1px solid #e6dfed; border-radius: 16px; background: #fff; text-align: left; color: #453350; font: inherit; }
+.lesson-row:before { display: none; }
+.lesson-row.is-current { background: #faf7ff; border-color: #b99cd8; box-shadow: inset 3px 0 #875ac6; }
+.lesson-row:hover:not(.is-locked) { border-color: #9c7ac3; background: #f6f0fc; transform: translateY(-1px); }
+.lesson-row:active:not(.is-locked) { transform: translateY(1px); }
+.lesson-row.is-locked { background: #faf9fc; border-color: #ebe5ef; }
+.lesson-node { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 15px; box-shadow: none; flex: 0 0 auto; background: #8053bf; color: #fff; }
+.lesson-node:not(.locked):hover, .lesson-node:hover { transform: none; }
+.lesson-node.locked { background: #eee9f3; color: #8b7998; font-size: 20px; }
+.lesson-node.completed { background: #e0edcb; color: #49672f; font-size: 23px; }
+.lesson-node .ui-icon { width: 24px; height: 24px; }
+.lesson-label { display: block; flex: 1; min-width: 0; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.lesson-label .lesson-kicker { display: block; margin-bottom: 5px; font-size: .75rem; line-height: 1.5; color: #79618e; }
+.lesson-label strong { display: block; margin: 0 0 4px; color: #42304e; font-size: 1rem; line-height: 1.45; }
+.lesson-label small { font-size: .8125rem; color: #776584; line-height: 1.5; }
+.lesson-row.is-locked .lesson-label strong { color: #7b6d85; }
+.lesson-state { font-size: .75rem; font-weight: 600; border-radius: 7px; padding: 6px 8px; color: #7149a2; background: #eee5f8; flex: 0 0 auto; }
+.is-completed .lesson-state { color: #4c6a33; background: #edf5e3; }
+.is-locked .lesson-state { color: #82728d; background: #eeeaf3; }
+.unit-footer>span, .word-card .eyebrow>span, .welcome-sparks { display: none; }
+.unit-footer { border-top: 1px solid #eee8f4; padding: 18px; }
+.auth-intro h1 { font-size: clamp(38px,4vw,58px); line-height: 1.14; letter-spacing: -2.5px; }
+.auth-panel-tag { display: inline-block; color: #dfd1eb; font-size: .75rem; }
+.auth-features i { color: #d1e7a5; }
+.auth-gated #auth-content { border-radius: 22px; box-shadow: 0 12px 40px #36214507; }
+.auth-gated #auth-content h2 { letter-spacing: -1.1px; }
+.auth-gated .login-install { padding: 13px 15px; border: 1px solid #ddd3e9; border-radius: 16px; background: #f0edf6; margin: 0; }
+.auth-gated .login-install-icon { display: none; }
+.auth-gated .login-install { grid-template-columns: minmax(0,1fr) auto; }
+.login-install .secondary { grid-column: 2; background: #fff; border-radius: 10px; }
+.footer-divider { display: inline-block; width: 1px; height: 12px; background: #d9cfdf; }
+footer { padding-top: 32px; font-size: .75rem; gap: 12px; }
+footer strong { color: #72508d; font-family: 'Plus Jakarta Sans',sans-serif; letter-spacing: -.5px; }
+@media(max-width:1000px) and (min-width:651px) { .auth-panel-tag { display: none; } .lesson-path { padding: 20px; } }
+@media(max-width:650px) {
+  .auth-gated #auth-dialog, .auth-gated #auth-dialog:not([open]) { background: #f8f6fb; }
+  .auth-gated .auth-intro { padding: 25px 23px 2px; }
+  .auth-panel-top { justify-content: space-between; }
+  .auth-panel-tag { display: block; background: #eee7f7; color: #77558f; border: 0; font-size: .6875rem; padding: 7px 10px; }
+  .auth-mobile-caption { order: 2; padding: 0; line-height: 1.6; font-size: .875rem; }
+  .auth-gated .login-install { margin: 21px 0 0; padding: 13px; border-radius: 15px; background: #edf3e4; border-color: #dce5ce; }
+  .login-install strong { color: #4d633b; }
+  .login-install .secondary { color: #516a3c; border-color: #cfddbf; font-size: .75rem; }
+  .auth-gated #auth-content { margin-top: 15px; padding: 26px 22px 16px; }
+  .auth-gated #auth-content h2 { font-size: 27px; }
+  .page-heading { margin-bottom: 22px; }
+  .page-heading h1 { font-size: 32px; letter-spacing: -1.5px; }
+  .page-heading p { font-size: .875rem; }
+  .hero { min-height: 268px; border-radius: 22px; }
+  .hero-copy { padding: 23px 0 24px 22px; min-width: 0; }
+  .hero .pill { font-size: .625rem; letter-spacing: 1.1px; }
+  .hero h2 { font-size: 26px; margin-top: 18px; }
+  .hero p { font-size: .875rem; line-height: 1.6; }
+  .hero-art { width: 30%; min-width: 95px; }
+  .hero-art .lumi-large { width: 135px; height: 135px; margin-left: -18px; }
+  .hero .primary { min-width: 135px; }
+  .lesson-facts { gap: 6px; margin-bottom: 20px; }
+  .lesson-facts span { padding: 4px 7px; font-size: .6875rem; }
+  .quick-stats { margin-top: 14px; }
+  .quick-stats>div { padding: 13px 9px; background: transparent; border-color: #e6dfed; }
+  .journey-heading h2 { font-size: 22px; }
+  .journey-heading p { font-size: .8125rem; }
+  .unit-header { padding: 20px 17px; flex-wrap: nowrap; }
+  .unit-header>div { min-width: 0; }
+  .unit-header h3 { font-size: 17px; }
+  .unit-header p { font-size: .8125rem; }
+  .unit-overview { padding: 19px 17px 2px; }
+  .unit-overview>div { font-size: .75rem; gap: 8px; }
+  .lesson-path { padding: 17px 13px 19px; gap: 10px; }
+  .lesson-row { padding: 14px 12px; gap: 12px; border-radius: 14px; }
+  .lesson-node { width: 44px; height: 46px; border-radius: 13px; }
+  .lesson-label .lesson-kicker { font-size: .6875rem; }
+  .lesson-label strong { font-size: .9375rem; }
+  .lesson-label small { font-size: .75rem; }
+  .lesson-state { display: none; }
+  .unit-footer { font-size: .75rem!important; }
+}
+@media(max-width:360px) { .auth-panel-tag { display: none; } .hero-art { min-width: 75px; } .hero-art .lumi-large { width: 117px; height: 117px; margin-left: -20px; } .hero h2 { font-size: 23px; } .hero-copy { padding-left: 18px; } .unit-overview>div { flex-wrap: wrap; gap: 5px; } }

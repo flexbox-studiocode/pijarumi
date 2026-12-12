@@ -48,7 +48,18 @@ function render(){
   $('#goal-message').textContent=daily>=30?'Pijarmu menyala hari ini!':'Sedikit, tapi konsisten.';
   $('#unit-progress').textContent=`${state.completed.length} / ${lessons.length}`;
   $('#continue-button').innerHTML=state.completed.length===lessons.length?'Latihan lagi':state.completed.length?'Lanjut belajar':'Mulai belajar';
-  $('#lesson-path').innerHTML=lessons.map((l,i)=>{const done=state.completed.includes(i),unlocked=isUnlocked(i);return `<div class="lesson-row ${unlocked?'':'is-locked'}"><button class="lesson-node ${done?'completed':!unlocked?'locked':''}" data-lesson="${i}" aria-label="${l.title}${done?', sudah selesai':!unlocked?', terkunci':''}" aria-disabled="${!unlocked}">${done?'✓':unlocked?`<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-${['chat','person','learn','level','book'][i]}"/></svg>`:'▣'}</button><div class="lesson-label"><strong>${l.title}</strong><small class="${unlocked&&!done?'start-tag':''}">${done?'SELESAI • LATIHAN LAGI':unlocked?'MULAI DI SINI':l.subtitle}</small></div></div>`;}).join('');
+  const nextLesson=lessons.find((_,i)=>!state.completed.includes(i))||lessons[0];
+  $('#next-lesson-title').textContent=nextLesson.title;
+  $('#next-lesson-description').textContent=nextLesson.subtitle;
+  $('#unit-meter').value=state.completed.length;
+  $('#unit-meter').textContent=state.completed.length+' dari '+lessons.length;
+  $('#journey-status').textContent=state.completed.length+' dari '+lessons.length+' pelajaran selesai';
+  $('#lesson-path').innerHTML=lessons.map((l,i)=>{
+    const done=state.completed.includes(i),unlocked=isUnlocked(i);
+    const status=done?'Selesai · Latihan lagi':unlocked?'Siap dipelajari':'Selesaikan pelajaran sebelumnya';
+    const icon=done?'✓':unlocked?'<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-'+['chat','person','learn','level','book'][i]+'"/></svg>':'<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-lock"/></svg>';
+    return '<button type="button" class="lesson-row '+(done?'is-completed':!unlocked?'is-locked':'is-current')+'" data-lesson="'+i+'" aria-label="'+l.title+', '+status+'" aria-disabled="'+!unlocked+'"><span class="lesson-node '+(done?'completed':!unlocked?'locked':'')+'" aria-hidden="true">'+icon+'</span><span class="lesson-label"><span class="lesson-kicker">Pelajaran '+(i+1)+' · '+l.questions.length+' soal</span><strong>'+l.title+'</strong><small>'+l.subtitle+'</small></span><span class="lesson-state">'+(done?'Selesai':unlocked?'Mulai':'Terkunci')+'</span></button>';
+  }).join('');
   $('#week').replaceChildren();const monday=new Date();monday.setDate(monday.getDate()-((monday.getDay()+6)%7));['S','S','R','K','J','S','M'].forEach((label,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const el=document.createElement('div');el.className=`day ${key===todayKey()?'today':''} ${state.days[key]?'done':''}`;el.title=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});el.innerHTML=`${label}<i>${state.days[key]?'✓':'·'}</i>`;$('#week').append(el);});
   renderCollection();renderBadges();
 }

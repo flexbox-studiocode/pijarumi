@@ -50,3 +50,11 @@ The Auth settings endpoint confirms that email login is enabled, signup is enabl
 - Browser QA: login at 390 × 844 and 1440 × 960; checked 320px login width (document scroll width equals viewport width). Install help opens from login.
 - Dashboard and quiz appearance checked at 390px and desktop using an isolated local UI fixture with auth script omitted; the fixture is not included in production. Selecting Halo and checking the answer produced the correct feedback.
 - Authentication and cloud data flows were not exercised with a real account during this visual-only change. Existing automated auth/install/progress/PWA tests: 17 passed; syntax check and production build passed.
+
+## Flexbox UI refinement — 2026-12-12
+
+- Next-lesson hero follows learner progress. A native progress element and completion text show unit progress.
+- Each lesson is one keyboard-accessible button covering the whole card. Locked lessons expose aria-disabled; completed/current/locked cards have distinct labels and styles.
+- Browser QA on an isolated local UI fixture: opened the first lesson through its card, answered all five questions correctly, and confirmed 1/5 progress, 30 XP, next-lesson title, and the second card unlocking.
+- Login and dashboard checked at 390px, narrow 320px, and desktop 1440px. No horizontal overflow at 320px. Real login, email sending, and cloud sync were not re-run for this presentation change.
+- Syntax, build, and all 17 existing automated tests passed.
