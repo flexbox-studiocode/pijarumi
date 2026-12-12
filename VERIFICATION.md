@@ -58,3 +58,11 @@ The Auth settings endpoint confirms that email login is enabled, signup is enabl
 - Browser QA on an isolated local UI fixture: opened the first lesson through its card, answered all five questions correctly, and confirmed 1/5 progress, 30 XP, next-lesson title, and the second card unlocking.
 - Login and dashboard checked at 390px, narrow 320px, and desktop 1440px. No horizontal overflow at 320px. Real login, email sending, and cloud sync were not re-run for this presentation change.
 - Syntax, build, and all 17 existing automated tests passed.
+
+## Mobile library and learning games — 2026-12-12
+
+- Five-item mobile navigation and redesigned learning discovery cards. Added an 8-book, 24-page A1 library with original material, category/search controls, in-app reading, examples with speech buttons, adjustable text, and per-account device-local bookmarks/completion.
+- Added matching and sentence-building games with 5 topics each, retry feedback, topic switching, complete-round summaries, and a return-to-material action. Game completion counts are device-local per account and do not affect lesson XP.
+- Browser QA at 390px: library category filter, reader next/close/reopen (resumed page 2/3), explicit completion, persisted completion after reload, both game types through complete rounds with intentional mistakes/retries, topic changes, and game-to-book navigation. No browser console errors observed.
+- Verified reader/game/library widths at 320px without horizontal overflow; reviewed 1440px library layout. Speech control rendering was checked; device-specific voice/audio delivery was not verified. Production auth and cloud sync were not retested with a real login during this feature change.
+- Syntax check, production build, and all 23 tests passed. New tests cover matching integrity/retries, exact sentence order, content integrity, per-account reading isolation, and malformed saved state. All new assets are included in the deployment and service-worker v11 precache; existing PWA tests check every cached resource.

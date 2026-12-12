@@ -41,6 +41,19 @@ git push personal main
 - PWA dengan manifest, ikon, mode standalone, dan cache materi offline. Pengucapan mengikuti ketersediaan suara perangkat.
 - Tombol Pasang aplikasi tersedia sejak halaman login. Android memakai prompt instal saat browser mendukungnya; iPhone dan browser lain mendapat petunjuk pemasangan. Setelah login terverifikasi, Lumi menyambut dengan animasi yang bisa dilewati dan menghormati reduced motion.
 
+## Buku materi dan game
+
+Menu **Buku** memuat 8 buku saku A1 / 24 halaman: sapaan, perkenalan, warna, angka, makanan, kata ganti, to be, serta a/an dan bentuk jamak. Materi ditulis untuk Pijarumi. Tiap buku memiliki contoh, terjemahan, tips, pencarian/kategori, tombol pengucapan, dan pilihan memperbesar teks. Buku dibaca di aplikasi, bukan berkas PDF.
+
+Penanda halaman dan tanda selesai disimpan **per akun di perangkat ini**; belum disinkronkan lintas perangkat. Pengucapan bergantung pada suara Inggris yang tersedia di perangkat. Materi dan game masuk cache offline setelah pemuatan awal aplikasi berhasil.
+
+Menu **Main** berisi dua game tanpa batas waktu, masing-masing dengan 5 topik:
+
+- **Cocok Kata**: 4 pasangan Inggris–Indonesia; pilihan diacak, jawaban salah dapat dicoba lagi, hasil menampilkan jumlah percobaan.
+- **Susun Kalimat**: 3 kalimat per ronde; ketuk potongan kata, hapus atau susun ulang, periksa jawaban, lalu lanjut. Ada tautan kembali ke materi topik yang dipilih.
+
+Jumlah ronde selesai tersimpan per akun di perangkat. Game latihan bebas tidak menambah XP atau membuka urutan pelajaran; progres pelajaran dan sinkronisasi yang sudah ada tetap terpisah. Navigasi HP: Belajar, Buku, Main, Koleksi, Akun. Pencapaian tersedia lewat kartu target harian di beranda.
+
 ## Menjalankan di komputer
 
 Gunakan Node.js 24. Jalankan:
