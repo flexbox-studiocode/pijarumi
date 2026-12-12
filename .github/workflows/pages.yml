@@ -28,7 +28,7 @@ jobs:
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && (github.repository == 'adityanurarif9-ai/pijarumi' || vars.DEPLOY_PAGES == 'true')
     needs: build
     runs-on: ubuntu-latest
     permissions:

@@ -1,13 +1,36 @@
-# Pijarumi ✳
+# Pijarumi
 
-**A little practice. A brighter you.** Belajar bahasa Inggris bersama Lumi si kunang-kunang.
+Aplikasi belajar bahasa Inggris ciptaan **Flexbox**, bersama Lumi si kunang-kunang.
 
 [Buka aplikasi](https://adityanurarif9-ai.github.io/pijarumi/)
+
+## Repositori dan kontribusi
+
+- Repo utama: [flexbox-studiocode/pijarumi](https://github.com/flexbox-studiocode/pijarumi). Remote lokal: `origin`.
+- Repo pribadi kedua: [adityanurarif9-ai/pijarumi](https://github.com/adityanurarif9-ai/pijarumi). Remote lokal: `personal`.
+- Kedua repo memakai riwayat Git yang sama, termasuk commit awal Flexbox. Undangan kolaborator dikelola pemilik repo melalui GitHub.
+
+Untuk checkout baru:
+
+```sh
+git clone https://github.com/flexbox-studiocode/pijarumi.git
+cd pijarumi
+git remote add personal https://github.com/adityanurarif9-ai/pijarumi.git
+```
+
+Kerjakan perubahan dari repo utama, jalankan pemeriksaan, lalu sinkronkan commit yang sama ke kedua repo:
+
+```sh
+git push origin main
+git push personal main
+```
+
+`git push` biasa mengarah ke repo utama setelah branch melacak `origin/main`. Sinkronisasi repo pribadi dilakukan terpisah agar kegagalan salah satu remote terlihat jelas.
 
 ## Fitur
 
 - Halaman login muncul pertama sebelum ruang belajar. Sesi aktif langsung membuka ruang belajar; keluar akun kembali ke login.
-- Tampilan taman Lumi pada halaman sambutan, formulir yang lebih lega, kartu progres/pelajaran yang lebih jelas, dan navigasi sentuh untuk HP. Ilustrasi memakai SVG lokal agar tetap ringan dan tersedia offline.
+- Tampilan taman Lumi pada halaman sambutan, formulir yang lebih lega, kartu pelajaran yang bisa diketuk seluruhnya, bar progres unit, pelajaran berikutnya sesuai progres, dan navigasi sentuh untuk HP. Ilustrasi memakai SVG lokal agar tetap ringan dan tersedia offline.
 - Identitas Pijarumi memakai simbol kunang-kunang sederhana pada logo dan ikon aplikasi. Halaman login HP diringkas: logo, tombol pasang, lalu formulir berbahasa Indonesia.
 - 5 pelajaran / 25 soal: sapaan, perkenalan, warna, angka, makanan dan minuman.
 - Minimal 3 jawaban benar membuka pelajaran berikutnya. XP, target 30 XP harian, streak, koleksi kata, dan lencana.
@@ -67,7 +90,7 @@ Pengaturan ini diperlukan agar tautan verifikasi dan pemulihan kembali ke Pijaru
 
 ## Deployment
 
-GitHub Pages menggunakan workflow `.github/workflows/pages.yml`. Setiap push ke `main` menjalankan instalasi dependensi, pemeriksaan, tes, build, lalu deployment. Pull request hanya menjalankan verifikasi. Seluruh URL aset, manifest, dan service worker bersifat relatif agar bekerja di subpath `/pijarumi/`.
+GitHub Pages menggunakan workflow `.github/workflows/pages.yml`. Setiap push ke `main` menjalankan instalasi dependensi, pemeriksaan, tes, dan build di kedua repo. Hosting yang sudah aktif tetap diterbitkan dari repo pribadi. Pada repo utama, deployment Pages dapat diaktifkan pemilik dengan mengatur Pages ke GitHub Actions dan repository variable `DEPLOY_PAGES=true`. Pull request hanya menjalankan verifikasi. Seluruh URL aset, manifest, dan service worker bersifat relatif agar bekerja di subpath `/pijarumi/`.
 
 Tidak ada token rahasia yang diperlukan di workflow ini. Perubahan kode Auth memerlukan `npm run build` agar `cloud.bundle.js` dan ekspor `dist/` diperbarui.
 
