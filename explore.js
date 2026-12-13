@@ -118,5 +118,6 @@
     const next=window.pijarumi.getAccount();if(next===account)return;
     $('#reader-dialog').close();$('#game-dialog').close();account=next;saved=load();renderLibrary();
   });
+  window.addEventListener('pijarumi:content',renderLibrary);
   renderLibrary();
 })();

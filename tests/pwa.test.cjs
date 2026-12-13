@@ -17,7 +17,7 @@ test('manifest works under a GitHub Pages subpath and has real app icons',()=>{
   assert.ok(manifest.start_url.startsWith('./'));
   for(const size of [192,512]){
     const icon=manifest.icons.find(icon=>icon.sizes===`${size}x${size}`&&icon.purpose==='any');assert.ok(icon);
-    const png=fs.readFileSync(path.join(root,icon.src));assert.equal(png.readUInt32BE(16),size);assert.equal(png.readUInt32BE(20),size);
+    const png=fs.readFileSync(path.join(root,new URL(icon.src,'https://example.com/').pathname));assert.equal(png.readUInt32BE(16),size);assert.equal(png.readUInt32BE(20),size);
   }
   assert.ok(manifest.icons.some(icon=>icon.purpose==='maskable'));
 });

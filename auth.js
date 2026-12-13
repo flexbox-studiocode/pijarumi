@@ -94,7 +94,7 @@
         message('Jika emailmu terdaftar, tautan pemulihan akan dikirim. Periksa kotak masuk dan spam.');
       }else if(mode==='recovery'){
         const {error}=await client.auth.updateUser({password});if(error)throw error;
-        mode='login';updateAccess();renderAuth();window.pijarumi.notify('Kata sandi berhasil diperbarui.');
+        mode='login';updateAccess();renderAuth();window.dispatchEvent?.(new CustomEvent('pijarumi:auth'));window.pijarumi.notify('Kata sandi berhasil diperbarui.');
       }else if(mode==='signup'){
         signupInProgress=true;
         const result=await client.auth.signUp({email,password,options:{emailRedirectTo:emailRedirectTo}});
@@ -118,6 +118,7 @@
     if(changed){accountGeneration++;window.pijarumi.switchAccount(nextId,carry);}
     updateProfile();updateAccess();if(!user){closeWelcome();renderAuth();}
     if(user&&changed&&celebrate&&mode!=='recovery')showWelcome();
+    if(changed||!user||mode==='recovery')window.dispatchEvent?.(new CustomEvent('pijarumi:auth'));
     if(user)await sync();
   }
   async function logout(){
@@ -182,5 +183,6 @@
       },0);
     });
   }
+  window.pijarumiAuth={getClient:()=>client,getUser:()=>mode==='recovery'?null:user};
   renderAuth();updateProfile();updateAccess();
 })();

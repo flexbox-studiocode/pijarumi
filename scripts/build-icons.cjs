@@ -8,7 +8,7 @@ async function main() {
     await sharp(source).resize(size,size).png().toFile(path.join(root,'icons',name));
   }
   // Keep every meaningful mark inside the central safe zone of a maskable icon.
-  const inset = await sharp(source).resize(400,400).png().toBuffer();
-  await sharp({create:{width:512,height:512,channels:4,background:'#342550'}}).composite([{input:inset,left:56,top:56}]).png().toFile(path.join(root,'icons/maskable-512.png'));
+  const inset = await sharp(source).resize(440,440).png().toBuffer();
+  await sharp({create:{width:512,height:512,channels:4,background:'#352443'}}).composite([{input:inset,left:36,top:36}]).png().toFile(path.join(root,'icons/maskable-512.png'));
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

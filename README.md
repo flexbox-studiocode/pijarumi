@@ -54,6 +54,23 @@ Menu **Main** berisi dua game tanpa batas waktu, masing-masing dengan 5 topik:
 
 Jumlah ronde selesai tersimpan per akun di perangkat. Game latihan bebas tidak menambah XP atau membuka urutan pelajaran; progres pelajaran dan sinkronisasi yang sudah ada tetap terpisah. Navigasi HP: Belajar, Buku, Main, Koleksi, Akun. Pencapaian tersedia lewat kartu target harian di beranda.
 
+## Kelas dan ruang guru
+
+- Murid membuka **Kelas saya** dari beranda, mengisi nama dan kode 12 karakter dari guru, lalu menyetujui berbagi riwayat progres pelajaran. Bergabung membuat guru pemilik kelas dapat melihat riwayat pelajaran Pijarumi yang sudah ada dan perubahan yang tersinkron berikutnya.
+- **Keluar kelas** mencabut akses melalui keanggotaan itu. Jika murid masih mengikuti kelas lain milik guru yang sama, akses melalui kelas lain tetap berlaku.
+- Guru membuka **Ruang guru**, membuat kelas, membagikan kode, mengganti nama kelas, menutup/membuka pendaftaran, memuat progres, dan mengunduh CSV. Nama murid dipilih sendiri saat bergabung; daftar ini bukan verifikasi identitas sekolah.
+- Tab **Materi & soal** mengedit delapan buku dan lima paket soal yang sudah tersedia. Pratinjau lalu **Simpan & terbitkan** untuk memperbarui materi semua pengguna online. Revisi diperiksa server agar perubahan dari perangkat lain tidak tertimpa. Pembaruan soal menunggu kuis aktif ditutup.
+
+Peran admin disimpan di `pijarumi_admins`, hanya ditetapkan melalui akses backend tepercaya. Mengubah tampilan, localStorage, atau metadata profil tidak memberikan izin admin. Admin pertama memakai akun yang sudah dimiliki pemilik proyek; tidak ada kata sandi admin yang ditanam di kode. Guru lain membutuhkan akun terverifikasi sendiri dan penetapan peran oleh pemilik backend.
+
+Skema snapshot ada di [database/school.sql](database/school.sql), sudah diterapkan lewat migrasi Supabase. Jangan menjalankannya ulang di proyek yang sama. Skrip [database/test-school.sql](database/test-school.sql) memeriksa RLS, persetujuan kelas, batas antar guru, pencabutan akses, dan konflik revisi dalam transaksi yang seluruhnya di-rollback. Jangan mengubah rollback menjadi commit.
+
+Progres guru berasal dari riwayat latihan yang dilaporkan aplikasi, bukan penilaian ujian terverifikasi. Bacaan dan game yang masih tersimpan lokal belum masuk laporan guru. Kelas, penerbitan materi, dan laporan guru memerlukan internet; materi terbitan yang tervalidasi disimpan untuk bacaan offline. Data roster kelas tidak disimpan dalam cache offline.
+
+## Ikon aplikasi
+
+Logo kunang-kunang dipakai konsisten pada situs, favicon, ikon Android maskable, dan Apple touch icon. Ikon berversi membantu browser memuat gambar baru tanpa mengubah identitas PWA. Perangkat dapat mempertahankan ikon lama sementara; buka aplikasi online terlebih dahulu, lalu pasang ulang jika ikon belum diperbarui. Identitas/scope aplikasi tetap sama.
+
 ## Menjalankan di komputer
 
 Gunakan Node.js 24. Jalankan:
