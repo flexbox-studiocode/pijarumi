@@ -175,3 +175,70 @@ button, input, select, textarea { touch-action:manipulation; }
 @media(max-width:360px) { .workspace { padding-left:15px; padding-right:15px; } .hero-copy { padding-left:19px; } .hero-art { min-width:76px; } .hero h2 { font-size:24px; } .book-grid { gap:26px 13px; } .book-cover { height:157px; padding:15px 10px; } .book-cover>strong { font-size:23px; } .book-filters { gap:5px; } .book-filters button { padding:9px 10px; font-size:.6875rem; } .discover-card { padding:17px 12px; min-height:233px; } .discover-card strong { font-size:.875rem; } }
 @media(prefers-reduced-motion:reduce) { .lesson-row { transition:none; } }
 @media(max-width:650px) { .auth-gated .auth-intro { background:transparent; border-radius:0; } }
+
+/* One primary next step, with optional activities after the lesson route. */
+.page-heading h1 { font-size:34px; letter-spacing:-1.3px; line-height:1.25; }
+.page-heading p { max-width:560px; line-height:1.8; }
+.hero:after { display:none; }
+.hero .primary { min-width:190px; }
+.hero .pill { font-size:.75rem; letter-spacing:.6px; }
+.quick-stats { display:none; }
+.journey-heading { margin-top:27px; }
+.journey-heading .level-tag { display:none; }
+.unit-footer { display:none; }
+.discover-section { margin-top:30px; }
+.discover-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.discover-card { padding:20px; min-height:0; flex-direction:row; align-items:center; }
+.discover-art { display:none; }
+.discover-card small { display:none; }
+.discover-card strong { font-size:1rem; }
+.discover-card>span:last-child { gap:7px; }
+.mobile-goal { display:none!important; }
+.collection-link { display:flex; align-items:center; gap:20px; justify-content:space-between; margin-top:30px; padding:22px; border:1px solid #e3dbea; background:#fff; border-radius:16px; }
+.collection-link strong { font-size:.9375rem; color:#5b3e6d; }
+.collection-link p { font-size:.875rem; color:#7d678b; line-height:1.7; margin:7px 0 0; }
+.explore-heading h1 { font-size:35px; letter-spacing:-1.2px; }
+.book-details>span:not(.book-status) { color:#72607f; }
+@media(max-width:650px) {
+ .sidebar .desktop-collection { display:none; }
+ .sidebar .class-navigation { display:flex; }
+ .page-heading h1 { font-size:27px; margin-bottom:10px; letter-spacing:-.9px; }
+ .page-heading p { font-size:.9375rem; line-height:1.75; }
+ .page-heading { margin-bottom:21px; }
+ .hero { min-height:240px; }
+ .hero-copy { padding:24px 0 25px 22px; }
+ .hero .primary { min-width:0; font-size:.8125rem; padding:12px 14px; }
+ .hero h2 { font-size:26px; }
+ .hero-art { min-width:82px; }
+ .hero-art .lumi-large { width:120px; height:120px; }
+ .hero .pill { font-size:.625rem; }
+ .journey-heading h2 { font-size:21px; }
+ .journey-heading p { font-size:.875rem; line-height:1.7; max-width:280px; }
+ .unit-header { padding:18px 16px; }
+ .unit-header p { display:none; }
+ .unit-header h3 { font-size:17px; margin-bottom:0; }
+ .unit-overview>div>span { display:none; }
+ .lesson-label .lesson-kicker { font-size:.6875rem; }
+ .lesson-path { padding-top:18px; }
+ .discover-section .section-heading>span { display:none; }
+ .discover-grid { gap:11px; }
+ .discover-card { padding:19px 15px; border-radius:15px; min-height:112px; gap:0; }
+ .discover-card strong { font-size:1rem; }
+ .discover-card>span>span { font-size:.75rem; line-height:1.6; }
+ .school-entry .section-kicker { display:none; }
+ .school-entry { margin-top:20px; }
+ .school-entry strong { margin-top:0; }
+ .explore-heading h1 { font-size:30px; letter-spacing:-1px; }
+ .explore-heading>.section-kicker { display:none; }
+ .book-cover { height:154px; }
+ .book-details>strong { font-size:.9375rem; }
+ .game-cover { min-height:130px; }
+ .game-card-copy { padding:22px; }
+ .game-card-copy h2 { font-size:24px; }
+ .game-card-copy .section-kicker { font-size:.6875rem; letter-spacing:.4px; }
+ .collection-link { padding:20px; flex-direction:column; align-items:stretch; gap:16px; }
+ .collection-link .secondary { width:100%; }
+}
+@media(max-width:360px) { .hero-art { min-width:65px; } .hero-art .lumi-large { width:105px; height:105px; } .hero-copy { padding-left:18px; } .hero h2 { font-size:23px; } .hero .primary { font-size:.75rem; padding:12px; } .discover-card { padding:17px 12px; } }
+
+.achievement-link { text-align:center; margin-top:22px; }

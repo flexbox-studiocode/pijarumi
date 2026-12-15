@@ -83,3 +83,10 @@ The Auth settings endpoint confirms that email login is enabled, signup is enabl
 - Added finish.css as the final visual layer: consistent violet/sage palette, refined mobile controls and spacing, richer CSS book covers, calmer lesson cards, improved game cards, and a compact desktop sidebar. Preserved the firefly identity and existing functionality.
 - Reviewed home, library, and game pages at 390px in an isolated local visual fixture; library and game document width matched the 320px viewport without horizontal overflow. Reviewed login and corrected mobile intro background contrast. No real authentication or cloud data changes were tested in this visual-only task.
 - Production build and all 29 regression tests passed. New stylesheet is included in build/server whitelist and PWA v14 precache.
+
+## Clearer mobile navigation — 2026-12-15
+
+- Simplified page titles and primary action labels. Home now prioritizes the next lesson and lesson route; optional books, games, and classroom entry follow below. Removed redundant fact tiles from the visual layout.
+- Mobile navigation now uses Belajar, Buku, Game, Kelas, Akun. Word collection remains reachable from Books; achievements remain reachable from Home. Existing functions and permissions are unchanged.
+- Reviewed home at 390px and checked no horizontal overflow at 320px. Browser navigation verified Books → word collection and direct Class menu. UI-only fixture omitted real Auth/school clients; no live account/data mutations performed.
+- Syntax check, build, and 29 tests passed before final link-only addition. Updated PWA cache to v15.

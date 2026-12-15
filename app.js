@@ -49,7 +49,7 @@ function render(){
   $('#goal-circle').style.background=`conic-gradient(#a3ce67 ${Math.min(daily/30,1)*360}deg, #f0ebf7 0deg)`;
   $('#goal-message').textContent=daily>=30?'Pijarmu menyala hari ini!':'Sedikit, tapi konsisten.';
   $('#unit-progress').textContent=`${state.completed.length} / ${lessons.length}`;
-  $('#continue-button').innerHTML=state.completed.length===lessons.length?'Latihan lagi':state.completed.length?'Lanjut belajar':'Mulai belajar';
+  $('#continue-button').textContent=state.completed.length===lessons.length?'Ulangi pelajaran':state.completed.length?'Lanjutkan pelajaran':'Mulai pelajaran pertama';
   const nextLesson=lessons.find((_,i)=>!state.completed.includes(i))||lessons[0];
   $('#next-lesson-title').textContent=nextLesson.title;
   $('#next-lesson-description').textContent=nextLesson.subtitle;

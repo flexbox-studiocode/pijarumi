@@ -1,4 +1,4 @@
-const CACHE = 'pijarumi-shell-v14';
+const CACHE = 'pijarumi-shell-v15';
 const FILES = ['./','./index.html','./style.css','./refresh.css','./polish.css','./explore.css','./school.css','./finish.css','./school-core.js','./school.js','./learning-content.js','./play-core.js','./explore.js','./app.js','./pwa.js','./progress.js','./auth.js','./auth.css','./config.js','./cloud.bundle.js','./manifest.webmanifest','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('pijarumi-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
