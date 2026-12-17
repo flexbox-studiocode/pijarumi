@@ -18,5 +18,5 @@ Domain dan URL akhir dicatat setelah deployment benar-benar berhasil; panduan in
 - Alamat sementara: https://l51sthuqypfjehjz8k1jbvio.217.216.146.40.sslip.io/
 - VPS Murah #16419 mengarahkan domain sementara tersebut ke VPS; HTTPS valid, HTTP dialihkan ke HTTPS.
 - Build Docker dan 29 tes berhasil pada VPS. Halaman awal login serta berkas manifest, service worker, CSS, bundle, dan ikon memberi respons 200.
-- Domain khusus masih menunggu pilihan pemilik dan pengaturan DNS. Redirect Supabase untuk alamat baru belum ditambahkan; menunggu izin pemilik. Site URL backend bersama tetap milik Saku_Pintar.
+- Domain utama: https://pijarumi.flexbox.web.id/ - DNS A mengarah ke VPS, HTTPS valid, HTTP dialihkan ke HTTPS. Halaman login terlihat dari browser publik. Redirect Supabase untuk domain utama dan alamat sementara sudah ditambahkan dengan izin pemilik. Site URL backend bersama tetap milik Saku_Pintar.
 - Instalasi fisik di HP dan pengiriman email sungguhan belum diuji pada alamat hosting baru.

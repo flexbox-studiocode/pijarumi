@@ -2,7 +2,7 @@
 
 Aplikasi belajar bahasa Inggris ciptaan **Flexbox**, bersama Lumi si kunang-kunang.
 
-[Buka aplikasi](https://adityanurarif9-ai.github.io/pijarumi/)
+[Buka aplikasi](https://pijarumi.flexbox.web.id/)
 
 ## Repositori dan kontribusi
 
