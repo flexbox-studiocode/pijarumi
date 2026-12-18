@@ -104,6 +104,15 @@
     const paragraph=item.paragraphs[active.step],last=active.step===item.paragraphs.length-1;
     body.innerHTML='<div class="story-scene story-scene-'+active.step+'" aria-hidden="true"><span class="story-moon"></span><span class="story-hill"></span>'+mascots.render(active.step===0?'lumi':active.step===1?'nara':'bimo')+'</div><span class="section-kicker">CHAPTER '+(active.step+1)+'</span><p class="story-english" lang="en">'+escape(paragraph.en)+'</p><div class="dialogue-tools"><button type="button" class="adventure-voice" data-adventure-speak="'+escape(paragraph.en)+'">Dengarkan bagian ini</button><button type="button" class="adventure-voice" data-translation aria-pressed="'+translated+'">'+(translated?'Sembunyikan terjemahan':'Tampilkan terjemahan')+'</button></div><p class="story-translation"'+(translated?'':' hidden')+'>'+escape(paragraph.id)+'</p><details class="story-vocabulary"><summary>Kata bekal ceritamu</summary><dl>'+item.vocabulary.map(([en,id])=>'<div><dt lang="en">'+escape(en)+'</dt><dd>'+escape(id)+'</dd></div>').join('')+'</dl></details>'+(last?'<aside class="adventure-note"><strong>Untuk direnungkan</strong><p>'+escape(item.moral)+'</p></aside>':'');
   };
+  
+  let motionPreference='system';try{const stored=localStorage.getItem('pijarumi-motion');if(['reduce','full'].includes(stored))motionPreference=stored;}catch{}
+  const motionMedia=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function applyMotion(){const reduced=motionPreference==='reduce'||motionPreference==='system'&&motionMedia.matches;document.documentElement.dataset.pijarumiMotion=reduced?'reduce':'full';$('#adventure-motion').setAttribute('aria-pressed',String(reduced));$('#adventure-motion').textContent=reduced?'Aktifkan animasi':'Jeda animasi';}
+  $('#adventure-motion').addEventListener('click',()=>{motionPreference=document.documentElement.dataset.pijarumiMotion==='reduce'?'full':'reduce';try{localStorage.setItem('pijarumi-motion',motionPreference);}catch{}applyMotion();});
+  motionMedia.addEventListener('change',applyMotion);applyMotion();
+  const greetings=['Hai! Aku Lumi. Mau mulai dari satu materi pendek?','Kalau jawabanmu belum tepat, baca alasannya lalu coba lagi.','Dengarkan satu kalimat, lalu tirukan pelan-pelan.'];let greeting=0;
+  $('#adventure-home-mascot').innerHTML='<button type="button" id="adventure-greet" aria-label="Sapa Lumi, maskot Pijarumi">'+mascots.render('lumi')+'</button>';
+  $('#adventure-greet').addEventListener('click',event=>{window.pijarumi.notify(greetings[greeting++%greetings.length]);const el=event.currentTarget;el.classList.remove('is-waving');void el.offsetWidth;el.classList.add('is-waving');});
   // FEATURE_RENDERERS
   $('#adventure-cast').innerHTML=content.characters.map(c=>'<div class="cast-member">'+mascots.render(c.id)+'<strong>'+c.name+'</strong><small>'+c.role+'</small></div>').join('');
   level=content.levels[core.summary(state,content).current].id;show();
