@@ -389,6 +389,168 @@
           "why": "Yesterday memberi penanda waktu masa lalu."
         }
       ]
+    },
+    {
+      "id": "experiences",
+      "level": "explorer",
+      "title": "Pernahkah kamu?",
+      "goal": "Membicarakan pengalaman tanpa waktu lampau tertentu.",
+      "rule": "Present perfect memakai have/has + past participle: have seen, has visited. Untuk pengalaman, waktu terjadinya tidak disebutkan secara spesifik. Jika memakai yesterday, gunakan simple past.",
+      "examples": [
+        [
+          "I have seen a rainbow.",
+          "Aku pernah melihat pelangi."
+        ],
+        [
+          "Nara has visited the island.",
+          "Nara pernah mengunjungi pulau itu."
+        ],
+        [
+          "Have you ever made a kite?",
+          "Pernahkah kamu membuat layang-layang?"
+        ]
+      ],
+      "challenge": "Tulis pengalaman yang pernah kamu lakukan tanpa menyebut tanggal.",
+      "questions": [
+        {
+          "prompt": "Lengkapi: She ___ visited the lake.",
+          "options": [
+            "have",
+            "has",
+            "is"
+          ],
+          "answer": 1,
+          "why": "She memakai has pada present perfect."
+        },
+        {
+          "prompt": "Pilih kalimat yang tepat untuk waktu spesifik yesterday.",
+          "options": [
+            "I have gone there yesterday.",
+            "I go there yesterday.",
+            "I went there yesterday."
+          ],
+          "answer": 2,
+          "why": "Waktu lampau spesifik memakai simple past."
+        },
+        {
+          "prompt": "Have you ever ...? biasanya menanyakan ...",
+          "options": [
+            "Pengalaman",
+            "Jumlah benda",
+            "Warna"
+          ],
+          "answer": 0,
+          "why": "Ever dalam pertanyaan ini berarti pernah dalam hidupmu."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "level": "explorer",
+      "title": "Rencana di depan",
+      "goal": "Membahas niat dan prediksi.",
+      "rule": "Be going to + kata kerja dasar dapat menyatakan rencana yang sudah dipikirkan. Will sering dipakai untuk keputusan saat berbicara atau prediksi. Konteks menentukan pilihan; keduanya tidak selalu berlawanan.",
+      "examples": [
+        [
+          "We are going to plant a tree.",
+          "Kami berencana menanam pohon."
+        ],
+        [
+          "The bag is heavy. I will help you.",
+          "Tasnya berat. Aku akan membantumu."
+        ],
+        [
+          "I think it will rain.",
+          "Kurasa hujan akan turun."
+        ]
+      ],
+      "challenge": "Ceritakan rencana akhir pekan dan tawarkan bantuan spontan.",
+      "questions": [
+        {
+          "prompt": "Lengkapi: I am going to ___ a story.",
+          "options": [
+            "write",
+            "wrote",
+            "writing"
+          ],
+          "answer": 0,
+          "why": "Setelah going to gunakan kata kerja dasar write."
+        },
+        {
+          "prompt": "Teman menjatuhkan bukunya. Tawaran spontan yang cocok?",
+          "options": [
+            "I helped yesterday.",
+            "I will help you.",
+            "I have helped last week."
+          ],
+          "answer": 1,
+          "why": "Will cocok untuk keputusan membantu yang dibuat saat itu."
+        },
+        {
+          "prompt": "Pilih bentuk yang benar.",
+          "options": [
+            "We going to read.",
+            "We are going to reading.",
+            "We are going to read."
+          ],
+          "answer": 2,
+          "why": "Bentuk ini memerlukan are dan kata kerja dasar read."
+        }
+      ]
+    },
+    {
+      "id": "reasons",
+      "level": "explorer",
+      "title": "Karena, tetapi, jadi",
+      "goal": "Menghubungkan alasan dan akibat.",
+      "rule": "Because memperkenalkan alasan, so memperkenalkan akibat, dan although menunjukkan pertentangan. Dalam pola ini, hindari although ... but ... sekaligus; pilih although atau but.",
+      "examples": [
+        [
+          "We stayed inside because it rained.",
+          "Kami tetap di dalam karena hujan."
+        ],
+        [
+          "It rained, so we stayed inside.",
+          "Hujan turun, jadi kami tetap di dalam."
+        ],
+        [
+          "Although it rained, we went out.",
+          "Meskipun hujan, kami keluar."
+        ]
+      ],
+      "challenge": "Hubungkan dua ide memakai because, lalu ubah dengan so.",
+      "questions": [
+        {
+          "prompt": "Lengkapi: I was tired, ___ I rested.",
+          "options": [
+            "because",
+            "so",
+            "although"
+          ],
+          "answer": 1,
+          "why": "Beristirahat adalah akibat dari merasa lelah."
+        },
+        {
+          "prompt": "Pilih kalimat yang tepat.",
+          "options": [
+            "Although it was cold, we walked.",
+            "Although it was cold, but we walked.",
+            "Because cold although walked."
+          ],
+          "answer": 0,
+          "why": "Although sudah menandai pertentangan; but tidak diperlukan."
+        },
+        {
+          "prompt": "Because dipakai untuk memperkenalkan ...",
+          "options": [
+            "Akibat",
+            "Sapaan",
+            "Alasan"
+          ],
+          "answer": 2,
+          "why": "Klausa sesudah because menjelaskan alasannya."
+        }
+      ]
     }
   ],
   "dialogues": [],
