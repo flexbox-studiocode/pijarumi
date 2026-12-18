@@ -93,6 +93,12 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice();});
   $('#adventure-home-mascot').innerHTML=mascots.render('lumi');
   $('#adventure-heading-mascot').innerHTML=mascots.render('lumi');
+  
+  renderers.dialogue=item=>{
+    const line=item.lines[active.step],character=content.characters.find(c=>c.id===line.who),history=item.lines.slice(0,active.step);
+    body.innerHTML='<p class="scene-setting">'+escape(item.setting)+'</p><div class="dialogue-history">'+history.map(l=>'<p><strong>'+content.characters.find(c=>c.id===l.who).name+':</strong> <span lang="en">'+escape(l.en)+'</span></p>').join('')+'</div><div class="dialogue-stage '+character.color+'">'+mascots.render(character.id)+'<div class="dialogue-bubble"><strong>'+character.name+'</strong><p lang="en">'+escape(line.en)+'</p><p class="dialogue-translation"'+(translated?'':' hidden')+'>'+escape(line.id)+'</p><div class="dialogue-tools"><button type="button" class="adventure-voice" data-adventure-speak="'+escape(line.en)+'">Dengarkan '+character.name+'</button><button type="button" class="adventure-voice" data-translation aria-pressed="'+translated+'">'+(translated?'Sembunyikan arti':'Tampilkan arti')+'</button></div></div></div><aside class="adventure-note"><strong>Perhatikan pola ini</strong><p>'+escape(item.focus)+'</p></aside>';
+  };
+  body.addEventListener('click',event=>{if(event.target.closest('[data-translation]')&&active?.mode==='read'){translated=!translated;stopVoice();render();}});
   // FEATURE_RENDERERS
   $('#adventure-cast').innerHTML=content.characters.map(c=>'<div class="cast-member">'+mascots.render(c.id)+'<strong>'+c.name+'</strong><small>'+c.role+'</small></div>').join('');
   level=content.levels[core.summary(state,content).current].id;show();
