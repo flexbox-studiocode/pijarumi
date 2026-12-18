@@ -713,6 +713,168 @@
           "why": "Klausa because memberi alasan untuk usulan tersebut."
         }
       ]
+    },
+    {
+      "id": "hedging",
+      "level": "master",
+      "title": "Tidak semua harus mutlak",
+      "goal": "Membatasi klaim sesuai kekuatan bukti.",
+      "rule": "May, might, appears to, dan tends to dapat mengurangi kepastian. Pilih pembatas sesuai bukti, bukan untuk membuat kalimat kabur. Beberapa murid menyukai kegiatan tidak berarti semua murid menyukainya.",
+      "examples": [
+        [
+          "The results suggest that practice may help.",
+          "Hasilnya mengisyaratkan bahwa latihan mungkin membantu."
+        ],
+        [
+          "This approach tends to save time.",
+          "Pendekatan ini cenderung menghemat waktu."
+        ],
+        [
+          "The sample is too small to generalise.",
+          "Sampelnya terlalu kecil untuk digeneralisasi."
+        ]
+      ],
+      "challenge": "Ubah satu klaim mutlak menjadi klaim yang sesuai bukti terbatas.",
+      "questions": [
+        {
+          "prompt": "Dengan bukti terbatas, mana yang paling berhati-hati?",
+          "options": [
+            "This always works for everyone.",
+            "This may help some learners.",
+            "This proves everything."
+          ],
+          "answer": 1,
+          "why": "May dan some membatasi kepastian serta cakupan klaim."
+        },
+        {
+          "prompt": "Tends to berarti ...",
+          "options": [
+            "Cenderung",
+            "Tidak pernah",
+            "Pasti selalu"
+          ],
+          "answer": 0,
+          "why": "Tends to menunjukkan kecenderungan, bukan jaminan."
+        },
+        {
+          "prompt": "Mengapa ukuran sampel penting?",
+          "options": [
+            "Sampel kecil selalu salah.",
+            "Ukuran sampel mengubah grammar.",
+            "Sampel terbatas membatasi generalisasi."
+          ],
+          "answer": 2,
+          "why": "Temuan dari kelompok kecil belum tentu berlaku luas."
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "level": "master",
+      "title": "Kata yang pas untuk situasi",
+      "goal": "Menyesuaikan tingkat formalitas.",
+      "rule": "Register adalah pilihan bahasa sesuai hubungan, tujuan, dan situasi. Permintaan formal dapat memakai Would you mind ...? dengan -ing. Bentuk santai tetap tepat untuk teman dekat; formal tidak selalu lebih baik.",
+      "examples": [
+        [
+          "Could you clarify the deadline?",
+          "Bisakah Anda memperjelas tenggatnya?"
+        ],
+        [
+          "Would you mind checking this paragraph?",
+          "Apakah Anda berkenan memeriksa paragraf ini?"
+        ],
+        [
+          "Can you take a look?",
+          "Bisa lihat sebentar?"
+        ]
+      ],
+      "challenge": "Tulis permintaan yang sama untuk teman dan untuk surat resmi.",
+      "questions": [
+        {
+          "prompt": "Lengkapi: Would you mind ___ the window?",
+          "options": [
+            "open",
+            "opening",
+            "opened"
+          ],
+          "answer": 1,
+          "why": "Would you mind diikuti bentuk -ing."
+        },
+        {
+          "prompt": "Untuk meminta penjelasan tenggat dalam email resmi, pilih ...",
+          "options": [
+            "Hey, deadline??",
+            "Tell me now.",
+            "Could you clarify the deadline?"
+          ],
+          "answer": 2,
+          "why": "Bentuk ini jelas dan sopan untuk konteks formal."
+        },
+        {
+          "prompt": "Pemilihan register terutama bergantung pada ...",
+          "options": [
+            "Hubungan, tujuan, dan situasi",
+            "Jumlah huruf dalam nama",
+            "Selalu memakai kata tersulit"
+          ],
+          "answer": 0,
+          "why": "Bahasa yang sesuai konteks lebih efektif daripada sekadar rumit."
+        }
+      ]
+    },
+    {
+      "id": "counterargument",
+      "level": "master",
+      "title": "Melihat sisi lain",
+      "goal": "Menyusun argumen dan tanggapan yang adil.",
+      "rule": "However menandai peralihan yang berlawanan; nevertheless mengakui keberatan sambil mempertahankan poin. Tanggapi versi terkuat dari pendapat lain, bukan versi yang dipelintir.",
+      "examples": [
+        [
+          "Longer hours would improve access; however, staffing costs would rise.",
+          "Jam lebih panjang meningkatkan akses; namun, biaya staf naik."
+        ],
+        [
+          "The concern is valid. Nevertheless, a trial could help.",
+          "Kekhawatirannya beralasan. Meski demikian, uji coba bisa membantu."
+        ],
+        [
+          "A limited pilot would test both claims.",
+          "Uji coba terbatas dapat menguji kedua klaim."
+        ]
+      ],
+      "challenge": "Tulis usulan, keberatan yang masuk akal, dan kompromi yang bisa diuji.",
+      "questions": [
+        {
+          "prompt": "Apa fungsi however dalam argumen?",
+          "options": [
+            "Menandai pertentangan",
+            "Menyatakan jumlah",
+            "Mengulang sapaan"
+          ],
+          "answer": 0,
+          "why": "However menghubungkan ide yang berlawanan atau membatasi ide sebelumnya."
+        },
+        {
+          "prompt": "Tanggapan paling adil terhadap keberatan biaya?",
+          "options": [
+            "Anyone who disagrees hates reading.",
+            "Staffing costs matter; let us test a shorter trial.",
+            "Costs do not exist."
+          ],
+          "answer": 1,
+          "why": "Tanggapan ini mengakui biaya dan menawarkan cara mengujinya."
+        },
+        {
+          "prompt": "Mengapa pilot terbatas bermanfaat?",
+          "options": [
+            "Menjamin hasil untuk selamanya",
+            "Menghilangkan kebutuhan bukti",
+            "Menguji usulan sebelum diterapkan luas"
+          ],
+          "answer": 2,
+          "why": "Uji coba membantu mengumpulkan bukti dengan cakupan yang terkendali."
+        }
+      ]
     }
   ],
   "dialogues": [],
