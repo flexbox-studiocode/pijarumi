@@ -875,6 +875,168 @@
           "why": "Uji coba membantu mengumpulkan bukti dengan cakupan yang terkendali."
         }
       ]
+    },
+    {
+      "id": "inference",
+      "level": "legend",
+      "title": "Makna di balik kata",
+      "goal": "Membedakan pernyataan langsung dan inferensi.",
+      "rule": "Inferensi adalah kesimpulan yang ditarik dari petunjuk. Bedakan apa yang tertulis dari apa yang mungkin tersirat. Satu petunjuk bisa mendukung beberapa penjelasan, jadi hindari kepastian yang berlebihan.",
+      "examples": [
+        [
+          "The lights were off, yet a warm cup stood on the desk.",
+          "Lampu padam, tetapi ada cangkir hangat di meja."
+        ],
+        [
+          "Someone may have been there recently.",
+          "Seseorang mungkin baru saja berada di sana."
+        ],
+        [
+          "The text does not identify the visitor.",
+          "Teksnya tidak menyebut identitas pengunjung."
+        ]
+      ],
+      "challenge": "Cari satu petunjuk, buat inferensi, lalu sebutkan penjelasan alternatif.",
+      "questions": [
+        {
+          "prompt": "Dari cangkir hangat, inferensi paling masuk akal adalah ...",
+          "options": [
+            "Nara pasti pelakunya.",
+            "Seseorang mungkin baru saja di sana.",
+            "Tidak ada yang pernah masuk."
+          ],
+          "answer": 1,
+          "why": "Kehangatan memberi petunjuk waktu, tetapi tidak menunjukkan identitas."
+        },
+        {
+          "prompt": "Mana yang merupakan fakta langsung dari contoh?",
+          "options": [
+            "Lampu padam.",
+            "Pengunjungnya pasti Nara.",
+            "Semua orang pergi kemarin."
+          ],
+          "answer": 0,
+          "why": "Kalimat contoh secara eksplisit menyatakan lampu padam."
+        },
+        {
+          "prompt": "Inferensi yang baik sebaiknya ...",
+          "options": [
+            "Mengabaikan petunjuk",
+            "Selalu menyebut pasti",
+            "Mengakui alternatif yang masuk akal"
+          ],
+          "answer": 2,
+          "why": "Alternatif membantu membedakan dugaan dari kepastian."
+        }
+      ]
+    },
+    {
+      "id": "rhetoric",
+      "level": "legend",
+      "title": "Gaya yang punya tujuan",
+      "goal": "Mengenali metafora dan efek retoris.",
+      "rule": "Metafora membandingkan secara tersirat: a bridge between generations bukan selalu jembatan fisik. Repetition dapat menekankan ide. Jelaskan efek pilihan bahasa dengan bukti dari teks, bukan sekadar memberi label.",
+      "examples": [
+        [
+          "The library is a bridge between generations.",
+          "Perpustakaan adalah jembatan antargenerasi."
+        ],
+        [
+          "We read to question. We read to connect.",
+          "Kita membaca untuk bertanya. Kita membaca untuk terhubung."
+        ],
+        [
+          "The repeated opening emphasises shared purpose.",
+          "Pengulangan pembuka menekankan tujuan bersama."
+        ]
+      ],
+      "challenge": "Buat metafora tentang belajar, lalu jelaskan maksudnya dengan bahasa biasa.",
+      "questions": [
+        {
+          "prompt": "Bridge between generations dalam contoh berarti ...",
+          "options": [
+            "Hubungan antargenerasi",
+            "Struktur beton yang pasti ada",
+            "Larangan membaca"
+          ],
+          "answer": 0,
+          "why": "Bridge menjadi metafora untuk penghubung."
+        },
+        {
+          "prompt": "Efek pengulangan We read to ... yang paling didukung teks?",
+          "options": [
+            "Membuktikan biaya buku",
+            "Menekankan beberapa tujuan membaca",
+            "Mengubah kalimat menjadi lampau"
+          ],
+          "answer": 1,
+          "why": "Pembuka yang diulang menonjolkan tujuan bersama."
+        },
+        {
+          "prompt": "Analisis yang paling lengkap adalah ...",
+          "options": [
+            "Ada metafora.",
+            "Semua metafora berarti sama.",
+            "Bridge menggambarkan perpustakaan sebagai penghubung usia yang berbeda."
+          ],
+          "answer": 2,
+          "why": "Jawaban ini menyebut pilihan kata dan menjelaskan efek maknanya."
+        }
+      ]
+    },
+    {
+      "id": "synthesis",
+      "level": "legend",
+      "title": "Satukan tanpa menyamakan",
+      "goal": "Membandingkan sumber dan menyusun kesimpulan terbatas.",
+      "rule": "Sintesis menghubungkan temuan, persamaan, dan perbedaan sumber. Jika satu sumber mengukur kecepatan dan sumber lain mengukur pemahaman, hasilnya tidak otomatis bertentangan. Jelaskan apa yang belum dapat disimpulkan.",
+      "examples": [
+        [
+          "Report A measured reading speed; report B examined understanding.",
+          "Laporan A mengukur kecepatan baca; laporan B meneliti pemahaman."
+        ],
+        [
+          "Together, they suggest a trade-off worth testing.",
+          "Bersama-sama, keduanya mengisyaratkan kompromi yang layak diuji."
+        ],
+        [
+          "Neither report establishes a universal rule.",
+          "Tak satu pun menetapkan aturan yang berlaku universal."
+        ]
+      ],
+      "challenge": "Bandingkan dua pendapat: apa yang diukur, apa yang sama, dan apa batasnya?",
+      "questions": [
+        {
+          "prompt": "Dua laporan mengukur hal berbeda. Langkah pertama terbaik?",
+          "options": [
+            "Nyatakan salah satunya pasti palsu.",
+            "Samakan semua hasilnya.",
+            "Bandingkan tujuan dan ukuran hasilnya."
+          ],
+          "answer": 2,
+          "why": "Perbedaan ukuran hasil perlu dipahami sebelum menilai pertentangan."
+        },
+        {
+          "prompt": "Neither report establishes a universal rule berarti ...",
+          "options": [
+            "Kedua laporan tidak menetapkan aturan universal.",
+            "Keduanya membuktikan semua hal.",
+            "Tidak ada laporan sama sekali."
+          ],
+          "answer": 0,
+          "why": "Neither menolak pernyataan itu untuk kedua laporan."
+        },
+        {
+          "prompt": "Kesimpulan sintesis yang paling proporsional?",
+          "options": [
+            "Metode ini selalu terbaik.",
+            "Temuan awal menyarankan uji lanjutan pada kedua ukuran.",
+            "Tidak perlu membaca sumber lagi."
+          ],
+          "answer": 1,
+          "why": "Kesimpulan ini menghubungkan temuan sambil mengakui kebutuhan bukti tambahan."
+        }
+      ]
     }
   ],
   "dialogues": [],
