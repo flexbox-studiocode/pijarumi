@@ -1541,6 +1541,140 @@
           "why": "Ia mengganti sendok dengan air untuk membantu pertumbuhan."
         }
       ]
+    },
+    {
+      "id": "bridge-of-leaves",
+      "level": "explorer",
+      "title": "The Bridge of Leaves",
+      "subtitle": "Jembatan yang dibuat bersama",
+      "paragraphs": [
+        {
+          "en": "Nara had never crossed the stream alone. After a storm, the old crossing disappeared. She wanted to deliver a book, but the water looked too deep.",
+          "id": "Nara belum pernah menyeberangi sungai kecil sendirian. Setelah badai, penyeberangan lama hilang. Ia ingin mengantar buku, tetapi airnya tampak terlalu dalam."
+        },
+        {
+          "en": "“I will help,” said Lumi. He gathered leaves, while Bimo found fallen branches. They did not step into the water. Instead, they built a small model on dry ground and asked the village carpenter for advice.",
+          "id": "“Aku akan membantu,” kata Lumi. Ia mengumpulkan daun, sementara Bimo menemukan ranting yang jatuh. Mereka tidak masuk ke air. Mereka membuat model kecil di tanah kering dan meminta saran tukang kayu desa."
+        },
+        {
+          "en": "The carpenter helped the village build a safe bridge. Nara delivered the book a day later. Although the journey took longer, asking for help had brought everyone home safely.",
+          "id": "Tukang kayu membantu warga membangun jembatan yang aman. Nara mengantar buku sehari kemudian. Meskipun perjalanannya lebih lama, meminta bantuan membuat semua pulang dengan selamat."
+        }
+      ],
+      "vocabulary": [
+        [
+          "stream",
+          "sungai kecil"
+        ],
+        [
+          "branches",
+          "ranting"
+        ],
+        [
+          "advice",
+          "saran"
+        ]
+      ],
+      "moral": "Kerja sama juga berarti mengetahui kapan harus meminta bantuan.",
+      "questions": [
+        {
+          "prompt": "Mengapa Nara tidak langsung menyeberang?",
+          "options": [
+            "Ia tidak punya buku",
+            "Airnya tampak terlalu dalam",
+            "Ia ingin berenang"
+          ],
+          "answer": 1,
+          "why": "Nara melihat air yang tampak terlalu dalam setelah badai."
+        },
+        {
+          "prompt": "Di mana mereka membuat model?",
+          "options": [
+            "Di tanah kering",
+            "Di tengah arus",
+            "Di atas awan"
+          ],
+          "answer": 0,
+          "why": "Teks menyebut on dry ground, sebelum meminta saran ahli."
+        },
+        {
+          "prompt": "Although di akhir menekankan ...",
+          "options": [
+            "Alasan buku hilang",
+            "Jumlah ranting",
+            "Pertentangan antara waktu lebih lama dan hasil yang aman"
+          ],
+          "answer": 2,
+          "why": "Perjalanan lebih lambat, tetapi pilihan itu menjaga keselamatan."
+        }
+      ]
+    },
+    {
+      "id": "borrowed-wind",
+      "level": "expert",
+      "title": "The Borrowed Wind",
+      "subtitle": "Kincir yang berhenti berputar",
+      "paragraphs": [
+        {
+          "en": "A village mill was powered by the wind. One day, a merchant offered a bottle of “endless wind”. If the villagers bought it, he promised, they would never wait for the weather again.",
+          "id": "Kincir desa digerakkan oleh angin. Suatu hari, pedagang menawarkan botol berisi “angin tanpa akhir”. Ia berjanji, jika warga membelinya, mereka tak perlu menunggu cuaca lagi."
+        },
+        {
+          "en": "Nara asked how the bottle had been tested. The merchant pointed to a spinning ribbon but shared no measurements. Bimo suggested comparing the bottle with an ordinary fan under the same conditions.",
+          "id": "Nara bertanya bagaimana botol itu diuji. Pedagang menunjuk pita yang berputar, tetapi tidak memberikan pengukuran. Bimo mengusulkan perbandingan dengan kipas biasa dalam kondisi yang sama."
+        },
+        {
+          "en": "During the test, both ribbons moved only while the merchant blew across them. The villagers kept their savings and repaired the mill. A question had done what a promise could not: reveal the missing evidence.",
+          "id": "Dalam pengujian, kedua pita hanya bergerak saat pedagang meniupnya. Warga menyimpan tabungan dan memperbaiki kincir. Sebuah pertanyaan melakukan hal yang tak dapat dilakukan janji: mengungkap bukti yang belum ada."
+        }
+      ],
+      "vocabulary": [
+        [
+          "mill",
+          "kincir penggilingan"
+        ],
+        [
+          "measurements",
+          "pengukuran"
+        ],
+        [
+          "evidence",
+          "bukti"
+        ]
+      ],
+      "moral": "Janji menarik perlu diperiksa dengan pengujian yang adil.",
+      "questions": [
+        {
+          "prompt": "Apa yang menggerakkan kedua pita saat pengujian?",
+          "options": [
+            "Angin tanpa akhir",
+            "Tiupan pedagang",
+            "Perbaikan kincir"
+          ],
+          "answer": 1,
+          "why": "Keduanya hanya bergerak while the merchant blew across them."
+        },
+        {
+          "prompt": "Mengapa memakai kondisi perbandingan yang sama?",
+          "options": [
+            "Agar pengujian lebih adil",
+            "Agar hasil pasti mendukung penjual",
+            "Untuk menghindari semua pertanyaan"
+          ],
+          "answer": 0,
+          "why": "Kondisi yang sebanding membantu menilai klaim, bukan faktor lain."
+        },
+        {
+          "prompt": "The mill was powered adalah contoh ...",
+          "options": [
+            "Pertanyaan langsung",
+            "Present continuous",
+            "Passive voice"
+          ],
+          "answer": 2,
+          "why": "Was + powered menempatkan kincir sebagai penerima tindakan."
+        }
+      ]
     }
   ]
 }
