@@ -1161,6 +1161,128 @@
           "why": "Usually menyatakan kebiasaan yang lazim dilakukan."
         }
       ]
+    },
+    {
+      "id": "island-plan",
+      "level": "explorer",
+      "title": "Rencana ke pulau",
+      "setting": "Ketiganya merencanakan perjalanan membaca.",
+      "focus": "Tanyakan pengalaman dan tawarkan bantuan.",
+      "lines": [
+        {
+          "who": "lumi",
+          "en": "Have you ever visited Lantern Island?",
+          "id": "Pernahkah kamu mengunjungi Pulau Lentera?"
+        },
+        {
+          "who": "bimo",
+          "en": "Yes, I went there last summer.",
+          "id": "Ya, aku ke sana musim panas lalu."
+        },
+        {
+          "who": "nara",
+          "en": "We are going to take books to the children.",
+          "id": "Kami berencana membawa buku untuk anak-anak."
+        },
+        {
+          "who": "lumi",
+          "en": "Those boxes look heavy. I will carry one.",
+          "id": "Kotak-kotak itu tampak berat. Aku akan membawa satu."
+        },
+        {
+          "who": "bimo",
+          "en": "If we leave early, we will arrive before lunch.",
+          "id": "Jika berangkat awal, kita akan tiba sebelum makan siang."
+        },
+        {
+          "who": "nara",
+          "en": "Good idea. Let us check the weather first.",
+          "id": "Ide bagus. Ayo periksa cuaca dahulu."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Mengapa mereka akan pergi ke pulau?",
+          "options": [
+            "Mencari kotak kosong",
+            "Membawa buku untuk anak-anak",
+            "Membeli kapal"
+          ],
+          "answer": 1,
+          "why": "Nara menyebut tujuan membawa buku kepada anak-anak."
+        },
+        {
+          "prompt": "Bagian mana menunjukkan tawaran spontan?",
+          "options": [
+            "I will carry one.",
+            "I went there last summer.",
+            "Have you ever visited?"
+          ],
+          "answer": 0,
+          "why": "Lumi langsung menawarkan bantuan ketika melihat kotak berat."
+        }
+      ]
+    },
+    {
+      "id": "library-debate",
+      "level": "expert",
+      "title": "Jam buka perpustakaan",
+      "setting": "Nara mengusulkan jam buka baru.",
+      "focus": "Berpendapat dengan alasan dan mengakui keberatan.",
+      "lines": [
+        {
+          "who": "nara",
+          "en": "I think the library should open an hour earlier.",
+          "id": "Menurutku perpustakaan sebaiknya buka satu jam lebih awal."
+        },
+        {
+          "who": "bimo",
+          "en": "What would that change for students?",
+          "id": "Apa dampaknya bagi para murid?"
+        },
+        {
+          "who": "nara",
+          "en": "Some arrive early and need a quiet place to read.",
+          "id": "Beberapa datang lebih awal dan membutuhkan tempat tenang untuk membaca."
+        },
+        {
+          "who": "bimo",
+          "en": "I see your point, but someone would need to supervise.",
+          "id": "Aku memahami maksudmu, tetapi seseorang perlu mengawasi."
+        },
+        {
+          "who": "lumi",
+          "en": "Could we try it one morning a week?",
+          "id": "Bisakah kita mencobanya satu pagi setiap minggu?"
+        },
+        {
+          "who": "nara",
+          "en": "Yes. A small trial would show us what is needed.",
+          "id": "Ya. Uji coba kecil akan menunjukkan apa yang dibutuhkan."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Apa keberatan Bimo?",
+          "options": [
+            "Murid tidak boleh membaca",
+            "Perpustakaan tidak punya pintu",
+            "Diperlukan pengawas"
+          ],
+          "answer": 2,
+          "why": "Bimo menyebut someone would need to supervise."
+        },
+        {
+          "prompt": "Apa kompromi yang diajukan Lumi?",
+          "options": [
+            "Mencoba satu pagi setiap minggu",
+            "Menutup semua perpustakaan",
+            "Langsung membuka sepanjang malam"
+          ],
+          "answer": 0,
+          "why": "Lumi mengusulkan percobaan terbatas sebelum perubahan besar."
+        }
+      ]
     }
   ],
   "stories": []
