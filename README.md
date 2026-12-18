@@ -129,3 +129,19 @@ Tidak ada token rahasia yang diperlukan di workflow ini. Perubahan kode Auth mem
 Tanggal harian mengikuti tanggal perangkat. Latihan ulang memberi XP lagi; latihan yang ditutup sebelum hasil akhir belum tersimpan. Font Google dimuat saat online dengan font sistem sebagai cadangan offline.
 
 Lihat [`VERIFICATION.md`](VERIFICATION.md) untuk hasil pemeriksaan dan pengujian perangkat nyata yang masih perlu dilakukan pemilik akun.
+
+
+## Petualangan Lumi: Amatir sampai Legend
+
+Beranda Belajar dan halaman Buku memiliki tombol **Buka/Jelajahi petualangan**. Jalur baru berisi enam jenjang: Amatir, Rookie, Petualang, Ahli, Master, dan Legend. Nama jenjang adalah progres latihan dalam aplikasi, bukan hasil tes standar atau sertifikasi bahasa.
+
+- **18 materi**: aturan singkat, tiga contoh bilingual dengan pengucapan, tantangan berbicara/menulis mandiri, dan tiga soal beserta alasan jawaban. Materi naik dari sapaan ke rutinitas, pengalaman, rencana, conditional, passive, register, argumen, inferensi, retorika, dan sintesis.
+- **6 percakapan**: masing-masing enam giliran antara Lumi si kunang-kunang, Nara si kelinci, dan Bimo si kura-kura. Pembaca memilih giliran, mendengarkan suara perangkat, dan menampilkan atau menyembunyikan terjemahan. Dua soal memeriksa pemahaman tiap adegan.
+- **6 dongeng orisinal**: masing-masing tiga bagian bilingual, kosakata, bahan refleksi, dan tiga soal pemahaman. Dongeng membahas bantuan, kesabaran, kerja sama, bukti, masukan, dan batas pengetahuan.
+- **30 kegiatan / 84 soal**. Semua bacaan bebas dibuka. Sebuah kegiatan tuntas dengan minimal dua pertiga jawaban benar; kelima kegiatan menuntaskan satu jenjang. Jenjang berikutnya yang disarankan tetap mengikuti urutan meski pengguna menjelajah bacaan lebih lanjut terlebih dahulu.
+
+Progres jalur ini memakai kunci localStorage per akun pijarumi-adventure-v1:..., memvalidasi ID/rentang skor, dan menyimpan skor terbaik. Progres ini **belum disinkronkan lintas perangkat, menambah XP utama, atau masuk laporan guru**. Materi baru berupa konten bawaan; editor guru yang sudah ada tetap untuk delapan buku dan lima paket soal lama. Tantangan berbicara/menulis mandiri tidak direkam dan tidak dinilai otomatis.
+
+Maskot digambar menggunakan SVG lokal. Animasi kedipan, sayap, cahaya, pergantian dialog, dan perayaan bisa dijeda dari Petualangan. Preferensi gerakan mengikuti pengaturan perangkat ketika belum dipilih sendiri. Pembacaan suara selalu dipicu tombol; tidak ada audio otomatis, izin mikrofon, atau layanan gambar eksternal. Seluruh konten masuk cache PWA setelah pemuatan shell versi terbaru selesai.
+
+Validasi rilis: pemeriksaan sintaks, build, tes regresi, pratinjau lokal materi sampai hasil, pergantian karakter, terjemahan dongeng, dan tata letak pembaca pada lebar 390 serta 320 piksel. Pratinjau QA memakai server terpisah di luar repo; login produksi tetap wajib. Penerimaan email dan pemasangan fisik pada HP tidak diuji ulang pada rilis ini.

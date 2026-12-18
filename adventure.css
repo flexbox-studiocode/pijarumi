@@ -18,4 +18,11 @@
 @keyframes companion-greet{0%{transform:rotate(0)}30%{transform:rotate(-7deg)}65%{transform:rotate(6deg)}100%{transform:rotate(0)}}
 @keyframes companion-celebrate{0%{transform:translateY(0) scale(.94)}40%{transform:translateY(-12px) scale(1.03)}100%{transform:none}}
 html[data-pijarumi-motion=reduce] *,html[data-pijarumi-motion=reduce] *::before,html[data-pijarumi-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-@media(prefers-reduced-motion:reduce){.character-art *,.dialogue-bubble,.adventure-page.active,.adventure-result>.character-art,.story-moon{animation:none!important}.adventure-page *,.adventure-dialog *{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){html:not([data-pijarumi-motion=full]) :is(.character-art *,.dialogue-bubble,.adventure-page.active,.adventure-result>.character-art,.story-moon){animation:none!important}html:not([data-pijarumi-motion=full]) :is(.adventure-page *,.adventure-dialog *){transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep hash navigation below the fixed phone header and maximise the reading area. */
+#petualangan{scroll-margin-top:88px}.adventure-heading>div:first-child{min-width:0;flex:1}#adventure-heading-mascot{width:160px;flex:none}.adventure-heading #adventure-heading-mascot .character-art{width:100%}.adventure-dialog{max-width:min(720px,calc(100% - 16px));margin:auto}.adventure-dialog .adventure-dialog-header .round-close{flex-shrink:0;min-width:42px}.adventure-dialog footer{margin:0}.adventure-dialog .adventure-body{flex:1;min-height:0}.adventure-dialog-header,.adventure-reading-status,.adventure-bottom{flex-shrink:0}
+@media(max-width:600px){#adventure-heading-mascot{width:88px}.adventure-heading h1{font-size:29px}.adventure-controls{font-size:12px}.adventure-dialog{margin:8px auto;max-width:calc(100% - 16px)}.adventure-dialog .adventure-body{min-height:120px}.adventure-home svg{width:76px}.adventure-result-actions>*{width:100%}}
+@media(max-width:350px){.rank-list{gap:6px}.rank-chip{flex-direction:column;text-align:center;padding:10px 5px}.adventure-card{grid-template-columns:78px 1fr}.adventure-card-copy{padding:14px}.adventure-card-art>span{font-size:9px;left:6px}.adventure-tabs{gap:6px}.adventure-tabs button{padding:10px 11px}.adventure-bottom button{font-size:11px;padding:12px 10px}}
+
+.adventure-heading{padding-top:14px}

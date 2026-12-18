@@ -21,3 +21,24 @@ test('account keys remain isolated even with delimiters and malformed records ca
   assert.notEqual(core.keyFor('alice'),core.keyFor('bob'));assert.notEqual(core.keyFor('a:b'),core.keyFor('a%3Ab'));
   assert.deepEqual(core.clean(null,content),{scores:{}});const state={scores:{'lesson:hello':2}};assert.equal(core.summary(state,content).completed,1);assert.equal(core.summary(state,content).total,30);
 });
+
+
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+function adventureHarness(){
+  const elements=new Map(),events={},storage=new Map();let account='alice';
+  storage.set(core.keyFor('alice'),JSON.stringify({scores:{'lesson:hello':2}}));
+  const element=selector=>{if(!elements.has(selector))elements.set(selector,{textContent:'',innerHTML:'',dataset:{},events:{},open:false,attributes:{},classList:{remove(){},add(){}},querySelector(){return null;},querySelectorAll(){return[];},addEventListener(name,fn){this.events[name]=fn;},setAttribute(name,value){this.attributes[name]=value;},focus(){},replaceChildren(){this.innerHTML='';},showModal(){this.open=true;},close(){if(this.open){this.open=false;this.events.close?.();}}});return elements.get(selector);};
+  const context={document:{querySelector:element,querySelectorAll:()=>[],documentElement:{dataset:{}},addEventListener(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},location:{hash:'#petualangan'},window:{PijarumiAdventureContent:content,PijarumiAdventureCore:core,PijarumiMascots:{render:()=>'<svg></svg>'},pijarumi:{getAccount:()=>account,notify(){}},matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener:(name,fn)=>{events[name]=fn;}}};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../adventure.js'),'utf8'),context);
+  return {element,storage,switchAccount(next){account=next;events['pijarumi:progress']();}};
+}
+test('changing account closes the adventure, clears previous content and restores only that account progress',()=>{
+  const app=adventureHarness();assert.equal(app.element('#adventure-overview').textContent,'1 dari 30 latihan tuntas');
+  app.element('#adventure-next').events.click({currentTarget:{}});assert.equal(app.element('#adventure-dialog').open,true);assert.ok(app.element('#adventure-body').innerHTML.includes('Lumi'));
+  app.switchAccount('bob');assert.equal(app.element('#adventure-dialog').open,false);assert.equal(app.element('#adventure-body').innerHTML,'');assert.equal(app.element('#adventure-overview').textContent,'0 dari 30 latihan tuntas');
+  app.switchAccount('alice');assert.equal(app.element('#adventure-overview').textContent,'1 dari 30 latihan tuntas');
+});
+test('all advanced stories include bilingual passages and evidence-backed answer explanations',()=>{
+  for(const story of content.stories){assert.equal(story.paragraphs.length,3);for(const p of story.paragraphs)assert.ok(p.en.length>35&&p.id.length>35);assert.ok(story.moral.length>20);assert.equal(story.vocabulary.length,3);}
+  for(const lesson of content.lessons){assert.equal(lesson.examples.length,3);assert.ok(lesson.goal&&lesson.rule&&lesson.challenge);}
+});

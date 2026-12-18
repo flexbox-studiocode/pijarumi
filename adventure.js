@@ -62,6 +62,7 @@
     active.checked=true;const correct=index===q.answer;if(correct)active.score++;
     body.querySelectorAll('[data-adventure-answer]').forEach(b=>{b.disabled=true;const n=Number(b.dataset.adventureAnswer);b.classList.toggle('is-correct',n===q.answer);b.classList.toggle('is-wrong',n===index&&!correct);});
     $('#adventure-feedback').innerHTML='<div class="adventure-feedback '+(correct?'good':'retry')+'">'+mascots.render(correct?'lumi':'bimo',correct?'happy':'thinking')+'<div><strong>'+(correct?'Tepat!':'Belum tepat. Yuk, pahami alasannya.')+'</strong><p>'+escape(q.why)+'</p><p>Jawaban: '+escape(q.options[q.answer])+'</p><button type="button" class="primary" data-next-question>'+(active.question===active.item.questions.length-1?'Lihat hasil':'Soal berikutnya')+'</button></div></div>';
+    body.querySelector('[data-next-question]')?.focus();
   }
   function finish(){
     const before=core.summary(state,content);state=core.record(state,active.type,active.item.id,active.score,content);save();
@@ -88,7 +89,7 @@
     if(button.hasAttribute('data-close-adventure'))dialog.close();
     if(button.hasAttribute('data-restart-adventure')){active.step=0;active.mode='read';active.score=0;active.question=0;active.checked=false;render();}
   });
-  dialog.addEventListener('close',()=>{stopVoice();const opener=active?.opener;active=null;if(opener?.isConnected)opener.focus();else if(location.hash==='#petualangan')$('#adventure-next').focus();});
+  dialog.addEventListener('close',()=>{stopVoice();const opener=active?.opener;active=null;body.replaceChildren();if(opener?.isConnected)opener.focus();else if(location.hash==='#petualangan')$('#adventure-next').focus();});
   window.addEventListener('pijarumi:progress',()=>{const next=window.pijarumi.getAccount();if(next===account)return;dialog.close();body.replaceChildren();account=next;state=load();level=content.levels[core.summary(state,content).current].id;show();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice();});
   $('#adventure-home-mascot').innerHTML=mascots.render('lumi');
@@ -113,7 +114,7 @@
   const greetings=['Hai! Aku Lumi. Mau mulai dari satu materi pendek?','Kalau jawabanmu belum tepat, baca alasannya lalu coba lagi.','Dengarkan satu kalimat, lalu tirukan pelan-pelan.'];let greeting=0;
   $('#adventure-home-mascot').innerHTML='<button type="button" id="adventure-greet" aria-label="Sapa Lumi, maskot Pijarumi">'+mascots.render('lumi')+'</button>';
   $('#adventure-greet').addEventListener('click',event=>{window.pijarumi.notify(greetings[greeting++%greetings.length]);const el=event.currentTarget;el.classList.remove('is-waving');void el.offsetWidth;el.classList.add('is-waving');});
-  // FEATURE_RENDERERS
+
   $('#adventure-cast').innerHTML=content.characters.map(c=>'<div class="cast-member">'+mascots.render(c.id)+'<strong>'+c.name+'</strong><small>'+c.role+'</small></div>').join('');
   level=content.levels[core.summary(state,content).current].id;show();
 })();
