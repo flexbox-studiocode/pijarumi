@@ -551,6 +551,168 @@
           "why": "Klausa sesudah because menjelaskan alasannya."
         }
       ]
+    },
+    {
+      "id": "conditions",
+      "level": "expert",
+      "title": "Jika dunia berbeda",
+      "goal": "Membedakan kemungkinan nyata dan pengandaian.",
+      "rule": "First conditional sering memakai if + present, lalu will + kata kerja untuk kemungkinan masa depan. Second conditional memakai if + past, lalu would + kata kerja untuk situasi yang dibayangkan.",
+      "examples": [
+        [
+          "If it rains, we will stay here.",
+          "Jika hujan, kami akan tetap di sini."
+        ],
+        [
+          "If I had wings, I would fly.",
+          "Jika aku punya sayap, aku akan terbang."
+        ],
+        [
+          "What would you do if you found a key?",
+          "Apa yang akan kamu lakukan jika menemukan kunci?"
+        ]
+      ],
+      "challenge": "Buat satu kemungkinan besok dan satu pengandaian imajinatif.",
+      "questions": [
+        {
+          "prompt": "Lengkapi: If I had more time, I ___ read more.",
+          "options": [
+            "will",
+            "would",
+            "am"
+          ],
+          "answer": 1,
+          "why": "Had dengan would membentuk pengandaian second conditional."
+        },
+        {
+          "prompt": "Pilih first conditional yang tepat.",
+          "options": [
+            "If it rains, we will wait.",
+            "If it will rain, we wait.",
+            "If it rained, we waiting."
+          ],
+          "answer": 0,
+          "why": "Dalam pola dasar ini, klausa if memakai present rains."
+        },
+        {
+          "prompt": "If I had wings, I would fly menggambarkan ...",
+          "options": [
+            "Laporan kebiasaan",
+            "Kejadian lampau pasti",
+            "Situasi yang dibayangkan"
+          ],
+          "answer": 2,
+          "why": "Kalimat ini membayangkan keadaan yang tidak nyata bagi penuturnya."
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "level": "expert",
+      "title": "Bagaimana sesuatu dibuat",
+      "goal": "Memusatkan perhatian pada proses dengan passive voice.",
+      "rule": "Passive voice dibentuk dengan be + past participle. Waktunya ditandai oleh be: is made untuk present, was made untuk past. Pelaku dengan by bisa dihilangkan jika tidak penting.",
+      "examples": [
+        [
+          "The bridge was built in May.",
+          "Jembatan itu dibangun pada bulan Mei."
+        ],
+        [
+          "These books are printed locally.",
+          "Buku-buku ini dicetak secara lokal."
+        ],
+        [
+          "The map was drawn by Nara.",
+          "Peta itu digambar oleh Nara."
+        ]
+      ],
+      "challenge": "Jelaskan proses pembuatan benda di sekitarmu tanpa menyebut pelaku.",
+      "questions": [
+        {
+          "prompt": "Lengkapi: The letter ___ written yesterday.",
+          "options": [
+            "is",
+            "was",
+            "were"
+          ],
+          "answer": 1,
+          "why": "Yesterday memerlukan past; subjek tunggal memakai was."
+        },
+        {
+          "prompt": "Pilih bentuk pasif.",
+          "options": [
+            "Nara draws a map.",
+            "Nara is drawing.",
+            "A map is drawn by Nara."
+          ],
+          "answer": 2,
+          "why": "Is + drawn menandai passive voice."
+        },
+        {
+          "prompt": "Mengapa pelaku dalam kalimat pasif kadang tidak disebut?",
+          "options": [
+            "Karena fokusnya pada tindakan atau hasil",
+            "Karena pasif selalu tanpa pelaku",
+            "Karena kalimat tidak boleh punya subjek"
+          ],
+          "answer": 0,
+          "why": "Pelaku bisa disebut dengan by, tetapi tidak wajib jika tidak relevan."
+        }
+      ]
+    },
+    {
+      "id": "opinions",
+      "level": "expert",
+      "title": "Setuju dengan alasan",
+      "goal": "Menyampaikan pendapat secara jelas dan sopan.",
+      "rule": "Pendapat yang kuat menyebut klaim, alasan, dan contoh. I see your point, but ... mengakui sudut pandang lain sebelum berbeda pendapat. Contoh membantu alasan, tetapi satu contoh belum membuktikan semua keadaan.",
+      "examples": [
+        [
+          "I think the library should open earlier.",
+          "Menurutku perpustakaan sebaiknya buka lebih awal."
+        ],
+        [
+          "For example, some students arrive at seven.",
+          "Misalnya, beberapa murid tiba pukul tujuh."
+        ],
+        [
+          "I see your point, but cost matters too.",
+          "Aku memahami maksudmu, tetapi biaya juga penting."
+        ]
+      ],
+      "challenge": "Ajukan satu usulan, alasan, dan contoh, lalu akui satu keterbatasannya.",
+      "questions": [
+        {
+          "prompt": "Tanggapan berbeda pendapat yang paling sopan?",
+          "options": [
+            "You are always wrong.",
+            "I see your point, but I have a concern.",
+            "That is stupid."
+          ],
+          "answer": 1,
+          "why": "Ungkapan ini mengakui pandangan lain lalu menyampaikan keberatan."
+        },
+        {
+          "prompt": "Apa fungsi for example?",
+          "options": [
+            "Memberikan contoh pendukung",
+            "Mengganti semua bukti",
+            "Menyatakan waktu lampau"
+          ],
+          "answer": 0,
+          "why": "For example memperkenalkan ilustrasi yang mendukung penjelasan."
+        },
+        {
+          "prompt": "Pendapat yang paling didukung alasan adalah ...",
+          "options": [
+            "Open earlier.",
+            "Everyone agrees with me.",
+            "Open earlier because students arrive before eight."
+          ],
+          "answer": 2,
+          "why": "Klausa because memberi alasan untuk usulan tersebut."
+        }
+      ]
     }
   ],
   "dialogues": [],
