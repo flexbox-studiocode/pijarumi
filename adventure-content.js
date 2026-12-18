@@ -1039,7 +1039,130 @@
       ]
     }
   ],
-  "dialogues": [],
+  "dialogues": [
+    {
+      "id": "garden-meeting",
+      "level": "amateur",
+      "title": "Pertemuan di taman",
+      "setting": "Lumi bertemu Nara untuk pertama kali.",
+      "focus": "Sapa, kenalkan diri, lalu ajukan pertanyaan balik.",
+      "lines": [
+        {
+          "who": "lumi",
+          "en": "Hello! My name is Lumi.",
+          "id": "Halo! Namaku Lumi."
+        },
+        {
+          "who": "nara",
+          "en": "Hi, Lumi. I am Nara.",
+          "id": "Hai, Lumi. Aku Nara."
+        },
+        {
+          "who": "lumi",
+          "en": "Nice to meet you. Where are you from?",
+          "id": "Senang bertemu denganmu. Dari mana asalmu?"
+        },
+        {
+          "who": "nara",
+          "en": "I am from the hill. And you?",
+          "id": "Aku berasal dari bukit. Kalau kamu?"
+        },
+        {
+          "who": "lumi",
+          "en": "I live near the river.",
+          "id": "Aku tinggal dekat sungai."
+        },
+        {
+          "who": "nara",
+          "en": "Let us read together!",
+          "id": "Ayo membaca bersama!"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Siapa yang berasal dari bukit?",
+          "options": [
+            "Lumi",
+            "Nara",
+            "Tidak disebutkan"
+          ],
+          "answer": 1,
+          "why": "Nara mengatakan I am from the hill."
+        },
+        {
+          "prompt": "And you? digunakan untuk ...",
+          "options": [
+            "Mengakhiri percakapan dengan marah",
+            "Menanyakan jumlah",
+            "Mengembalikan pertanyaan kepada lawan bicara"
+          ],
+          "answer": 2,
+          "why": "Nara mengajak Lumi menjawab pertanyaan yang sama."
+        }
+      ]
+    },
+    {
+      "id": "busy-morning",
+      "level": "rookie",
+      "title": "Pagi yang sibuk",
+      "setting": "Bimo mencari temannya di perpustakaan.",
+      "focus": "Bandingkan kebiasaan dan kegiatan saat ini.",
+      "lines": [
+        {
+          "who": "bimo",
+          "en": "Do you read here every morning?",
+          "id": "Apakah kamu membaca di sini setiap pagi?"
+        },
+        {
+          "who": "nara",
+          "en": "Yes, I usually read before class.",
+          "id": "Ya, aku biasanya membaca sebelum kelas."
+        },
+        {
+          "who": "bimo",
+          "en": "What are you reading now?",
+          "id": "Apa yang sedang kamu baca sekarang?"
+        },
+        {
+          "who": "nara",
+          "en": "I am reading a story about a lost kite.",
+          "id": "Aku sedang membaca cerita tentang layang-layang yang hilang."
+        },
+        {
+          "who": "bimo",
+          "en": "I made a kite yesterday.",
+          "id": "Aku membuat layang-layang kemarin."
+        },
+        {
+          "who": "nara",
+          "en": "Then you can help me understand this page!",
+          "id": "Kalau begitu, kamu bisa membantuku memahami halaman ini!"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Apa yang Bimo lakukan kemarin?",
+          "options": [
+            "Membuat layang-layang",
+            "Membeli buku",
+            "Membaca sebelum kelas"
+          ],
+          "answer": 0,
+          "why": "Bimo mengatakan I made a kite yesterday."
+        },
+        {
+          "prompt": "Usually read menunjukkan ...",
+          "options": [
+            "Kegiatan yang pasti telah selesai",
+            "Rutinitas",
+            "Rencana tahun depan"
+          ],
+          "answer": 1,
+          "why": "Usually menyatakan kebiasaan yang lazim dilakukan."
+        }
+      ]
+    }
+  ],
   "stories": []
 }
 ));
