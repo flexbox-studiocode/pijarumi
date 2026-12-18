@@ -1407,6 +1407,141 @@
       ]
     }
   ],
-  "stories": []
+  "stories": [
+    {
+      "id": "little-lantern",
+      "level": "amateur",
+      "title": "The Little Lantern",
+      "subtitle": "Lentera kecil di jalan pulang",
+      "paragraphs": [
+        {
+          "en": "Lumi has a little lantern. It is green. Nara has a big bag.",
+          "id": "Lumi punya lentera kecil. Warnanya hijau. Nara punya tas besar."
+        },
+        {
+          "en": "The path is dark. “Can you help me?” Nara asks. “Yes,” says Lumi. “Come with me.”",
+          "id": "Jalannya gelap. “Bisakah kamu membantuku?” tanya Nara. “Ya,” kata Lumi. “Ikutlah denganku.”"
+        },
+        {
+          "en": "They walk home together. “Your lantern is small, but your help is big,” says Nara. Lumi smiles.",
+          "id": "Mereka berjalan pulang bersama. “Lenteramu kecil, tetapi bantuanmu besar,” kata Nara. Lumi tersenyum."
+        }
+      ],
+      "vocabulary": [
+        [
+          "lantern",
+          "lentera"
+        ],
+        [
+          "path",
+          "jalan setapak"
+        ],
+        [
+          "together",
+          "bersama"
+        ]
+      ],
+      "moral": "Bantuan kecil tetap berarti bagi seseorang.",
+      "questions": [
+        {
+          "prompt": "Apa warna lentera Lumi?",
+          "options": [
+            "Hijau",
+            "Biru",
+            "Merah"
+          ],
+          "answer": 0,
+          "why": "Teks mengatakan It is green."
+        },
+        {
+          "prompt": "Mengapa Nara meminta bantuan?",
+          "options": [
+            "Tasnya kosong",
+            "Jalannya gelap",
+            "Ia mencari warna"
+          ],
+          "answer": 1,
+          "why": "Kalimat The path is dark menjelaskan kesulitannya."
+        },
+        {
+          "prompt": "Apa pesan cerita ini?",
+          "options": [
+            "Hanya benda besar yang berguna",
+            "Jangan membantu teman",
+            "Bantuan kecil bisa berarti besar"
+          ],
+          "answer": 2,
+          "why": "Lentera kecil Lumi membantu Nara pulang dengan aman."
+        }
+      ]
+    },
+    {
+      "id": "patient-seed",
+      "level": "rookie",
+      "title": "The Patient Seed",
+      "subtitle": "Benih yang tidak terburu-buru",
+      "paragraphs": [
+        {
+          "en": "Every morning, Bimo watered a seed beside the library. He checked the soil and waited. For six days, he saw nothing new.",
+          "id": "Setiap pagi, Bimo menyirami benih di samping perpustakaan. Ia memeriksa tanah dan menunggu. Selama enam hari, ia tidak melihat perubahan."
+        },
+        {
+          "en": "On the seventh morning, Lumi came with a spoon. “Shall we dig it up?” he asked. Bimo shook his head. “It is growing where we cannot see.”",
+          "id": "Pada pagi ketujuh, Lumi datang membawa sendok. “Bagaimana kalau kita gali?” tanyanya. Bimo menggeleng. “Ia tumbuh di tempat yang tidak bisa kita lihat.”"
+        },
+        {
+          "en": "The next week, a small shoot appeared. Lumi put the spoon away and brought water instead. Some progress happens quietly.",
+          "id": "Minggu berikutnya, tunas kecil muncul. Lumi menyimpan sendok dan membawa air sebagai gantinya. Sebagian kemajuan terjadi dalam diam."
+        }
+      ],
+      "vocabulary": [
+        [
+          "seed",
+          "benih"
+        ],
+        [
+          "soil",
+          "tanah"
+        ],
+        [
+          "shoot",
+          "tunas"
+        ]
+      ],
+      "moral": "Konsistensi dan kesabaran memberi ruang untuk tumbuh.",
+      "questions": [
+        {
+          "prompt": "Apa yang Bimo lakukan setiap pagi?",
+          "options": [
+            "Menggali benih",
+            "Menyirami benih",
+            "Mengecat perpustakaan"
+          ],
+          "answer": 1,
+          "why": "Bimo watered a seed every morning."
+        },
+        {
+          "prompt": "Mengapa Bimo menolak menggali?",
+          "options": [
+            "Ia memahami pertumbuhan bisa belum terlihat",
+            "Ia tidak suka Lumi",
+            "Tidak ada benih"
+          ],
+          "answer": 0,
+          "why": "Bimo mengatakan benih sedang tumbuh di tempat yang tidak terlihat."
+        },
+        {
+          "prompt": "Apa perubahan sikap Lumi di akhir?",
+          "options": [
+            "Ia meninggalkan semua tanaman",
+            "Ia menggali lebih cepat",
+            "Ia memilih merawat dan menunggu"
+          ],
+          "answer": 2,
+          "why": "Ia mengganti sendok dengan air untuk membantu pertumbuhan."
+        }
+      ]
+    }
+  ]
 }
 ));
