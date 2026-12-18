@@ -1283,6 +1283,128 @@
           "why": "Lumi mengusulkan percobaan terbatas sebelum perubahan besar."
         }
       ]
+    },
+    {
+      "id": "evidence-meeting",
+      "level": "master",
+      "title": "Bukti sebelum kesimpulan",
+      "setting": "Teman-teman mengevaluasi percobaan jam buka.",
+      "focus": "Batasi klaim dan usulkan langkah berikutnya.",
+      "lines": [
+        {
+          "who": "bimo",
+          "en": "Attendance rose during the trial, but we observed only two mornings.",
+          "id": "Kehadiran meningkat selama uji coba, tetapi kita hanya mengamati dua pagi."
+        },
+        {
+          "who": "nara",
+          "en": "That suggests interest, although the sample is limited.",
+          "id": "Itu mengisyaratkan minat, meskipun sampelnya terbatas."
+        },
+        {
+          "who": "lumi",
+          "en": "Could we say the new hours benefit everyone?",
+          "id": "Bisakah kita mengatakan jam baru bermanfaat bagi semua orang?"
+        },
+        {
+          "who": "bimo",
+          "en": "Not yet. We have not asked the students who could not attend.",
+          "id": "Belum. Kita belum bertanya kepada murid yang tidak bisa hadir."
+        },
+        {
+          "who": "nara",
+          "en": "Would you mind drafting a short survey?",
+          "id": "Apakah kamu berkenan menyusun survei singkat?"
+        },
+        {
+          "who": "lumi",
+          "en": "Of course. I will include an open question about barriers.",
+          "id": "Tentu. Aku akan menyertakan pertanyaan terbuka tentang hambatan."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Mengapa belum boleh mengatakan everyone benefits?",
+          "options": [
+            "Karena semua data salah",
+            "Karena murid yang tidak hadir belum ditanya",
+            "Karena survei selalu dilarang"
+          ],
+          "answer": 1,
+          "why": "Data awal tidak mencakup pengalaman murid yang tidak bisa hadir."
+        },
+        {
+          "prompt": "Langkah lanjutan apa yang disepakati?",
+          "options": [
+            "Mengabaikan kehadiran",
+            "Menutup uji coba tanpa evaluasi",
+            "Menyusun survei tentang hambatan"
+          ],
+          "answer": 2,
+          "why": "Lumi akan membuat survei dengan pertanyaan terbuka tentang hambatan."
+        }
+      ]
+    },
+    {
+      "id": "two-reports",
+      "level": "legend",
+      "title": "Dua laporan, satu pertanyaan",
+      "setting": "Nara dan Bimo menafsirkan temuan yang tampak berbeda.",
+      "focus": "Bedakan ukuran hasil dan susun sintesis.",
+      "lines": [
+        {
+          "who": "nara",
+          "en": "One report praises faster reading; another warns of weaker recall.",
+          "id": "Satu laporan memuji membaca lebih cepat; yang lain memperingatkan ingatan yang lebih lemah."
+        },
+        {
+          "who": "bimo",
+          "en": "They may be describing different outcomes rather than contradicting each other.",
+          "id": "Mereka mungkin menggambarkan hasil berbeda, bukan saling bertentangan."
+        },
+        {
+          "who": "lumi",
+          "en": "So speed is not the whole story.",
+          "id": "Jadi, kecepatan bukan keseluruhan cerita."
+        },
+        {
+          "who": "nara",
+          "en": "Exactly. We should compare the tasks, participants, and definitions of success.",
+          "id": "Tepat. Kita perlu membandingkan tugas, peserta, dan definisi keberhasilan."
+        },
+        {
+          "who": "bimo",
+          "en": "Taken together, the findings justify a trial measuring both speed and understanding.",
+          "id": "Jika dipertimbangkan bersama, temuan itu mendukung uji coba yang mengukur kecepatan dan pemahaman."
+        },
+        {
+          "who": "lumi",
+          "en": "And our conclusion should state what remains uncertain.",
+          "id": "Dan kesimpulan kita perlu menyebutkan apa yang masih belum pasti."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Apa sintesis yang didukung percakapan?",
+          "options": [
+            "Kecepatan selalu lebih penting",
+            "Kedua laporan pasti palsu",
+            "Uji kedua hasil: kecepatan dan pemahaman"
+          ],
+          "answer": 2,
+          "why": "Bimo menyarankan trial measuring both speed and understanding."
+        },
+        {
+          "prompt": "Not the whole story berarti ...",
+          "options": [
+            "Belum memberi gambaran lengkap",
+            "Tidak ada cerita tertulis",
+            "Semua fakta harus dibuang"
+          ],
+          "answer": 0,
+          "why": "Ungkapan ini menyatakan bahwa satu ukuran saja belum mencukupi."
+        }
+      ]
     }
   ],
   "stories": []
