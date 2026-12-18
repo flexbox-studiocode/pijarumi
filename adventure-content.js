@@ -1675,6 +1675,140 @@
           "why": "Was + powered menempatkan kincir sebagai penerima tindakan."
         }
       ]
+    },
+    {
+      "id": "mirror-market",
+      "level": "master",
+      "title": "The Mirror Market",
+      "subtitle": "Cermin yang hanya memantulkan pujian",
+      "paragraphs": [
+        {
+          "en": "In the Mirror Market, every stall sold a reflection that agreed with its owner. Lumi found this comforting: his reflection called every plan brilliant. Nara wondered whether comfort and good advice were necessarily the same.",
+          "id": "Di Pasar Cermin, setiap kios menjual pantulan yang selalu setuju dengan pemiliknya. Lumi merasa nyaman: pantulannya menyebut setiap rencana cemerlang. Nara bertanya-tanya apakah kenyamanan dan saran yang baik selalu sama."
+        },
+        {
+          "en": "When Lumi proposed a roof made entirely of paper, his mirror applauded. Bimo raised a concern about rain. “Your idea is creative,” he said, “but the material may not survive a storm. Could we test a small piece first?”",
+          "id": "Ketika Lumi mengusulkan atap yang seluruhnya dari kertas, cerminnya bertepuk tangan. Bimo mengkhawatirkan hujan. “Idemu kreatif,” katanya, “tetapi bahannya mungkin tidak tahan badai. Bisakah kita menguji potongan kecil dahulu?”"
+        },
+        {
+          "en": "The paper softened in water. Lumi kept the drawing but changed the material. He left the mirror at the market. For the first time, disagreement had felt less like rejection and more like a door opening.",
+          "id": "Kertas melunak dalam air. Lumi menyimpan gambar, tetapi mengganti bahannya. Ia meninggalkan cermin di pasar. Untuk pertama kali, perbedaan pendapat terasa bukan sebagai penolakan, melainkan pintu yang terbuka."
+        }
+      ],
+      "vocabulary": [
+        [
+          "reflection",
+          "pantulan"
+        ],
+        [
+          "applauded",
+          "bertepuk tangan"
+        ],
+        [
+          "rejection",
+          "penolakan"
+        ]
+      ],
+      "moral": "Teman yang baik dapat berbeda pendapat sambil tetap menghargaimu.",
+      "questions": [
+        {
+          "prompt": "Bagaimana Bimo menyampaikan keberatan?",
+          "options": [
+            "Mengejek Lumi",
+            "Mengakui kreativitas, menyebut risiko, lalu menyarankan tes",
+            "Menyembunyikan hasil tes"
+          ],
+          "answer": 1,
+          "why": "Bimo memisahkan penghargaan terhadap ide dari penilaian terhadap bahan."
+        },
+        {
+          "prompt": "Mengapa may not lebih tepat daripada pasti gagal sebelum tes?",
+          "options": [
+            "Karena hasilnya belum dipastikan",
+            "Karena semua kertas tahan air",
+            "Karena grammar tidak penting"
+          ],
+          "answer": 0,
+          "why": "May membatasi klaim ketika bukti uji belum tersedia."
+        },
+        {
+          "prompt": "Metafora a door opening menyiratkan ...",
+          "options": [
+            "Rumahnya tidak berpintu",
+            "Pasarnya tutup",
+            "Keberatan membuka kemungkinan perbaikan"
+          ],
+          "answer": 2,
+          "why": "Lumi melihat perbedaan pendapat sebagai peluang belajar."
+        }
+      ]
+    },
+    {
+      "id": "map-with-blank",
+      "level": "legend",
+      "title": "The Map with a Blank Space",
+      "subtitle": "Peta yang berani menyisakan ruang kosong",
+      "paragraphs": [
+        {
+          "en": "The royal mapmaker left a pale square at the centre of her finest map. The court called it a flaw. “A complete map,” the minister insisted, “must contain no uncertainty.” Nara noticed that the surrounding rivers had been drawn from travellers who disagreed.",
+          "id": "Pembuat peta kerajaan menyisakan persegi pucat di tengah peta terbaiknya. Istana menyebutnya cacat. “Peta yang lengkap,” desak menteri, “tak boleh memuat ketidakpastian.” Nara menyadari sungai di sekitarnya digambar dari kisah para pelancong yang berbeda pendapat."
+        },
+        {
+          "en": "One traveller described a broad river in spring; another remembered a dry channel in summer. Bimo suggested that both might be accurate within their own conditions. The blank square did not conceal a lack of effort; it recorded the boundary of what was known.",
+          "id": "Satu pelancong menggambarkan sungai lebar pada musim semi; yang lain mengingat alur kering saat musim panas. Bimo mengusulkan bahwa keduanya mungkin akurat dalam kondisi masing-masing. Persegi kosong itu bukan menyembunyikan kurangnya usaha, melainkan mencatat batas pengetahuan."
+        },
+        {
+          "en": "Rather than invent a confident line, the mapmaker added the dates of the accounts and planned another survey. The minister still disliked the empty space. Yet the travellers trusted the map more: it told them where certainty ended and careful attention should begin.",
+          "id": "Alih-alih menciptakan garis yang tampak pasti, pembuat peta menambahkan tanggal kisah dan merencanakan survei berikutnya. Menteri tetap tak menyukai ruang kosong itu. Namun, para pelancong lebih mempercayai peta: peta menunjukkan tempat kepastian berakhir dan kehati-hatian perlu dimulai."
+        }
+      ],
+      "vocabulary": [
+        [
+          "account",
+          "kisah / laporan"
+        ],
+        [
+          "channel",
+          "alur sungai"
+        ],
+        [
+          "survey",
+          "survei / pemetaan"
+        ]
+      ],
+      "moral": "Menyatakan batas pengetahuan dapat membuat informasi lebih dapat dipercaya.",
+      "questions": [
+        {
+          "prompt": "Apa penjelasan paling kuat untuk laporan sungai yang berbeda?",
+          "options": [
+            "Salah satunya pasti berbohong",
+            "Musim yang berbeda dapat menghasilkan keadaan berbeda",
+            "Semua peta tidak berguna"
+          ],
+          "answer": 1,
+          "why": "Teks secara eksplisit membandingkan musim semi dan musim panas."
+        },
+        {
+          "prompt": "Ruang kosong terutama melambangkan ...",
+          "options": [
+            "Batas pengetahuan yang diakui",
+            "Kemalasan yang telah terbukti",
+            "Daerah yang pasti tidak ada"
+          ],
+          "answer": 0,
+          "why": "Peta menandai wilayah yang belum cukup diketahui, bukan mengarang kepastian."
+        },
+        {
+          "prompt": "Tindakan mana menunjukkan sintesis yang bertanggung jawab?",
+          "options": [
+            "Menghapus semua laporan",
+            "Menggambar satu garis tanpa bukti",
+            "Mencatat tanggal laporan dan merencanakan survei"
+          ],
+          "answer": 2,
+          "why": "Langkah itu menghubungkan konteks sumber dan mengumpulkan bukti tambahan."
+        }
+      ]
     }
   ]
 }
