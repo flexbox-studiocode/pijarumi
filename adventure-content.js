@@ -227,6 +227,168 @@
           "why": "The apple adalah subjek tunggal, jadi memakai is."
         }
       ]
+    },
+    {
+      "id": "routines",
+      "level": "rookie",
+      "title": "Hari-hariku",
+      "goal": "Menjelaskan rutinitas dengan simple present.",
+      "rule": "Gunakan kata kerja dasar untuk I/you/we/they. Dengan he/she/it pada kalimat positif, banyak kata kerja mendapat -s. Pertanyaan memakai do atau does, diikuti kata kerja dasar.",
+      "examples": [
+        [
+          "I read every morning.",
+          "Aku membaca setiap pagi."
+        ],
+        [
+          "Nara reads after lunch.",
+          "Nara membaca setelah makan siang."
+        ],
+        [
+          "Does Bimo walk to school?",
+          "Apakah Bimo berjalan ke sekolah?"
+        ]
+      ],
+      "challenge": "Tulis satu kebiasaanmu dan satu kebiasaan temanmu.",
+      "questions": [
+        {
+          "prompt": "Lengkapi: She ___ every day.",
+          "options": [
+            "read",
+            "reads",
+            "reading"
+          ],
+          "answer": 1,
+          "why": "Subjek she dalam simple present positif memakai reads."
+        },
+        {
+          "prompt": "Pilih pertanyaan yang tepat.",
+          "options": [
+            "Does he plays?",
+            "Do he play?",
+            "Does he play?"
+          ],
+          "answer": 2,
+          "why": "Setelah does, gunakan kata kerja dasar play."
+        },
+        {
+          "prompt": "Every morning menunjukkan ...",
+          "options": [
+            "Rutinitas",
+            "Kejadian sekali di masa lalu",
+            "Larangan"
+          ],
+          "answer": 0,
+          "why": "Ungkapan ini berarti setiap pagi, sehingga cocok untuk kebiasaan."
+        }
+      ]
+    },
+    {
+      "id": "now",
+      "level": "rookie",
+      "title": "Apa yang sedang terjadi?",
+      "goal": "Membedakan kegiatan sekarang dari kebiasaan.",
+      "rule": "Present continuous dibentuk dengan am/is/are + kata kerja -ing. Gunakan untuk kejadian yang sedang berlangsung. Bentuk simple present lazim dipakai untuk rutinitas.",
+      "examples": [
+        [
+          "Lumi is reading now.",
+          "Lumi sedang membaca sekarang."
+        ],
+        [
+          "We are making a kite.",
+          "Kami sedang membuat layang-layang."
+        ],
+        [
+          "I read on Sundays.",
+          "Aku membaca pada hari Minggu."
+        ]
+      ],
+      "challenge": "Bandingkan satu kebiasaanmu dengan kegiatan yang sedang kamu lakukan.",
+      "questions": [
+        {
+          "prompt": "Lengkapi: They ___ cooking now.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": 1,
+          "why": "They berpasangan dengan are."
+        },
+        {
+          "prompt": "Pilih kalimat untuk kegiatan yang sedang berlangsung.",
+          "options": [
+            "I walk every day.",
+            "I walked yesterday.",
+            "I am walking now."
+          ],
+          "answer": 2,
+          "why": "Am walking menyatakan kegiatan yang sedang berlangsung."
+        },
+        {
+          "prompt": "Pilih bentuk lengkap.",
+          "options": [
+            "She is drawing.",
+            "She drawing.",
+            "She is draw."
+          ],
+          "answer": 0,
+          "why": "Present continuous membutuhkan is dan drawing."
+        }
+      ]
+    },
+    {
+      "id": "yesterday",
+      "level": "rookie",
+      "title": "Cerita kemarin",
+      "goal": "Menceritakan peristiwa selesai di masa lalu.",
+      "rule": "Simple past dipakai untuk peristiwa selesai. Banyak kata kerja mendapat -ed, tetapi bentuk tidak beraturan perlu dipelajari, misalnya go → went. Setelah did not, gunakan kata kerja dasar.",
+      "examples": [
+        [
+          "We visited the garden yesterday.",
+          "Kami mengunjungi taman kemarin."
+        ],
+        [
+          "Bimo went home early.",
+          "Bimo pulang lebih awal."
+        ],
+        [
+          "I did not see the bird.",
+          "Aku tidak melihat burung itu."
+        ]
+      ],
+      "challenge": "Ceritakan satu kegiatan kemarin, lalu satu hal yang tidak kamu lakukan.",
+      "questions": [
+        {
+          "prompt": "Bentuk lampau go adalah ...",
+          "options": [
+            "goed",
+            "goes",
+            "went"
+          ],
+          "answer": 2,
+          "why": "Go adalah kata kerja tidak beraturan: go → went."
+        },
+        {
+          "prompt": "Pilih kalimat negatif yang tepat.",
+          "options": [
+            "I did not went.",
+            "I did not go.",
+            "I not went."
+          ],
+          "answer": 1,
+          "why": "Did sudah menandai lampau; kata kerja berikutnya kembali ke go."
+        },
+        {
+          "prompt": "Yesterday berarti ...",
+          "options": [
+            "Kemarin",
+            "Besok",
+            "Setiap hari"
+          ],
+          "answer": 0,
+          "why": "Yesterday memberi penanda waktu masa lalu."
+        }
+      ]
     }
   ],
   "dialogues": [],
