@@ -24,13 +24,18 @@ test('account keys remain isolated even with delimiters and malformed records ca
 
 
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-function adventureHarness(){
+function adventureHarness(options={}){
   const elements=new Map(),events={},storage=new Map();let account='alice';
   storage.set(core.keyFor('alice'),JSON.stringify({scores:{'lesson:hello':2}}));
-  const element=selector=>{if(!elements.has(selector))elements.set(selector,{textContent:'',innerHTML:'',dataset:{},events:{},open:false,attributes:{},classList:{remove(){},add(){}},querySelector(){return null;},querySelectorAll(){return[];},addEventListener(name,fn){this.events[name]=fn;},setAttribute(name,value){this.attributes[name]=value;},focus(){},replaceChildren(){this.innerHTML='';},showModal(){this.open=true;},close(){if(this.open){this.open=false;this.events.close?.();}}});return elements.get(selector);};
+  const element=selector=>{if(!elements.has(selector))elements.set(selector,{textContent:'',innerHTML:'',dataset:{},events:{},open:false,attributes:{},classList:{remove(){},add(){}},querySelector(){return null;},querySelectorAll(){return[];},addEventListener(name,fn){const previous=this.events[name];this.events[name]=previous?(event)=>{previous(event);fn(event);}:fn;},setAttribute(name,value){this.attributes[name]=value;},focus(){},replaceChildren(){this.innerHTML='';},showModal(){this.open=true;},close(){if(this.open){this.open=false;this.events.close?.();}}});return elements.get(selector);};
   const context={document:{querySelector:element,querySelectorAll:()=>[],documentElement:{dataset:{}},addEventListener(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},location:{hash:'#petualangan'},window:{PijarumiAdventureContent:content,PijarumiAdventureCore:core,PijarumiMascots:{render:()=>'<svg></svg>'},pijarumi:{getAccount:()=>account,notify(){}},matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener:(name,fn)=>{events[name]=fn;}}};
+
+  const voices=[],notices=[];
+  context.window.pijarumi.notify=message=>notices.push(message);
+  if(options.speech){context.SpeechSynthesisUtterance=function(text){this.text=text;};context.window.speechSynthesis={speak:voice=>voices.push(voice),cancel(){}};}
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../adventure.js'),'utf8'),context);
-  return {element,storage,switchAccount(next){account=next;events['pijarumi:progress']();}};
+
+  return {element,storage,voices,notices,switchAccount(next){account=next;events['pijarumi:progress']();}};
 }
 test('changing account closes the adventure, clears previous content and restores only that account progress',()=>{
   const app=adventureHarness();assert.equal(app.element('#adventure-overview').textContent,'1 dari 30 latihan tuntas');
@@ -41,4 +46,22 @@ test('changing account closes the adventure, clears previous content and restore
 test('all advanced stories include bilingual passages and evidence-backed answer explanations',()=>{
   for(const story of content.stories){assert.equal(story.paragraphs.length,3);for(const p of story.paragraphs)assert.ok(p.en.length>35&&p.id.length>35);assert.ok(story.moral.length>20);assert.equal(story.vocabulary.length,3);}
   for(const lesson of content.lessons){assert.equal(lesson.examples.length,3);assert.ok(lesson.goal&&lesson.rule&&lesson.challenge);}
+});
+
+
+function requestVoice(app){
+  app.element('#adventure-next').events.click({currentTarget:{}});
+  app.element('#adventure-next-step').events.click();
+  const button={dataset:{adventureSpeak:'Hello, Nara!'},hasAttribute:name=>name==='data-adventure-speak'};
+  app.element('#adventure-body').events.click({target:{closest:selector=>selector==='button'?button:null}});
+}
+test('speech animates only the active session and late audio callbacks cannot revive a closed reader',()=>{
+  const app=adventureHarness({speech:true});requestVoice(app);assert.equal(app.voices.length,1);
+  app.voices[0].onstart();assert.equal(app.element('#adventure-dialog').attributes['data-speaking'],'true');assert.equal(app.element('#adventure-stop-speech').hidden,false);
+  app.switchAccount('bob');assert.equal(app.element('#adventure-dialog').attributes['data-speaking'],'false');assert.equal(app.element('#adventure-stop-speech').hidden,true);
+  app.voices[0].onstart();assert.equal(app.element('#adventure-dialog').attributes['data-speaking'],'false');app.voices[0].onerror({error:'interrupted'});assert.equal(app.notices.length,0);
+});
+test('stop speech clears the speaking pose and unavailable audio leaves reading usable',()=>{
+  const app=adventureHarness({speech:true});requestVoice(app);app.voices[0].onstart();app.element('#adventure-stop-speech').events.click();assert.equal(app.element('#adventure-stop-speech').hidden,true);assert.equal(app.element('#adventure-dialog').attributes['data-speaking'],'false');
+  const silent=adventureHarness();requestVoice(silent);assert.equal(silent.voices.length,0);assert.equal(silent.element('#adventure-dialog').open,true);assert.ok(silent.notices[0].includes('Teks tetap bisa dibaca'));
 });

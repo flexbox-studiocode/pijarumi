@@ -7,8 +7,20 @@
   function load(){try{return core.clean(JSON.parse(localStorage.getItem(core.keyFor(account))||'null'),content);}catch{return core.clean(null,content);}}
   function save(){try{localStorage.setItem(core.keyFor(account),JSON.stringify(state));}catch{window.pijarumi.notify('Latihan selesai, tetapi progres petualangan belum tersimpan. Periksa penyimpanan perangkat.');}}
   const label={lesson:'Materi',dialogue:'Percakapan',story:'Dongeng'};
-  function stopVoice(){if('speechSynthesis' in window)window.speechSynthesis.cancel();}
-  function speak(text){if(!('speechSynthesis' in window)){window.pijarumi.notify('Suara belum tersedia di browser ini. Teks tetap bisa dibaca.');return;}stopVoice();const voice=new SpeechSynthesisUtterance(text);voice.lang='en-GB';voice.rate=.85;voice.onerror=()=>window.pijarumi.notify('Suara Inggris belum tersedia di perangkat ini.');window.speechSynthesis.speak(voice);}
+
+  let speechSequence=0;
+  function speechState(speaking){dialog.setAttribute('data-speaking',String(speaking));$('#adventure-stop-speech').hidden=!speaking;}
+  function stopVoice(){speechSequence++;speechState(false);if('speechSynthesis' in window)window.speechSynthesis.cancel();}
+
+
+  function speak(text){
+    if(!('speechSynthesis' in window)){window.pijarumi.notify('Suara belum tersedia di browser ini. Teks tetap bisa dibaca.');return;}
+    stopVoice();const sequence=speechSequence,voice=new SpeechSynthesisUtterance(text);voice.lang='en-GB';voice.rate=.85;
+    voice.onstart=()=>{if(sequence===speechSequence&&dialog.open)speechState(true);};
+    voice.onend=()=>{if(sequence===speechSequence)speechState(false);};
+    voice.onerror=event=>{if(sequence!==speechSequence)return;speechState(false);if(!['canceled','interrupted'].includes(event.error))window.pijarumi.notify('Suara Inggris belum tersedia di perangkat ini.');};
+    try{window.speechSynthesis.speak(voice);}catch{speechState(false);window.pijarumi.notify('Suara belum bisa diputar. Kamu tetap bisa membaca teksnya.');}
+  }
   function show(){
     const result=core.summary(state,content),rank=result.ranks[result.current];
     $('#adventure-overview').textContent=result.completed+' dari '+result.total+' latihan tuntas';
@@ -80,6 +92,7 @@
   $('#adventure-next').addEventListener('click',event=>{const next=core.summary(state,content).next;open(next.type,next.id,event.currentTarget);});
   $('#adventure-prev').addEventListener('click',()=>{if(active?.mode==='read'&&active.step>0){stopVoice();active.step--;render();}});
   $('#adventure-next-step').addEventListener('click',()=>{if(!active||active.mode!=='read')return;stopVoice();const total=active.type==='lesson'?3:active.type==='dialogue'?active.item.lines.length:active.item.paragraphs.length;if(active.step<total-1)active.step++;else{active.mode='quiz';active.question=0;active.checked=false;}render();});
+  $('#adventure-stop-speech').addEventListener('click',()=>{stopVoice();$('#adventure-title').focus();});
   $('#adventure-close').addEventListener('click',()=>dialog.close());
   body.addEventListener('click',event=>{
     const button=event.target.closest('button');if(!button)return;
@@ -92,8 +105,9 @@
   dialog.addEventListener('close',()=>{stopVoice();const opener=active?.opener;active=null;body.replaceChildren();if(opener?.isConnected)opener.focus();else if(location.hash==='#petualangan')$('#adventure-next').focus();});
   window.addEventListener('pijarumi:progress',()=>{const next=window.pijarumi.getAccount();if(next===account)return;dialog.close();body.replaceChildren();account=next;state=load();level=content.levels[core.summary(state,content).current].id;show();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice();});
+  const heroAvatar=$('.hero-art .lumi-large');if(heroAvatar)heroAvatar.outerHTML=mascots.render('lumi').replace('class="character-art','class="lumi-large character-art');
   $('#adventure-home-mascot').innerHTML=mascots.render('lumi');
-  $('#adventure-heading-mascot').innerHTML=mascots.render('lumi');
+  $('#adventure-heading-mascot').innerHTML='<button type="button" id="adventure-heading-greet" class="companion-greet" aria-label="Sapa Lumi, teman belajarmu">'+mascots.render('lumi')+'</button>';
   
   renderers.dialogue=item=>{
     const line=item.lines[active.step],character=content.characters.find(c=>c.id===line.who),history=item.lines.slice(0,active.step);
@@ -113,7 +127,12 @@
   motionMedia.addEventListener('change',applyMotion);applyMotion();
   const greetings=['Hai! Aku Lumi. Mau mulai dari satu materi pendek?','Kalau jawabanmu belum tepat, baca alasannya lalu coba lagi.','Dengarkan satu kalimat, lalu tirukan pelan-pelan.'];let greeting=0;
   $('#adventure-home-mascot').innerHTML='<button type="button" id="adventure-greet" aria-label="Sapa Lumi, maskot Pijarumi">'+mascots.render('lumi')+'</button>';
-  $('#adventure-greet').addEventListener('click',event=>{window.pijarumi.notify(greetings[greeting++%greetings.length]);const el=event.currentTarget;el.classList.remove('is-waving');void el.offsetWidth;el.classList.add('is-waving');});
+
+  const shortGreetings=['Satu materi dulu? Aku temani.','Belum tepat? Kita coba lagi.','Dengar, lalu tirukan perlahan.'];
+  function greet(event){const index=greeting++%greetings.length,message=greetings[index];$('#companion-message').textContent=shortGreetings[index];const el=event.currentTarget;el.classList.remove('is-waving');void el.offsetWidth;el.classList.add('is-waving');if(el.id==='adventure-greet')window.pijarumi.notify(message);}
+  $('#adventure-greet').addEventListener('click',greet);
+  $('#adventure-heading-greet').addEventListener('click',greet);
+
 
   $('#adventure-cast').innerHTML=content.characters.map(c=>'<div class="cast-member">'+mascots.render(c.id)+'<strong>'+c.name+'</strong><small>'+c.role+'</small></div>').join('');
   level=content.levels[core.summary(state,content).current].id;show();

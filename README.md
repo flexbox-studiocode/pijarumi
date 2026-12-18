@@ -145,3 +145,12 @@ Progres jalur ini memakai kunci localStorage per akun pijarumi-adventure-v1:...,
 Maskot digambar menggunakan SVG lokal. Animasi kedipan, sayap, cahaya, pergantian dialog, dan perayaan bisa dijeda dari Petualangan. Preferensi gerakan mengikuti pengaturan perangkat ketika belum dipilih sendiri. Pembacaan suara selalu dipicu tombol; tidak ada audio otomatis, izin mikrofon, atau layanan gambar eksternal. Seluruh konten masuk cache PWA setelah pemuatan shell versi terbaru selesai.
 
 Validasi rilis: pemeriksaan sintaks, build, tes regresi, pratinjau lokal materi sampai hasil, pergantian karakter, terjemahan dongeng, dan tata letak pembaca pada lebar 390 serta 320 piksel. Pratinjau QA memakai server terpisah di luar repo; login produksi tetap wajib. Penerimaan email dan pemasangan fisik pada HP tidak diuji ulang pada rilis ini.
+
+
+### Kenyamanan mobile dan teman yang lebih ekspresif
+
+Tampilan HP memakai jenjang yang bisa digeser, tombol kegiatan yang tetap terlihat saat menelusuri katalog, pembaca dengan area sentuh lebih lapang, dan kontras beranda yang lebih jelas. Lumi pada beranda dan petualangan memakai artwork yang sama. Sapa Lumi melalui tombol maskot untuk melihat respons singkat; gambar maskot bukan pengganti petunjuk navigasi.
+
+Suara hanya diputar setelah pengguna menekan tombol. Maskot pada adegan aktif memakai pose berbicara selama event pemutaran suara berlangsung, dan tombol Hentikan suara tersedia saat itu. Menutup kegiatan, mengganti akun, mengganti bagian, atau menyembunyikan tab menghentikan suara dan pose. Callback suara yang terlambat tidak boleh mengaktifkan kembali pose sesi lama. Kartu katalog diam agar gerakan terkonsentrasi pada teman utama dan pembicara saat ini. Jeda animasi dan preferensi reduced motion tetap didukung.
+
+QA tambahan: respons sapaan, pergantian dialog, pembaca cerita panjang pada lebar 320 piksel, beranda dan petualangan pada 390 piksel, serta tes penghentian/pemisahan sesi suara. Kualitas pengucapan dan ketersediaan suara mengikuti browser/perangkat; sinkronisasi mulut hanya indikator pemutaran, bukan lip-sync fonem.
