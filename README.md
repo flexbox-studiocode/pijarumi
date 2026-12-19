@@ -154,3 +154,12 @@ Tampilan HP memakai jenjang yang bisa digeser, tombol kegiatan yang tetap terlih
 Suara hanya diputar setelah pengguna menekan tombol. Maskot pada adegan aktif memakai pose berbicara selama event pemutaran suara berlangsung, dan tombol Hentikan suara tersedia saat itu. Menutup kegiatan, mengganti akun, mengganti bagian, atau menyembunyikan tab menghentikan suara dan pose. Callback suara yang terlambat tidak boleh mengaktifkan kembali pose sesi lama. Kartu katalog diam agar gerakan terkonsentrasi pada teman utama dan pembicara saat ini. Jeda animasi dan preferensi reduced motion tetap didukung.
 
 QA tambahan: respons sapaan, pergantian dialog, pembaca cerita panjang pada lebar 320 piksel, beranda dan petualangan pada 390 piksel, serta tes penghentian/pemisahan sesi suara. Kualitas pengucapan dan ketersediaan suara mengikuti browser/perangkat; sinkronisasi mulut hanya indikator pemutaran, bukan lip-sync fonem.
+
+
+### Daftar dan verifikasi Gmail
+
+Pendaftaran mengirim permintaan Supabase signUp dengan emailRedirectTo menuju alamat aplikasi, lalu selalu menampilkan langkah verifikasi. Pengaturan publik backend diperiksa: pendaftaran email aktif dan mailer_autoconfirm=false. SMTP khusus Resend aktif dengan nama pengirim SakuPintar, karena layanan akun ini dipakai bersama aplikasi Saku_Pintar. Tampilan menyebut pengirim tersebut agar email mudah dicari di Gmail; template/pengirim aplikasi lain tidak diganti.
+
+Alur daftar menampilkan tiga langkah, alamat tujuan, tombol Buka Gmail, panduan Spam/Promosi, koreksi alamat, serta kirim ulang dengan jeda 60 detik yang terlihat. Alamat yang menunggu disimpan sementara di sessionStorage tab selama maksimal 30 menit, tanpa kata sandi atau token. Penyimpanan itu hanya memulihkan tampilan verifikasi dan tidak membuka akses. Email lain selain Gmail tetap didukung. Akun yang sudah aktif tidak dipaksa mendaftar ulang: gunakan Masuk atau Lupa kata sandi.
+
+Pengujian menggunakan klien auth tiruan untuk menguji redirect signup/resend, pemblokiran akun belum terverifikasi, cooldown, pemulihan langkah setelah refresh, serta pembersihan data saat berhasil masuk. Pemeriksaan konfigurasi SMTP bukan bukti email telah tiba di inbox Gmail; pengiriman dan penerimaan sungguhan perlu pendaftaran baru dengan alamat milik pengguna.

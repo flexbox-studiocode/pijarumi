@@ -13,14 +13,16 @@ function app(options={}){
   const query={select(){return this;},eq(){return this;},order(){return this;},range:async()=>({data:[],error:null})};
   const auth={
     onAuthStateChange:fn=>{onAuth=fn;},
-    signUp:async()=>{if(options.signupSession)onAuth('SIGNED_IN',options.signupSession);return {data:{user:options.signupSession?.user,session:options.signupSession||null},error:null};},
+    signUp:async(args)=>{requests.push({kind:'signup',...args});if(options.signupSession)onAuth('SIGNED_IN',options.signupSession);return {data:{user:options.signupSession?.user,session:options.signupSession||null},error:null};},
+    resend:async(args)=>{requests.push({kind:'resend',...args});return {error:options.resendError||null};},
     signOut:async()=>{onAuth('SIGNED_OUT',null);return {error:null};},
     signInWithPassword:async()=>({data:{session:null},error:{code:'email_not_confirmed'}}),
     resetPasswordForEmail:async(email,opts)=>{requests.push({email,...opts});return {error:null};}
   };
   const context={console,URL,navigator:{onLine:true},location:{href:'https://example.com/pijarumi/?source=installed'},setTimeout,clearTimeout,queueMicrotask,document:{body:{classList:{contains:c=>classes.has(c),toggle:(c,on)=>on?classes.add(c):classes.delete(c)}},querySelector:element,querySelectorAll:()=>[]},window:{PIJARUMI_CONFIG:{supabaseUrl:'https://test.supabase.co',supabasePublishableKey:'public-test-key'},PijarumiSupabase:{createClient:()=>({auth,from:()=>query})},pijarumi:{getAccount:()=>account,switchAccount:id=>{account=id;},getLedger:()=>({events:[]}),mergeCloud(){},notify(){}},addEventListener(){}}};
+  const storage=options.storage||new Map();context.sessionStorage={getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)};if(options.clock)context.Date={now:options.clock};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../auth.js'),'utf8'),context);
-  return {element,requests,gated:()=>classes.has('auth-gated'),emit:async(event,session)=>{onAuth(event,session);await new Promise(resolve=>setTimeout(resolve,10));}};
+  return {element,requests,storage,gated:()=>classes.has('auth-gated'),emit:async(event,session)=>{onAuth(event,session);await new Promise(resolve=>setTimeout(resolve,10));}};
 }
 test('logged-out visitors see login first and cannot dismiss it with Escape',()=>{
   const a=app();assert.equal(a.gated(),true);assert.equal(a.element('#auth-dialog').open,true);
@@ -70,4 +72,25 @@ test('unconfirmed login explains verification and forgot-password sends the corr
   a.element('#auth-email').value='new@gmail.com';await a.element('#auth-form').events.submit({preventDefault(){}});
   assert.equal(a.requests[0].email,'new@gmail.com');assert.equal(a.requests[0].redirectTo,'https://example.com/pijarumi/');
   assert.match(a.element('#auth-message').textContent,/tautan pemulihan/);assert.equal(a.gated(),true);
+});
+
+
+test('signup sends a verification redirect and protects resend with a real cooldown',async()=>{
+  let now=100000;const a=app({clock:()=>now});a.element('#switch-auth').events.click();
+  a.element('#auth-email').value=' learner@gmail.com ';a.element('#auth-password').value='test-password';await a.element('#auth-form').events.submit({preventDefault(){}});
+  const signup=a.requests.find(r=>r.kind==='signup');assert.equal(signup.email,'learner@gmail.com');assert.equal(signup.options.emailRedirectTo,'https://example.com/pijarumi/');assert.equal(a.gated(),true);
+  assert.match(a.element('#auth-content').innerHTML,/https:\/\/mail.google.com\//);assert.equal(a.element('#resend-verification').disabled,true);assert.match(a.element('#resend-verification').textContent,/60 detik/);
+  await a.element('#resend-verification').events.click();assert.equal(a.requests.filter(r=>r.kind==='resend').length,0);
+  now+=61000;await a.element('#resend-verification').events.click();const resend=a.requests.find(r=>r.kind==='resend');assert.equal(resend.type,'signup');assert.equal(resend.email,'learner@gmail.com');assert.equal(resend.options.emailRedirectTo,'https://example.com/pijarumi/');assert.equal(a.element('#resend-verification').disabled,true);
+  a.element('#verification-login').events.click();assert.equal(a.element('#auth-email').value,'learner@gmail.com');assert.equal(a.storage.size,0);
+});
+test('refresh can restore pending verification without granting access and verified sign-in clears it',async()=>{
+  const storage=new Map([['pijarumi-pending-verification-v1',JSON.stringify({email:'new@gmail.com',createdAt:100000,resendAfter:160000})]]);
+  const a=app({storage,clock:()=>110000});assert.equal(a.gated(),true);assert.match(a.element('#auth-content').innerHTML,/new@gmail.com/);assert.match(a.element('#resend-verification').textContent,/50 detik/);
+  await a.emit('INITIAL_SESSION',{user:{id:'verified',email:'new@gmail.com',email_confirmed_at:'2026-11-28T00:00:00Z'}});assert.equal(a.gated(),false);assert.equal(storage.size,0);
+});
+test('expired pending verification is discarded and correcting email preserves the address for editing',async()=>{
+  const storage=new Map([['pijarumi-pending-verification-v1',JSON.stringify({email:'old@gmail.com',createdAt:1,resendAfter:2})]]);
+  const a=app({storage,clock:()=>2000000});assert.match(a.element('#auth-content').innerHTML,/Masuk ke Pijarumi/);assert.equal(storage.size,0);
+  await a.emit('SIGNED_IN',{user:{id:'unverified',email:'typo@gmail.com',email_confirmed_at:null}});a.element('#change-email').events.click();assert.equal(a.element('#auth-email').value,'typo@gmail.com');assert.match(a.element('#auth-content').innerHTML,/Daftar & kirim verifikasi/);assert.equal(a.gated(),true);
 });
