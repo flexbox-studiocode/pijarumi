@@ -16,5 +16,8 @@
     const progress=window.PijarumiAdventureCore.summary(saved,window.PijarumiAdventureContent);$('#club-adventure-count').textContent=progress.completed+' / '+progress.total;
   }
   window.addEventListener('pijarumi:progress',overview);window.addEventListener('pijarumi:adventure',overview);window.addEventListener('hashchange',overview);overview();
+  const reading=$('#club-reading-size');let large=false;try{large=localStorage.getItem('pijarumi-club-reading')==='large';}catch{}
+  function readingSize(){document.documentElement.dataset.clubReading=large?'large':'normal';reading.setAttribute('aria-pressed',String(large));reading.setAttribute('aria-label',large?'Kembalikan ukuran teks petualangan':'Perbesar teks petualangan');}
+  reading.addEventListener('click',()=>{large=!large;try{localStorage.setItem('pijarumi-club-reading',large?'large':'normal');}catch{}readingSize();});readingSize();
   // EXPERIENCE_FEATURES
 })();
