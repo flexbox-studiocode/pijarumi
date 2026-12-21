@@ -19,5 +19,6 @@
   const reading=$('#club-reading-size');let large=false;try{large=localStorage.getItem('pijarumi-club-reading')==='large';}catch{}
   function readingSize(){document.documentElement.dataset.clubReading=large?'large':'normal';reading.setAttribute('aria-pressed',String(large));reading.setAttribute('aria-label',large?'Kembalikan ukuran teks petualangan':'Perbesar teks petualangan');}
   reading.addEventListener('click',()=>{large=!large;try{localStorage.setItem('pijarumi-club-reading',large?'large':'normal');}catch{}readingSize();});readingSize();
+  function route(){document.documentElement.dataset.clubPage=location.hash.slice(1)||'belajar';}window.addEventListener('hashchange',route);route();
   // EXPERIENCE_FEATURES
 })();
