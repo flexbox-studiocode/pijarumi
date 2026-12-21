@@ -77,7 +77,7 @@
     body.querySelector('[data-next-question]')?.focus();
   }
   function finish(){
-    const before=core.summary(state,content);state=core.record(state,active.type,active.item.id,active.score,content);save();
+    const before=core.summary(state,content);state=core.record(state,active.type,active.item.id,active.score,content);save();window.dispatchEvent?.(new CustomEvent('pijarumi:adventure'));
     const after=core.summary(state,content);active.promoted=after.current>before.current||after.allDone&&!before.allDone;active.mode='result';show();renderResult();
   }
   function renderResult(){

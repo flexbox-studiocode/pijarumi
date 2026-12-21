@@ -6,5 +6,15 @@
   toggle.addEventListener('click',()=>{compact=!compact;try{localStorage.setItem('pijarumi-club-nav',compact?'compact':'full');}catch{}navigation();});
   document.querySelectorAll('.sidebar .nav-item').forEach(button=>{const label=button.textContent.trim();button.setAttribute('aria-label',label);button.setAttribute('title',label);});
   navigation();
+  
+  function overview(){
+    const account=window.pijarumi.getAccount(),summary=window.PijarumiProgress.summary(window.pijarumi.getLedger());
+    const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    $('#club-lessons-count').textContent=summary.completed.length+' / '+window.pijarumi.getLessons().length;
+    $('#club-daily-status').textContent=(Number(summary.days[day])||0)+' XP';
+    let saved=null;try{saved=JSON.parse(localStorage.getItem(window.PijarumiAdventureCore.keyFor(account))||'null');}catch{}
+    const progress=window.PijarumiAdventureCore.summary(saved,window.PijarumiAdventureContent);$('#club-adventure-count').textContent=progress.completed+' / '+progress.total;
+  }
+  window.addEventListener('pijarumi:progress',overview);window.addEventListener('pijarumi:adventure',overview);window.addEventListener('hashchange',overview);overview();
   // EXPERIENCE_FEATURES
 })();
