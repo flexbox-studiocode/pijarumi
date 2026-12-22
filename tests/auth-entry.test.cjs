@@ -13,7 +13,7 @@ function app(options={}){
   const query={select(){return this;},eq(){return this;},order(){return this;},range:async()=>({data:[],error:null})};
   const auth={
     onAuthStateChange:fn=>{onAuth=fn;},
-    signUp:async(args)=>{requests.push({kind:'signup',...args});if(options.signupSession)onAuth('SIGNED_IN',options.signupSession);return {data:{user:options.signupSession?.user,session:options.signupSession||null},error:null};},
+    signUp:async(args)=>{requests.push({kind:'signup',...args});if(options.signupSession)onAuth('SIGNED_IN',options.signupSession);return {data:{user:options.signupUser||options.signupSession?.user,session:options.signupSession||null},error:options.signupError||null};},
     resend:async(args)=>{requests.push({kind:'resend',...args});return {error:options.resendError||null};},
     signOut:async()=>{onAuth('SIGNED_OUT',null);return {error:null};},
     signInWithPassword:async()=>({data:{session:null},error:{code:'email_not_confirmed'}}),
@@ -93,4 +93,24 @@ test('expired pending verification is discarded and correcting email preserves t
   const storage=new Map([['pijarumi-pending-verification-v1',JSON.stringify({email:'old@gmail.com',createdAt:1,resendAfter:2})]]);
   const a=app({storage,clock:()=>2000000});assert.match(a.element('#auth-content').innerHTML,/Masuk ke Pijarumi/);assert.equal(storage.size,0);
   await a.emit('SIGNED_IN',{user:{id:'unverified',email:'typo@gmail.com',email_confirmed_at:null}});a.element('#change-email').events.click();assert.equal(a.element('#auth-email').value,'typo@gmail.com');assert.match(a.element('#auth-content').innerHTML,/Daftar & kirim verifikasi/);assert.equal(a.gated(),true);
+});
+
+test('duplicate signup never claims that another verification email was sent and keeps access gated',async()=>{
+ for(const options of [{signupUser:{identities:[]}},{signupError:{code:'user_already_exists'}},{signupError:{code:'email_exists'}}]){
+  const a=app(options);a.element('#switch-auth').events.click();a.element('#auth-email').value='existing@gmail.com';a.element('#auth-password').value='test-password';await a.element('#auth-form').events.submit({preventDefault(){}});
+  assert.match(a.element('#auth-content').innerHTML,/Masuk ke Pijarumi/);assert.doesNotMatch(a.element('#auth-content').innerHTML,/Verifikasi emailmu dulu/);assert.match(a.element('#auth-message').textContent,/tidak membuat akun baru/);assert.equal(a.element('#auth-email').value,'existing@gmail.com');assert.equal(a.element('#auth-password').value,'');assert.equal(a.storage.size,0);assert.equal(a.gated(),true);assert.equal(a.requests.filter(r=>r.kind==='resend').length,0);
+ }
+});
+test('a real new email identity still requires confirmation and stores only pending verification',async()=>{
+ const a=app({signupUser:{id:'new',identities:[{provider:'email'}]}});a.element('#switch-auth').events.click();a.element('#auth-email').value='new@gmail.com';a.element('#auth-password').value='test-password';await a.element('#auth-form').events.submit({preventDefault(){}});
+ assert.match(a.element('#auth-content').innerHTML,/Verifikasi emailmu dulu/);assert.equal(a.gated(),true);assert.equal(a.storage.size,1);assert.doesNotMatch([...a.storage.values()].join(''),/test-password/);
+});
+test('mail rate limits and server failures are visible without claiming successful signup',async()=>{
+ for(const [error,expected] of [[{code:'over_email_send_rate_limit',status:429},/Batas pengiriman email/],[{status:500,code:'unexpected_failure'},/gagal memproses/],[{code:'email_address_not_authorized'},/belum mengizinkan/]]){
+  const a=app({signupError:error});a.element('#switch-auth').events.click();a.element('#auth-email').value='new@gmail.com';a.element('#auth-password').value='test-password';await a.element('#auth-form').events.submit({preventDefault(){}});
+  assert.match(a.element('#auth-message').textContent,expected);assert.doesNotMatch(a.element('#auth-content').innerHTML,/Verifikasi emailmu dulu/);assert.equal(a.storage.size,0);assert.equal(a.gated(),true);
+ }
+});
+test('verification recovery preserves email and never automatically sends a password reset',async()=>{
+ const a=app();await a.emit('SIGNED_IN',{user:{id:'pending',email:'new@gmail.com',email_confirmed_at:null}});a.element('#verification-forgot-password').events.click();assert.match(a.element('#auth-content').innerHTML,/Kirim tautan pemulihan/);assert.equal(a.element('#auth-email').value,'new@gmail.com');assert.equal(a.requests.length,0);assert.equal(a.storage.size,0);assert.equal(a.gated(),true);
 });
