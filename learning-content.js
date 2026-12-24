@@ -50,5 +50,7 @@
     {name:'Angka',pairs:[['Three','Tiga'],['Five','Lima'],['Seven','Tujuh'],['Ten','Sepuluh']],sentences:[{words:['I','have','two','books.'],meaning:'Aku punya dua buku.'},{words:['I','have','one','apple.'],meaning:'Aku punya satu apel.'},{words:['How','many','books?'],meaning:'Berapa banyak buku?'}]},
     {name:'Makanan',pairs:[['Water','Air'],['Apple','Apel'],['Bread','Roti'],['Milk','Susu']],sentences:[{words:['I','like','rice.'],meaning:'Aku suka nasi.'},{words:['I','like','apples.'],meaning:'Aku suka apel.'},{words:['Some','bread,','please.'],meaning:'Tolong beri aku roti.'}]}
   ];
+  const curriculum=typeof module==='object'&&module.exports?require('./curriculum-content.js'):globalThis.PijarumiCurriculum;
+  books.push(...curriculum.books);
   return {books,topics};
 });

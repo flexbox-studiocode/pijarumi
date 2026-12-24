@@ -25,7 +25,7 @@
     $('#games-won-count').textContent=`${saved.wins} ronde selesai di perangkat ini`;
     $('#book-grid').innerHTML=filtered.length?filtered.map(book=>{
       const done=saved.completed.includes(book.id),position=saved.positions[book.id];
-      return `<button type="button" class="book-card ${book.color}" data-book="${book.id}" aria-label="Baca ${escape(book.title)}"><span class="book-cover" aria-hidden="true"><span class="book-series">PIJARUMI · A1</span><strong>${escape(book.cover)}</strong>${icon('book')}<small>${escape(book.tag)}</small></span><span class="book-details"><small>${escape(book.category)} · ${book.pages.length} halaman</small><strong>${escape(book.title)}</strong><span>${escape(book.description)}</span><span class="book-status">${done?'✓ Selesai dibaca':position!==undefined?`Lanjut halaman ${position+1}`:'Buka buku'}</span></span></button>`;
+      return `<button type="button" class="book-card ${book.color}" data-book="${book.id}" aria-label="Baca ${escape(book.title)}"><span class="book-cover" aria-hidden="true"><span class="book-series">PIJARUMI · ${escape(book.stage||'Dasar')}</span><strong>${escape(book.cover)}</strong>${icon('book')}<small>${escape(book.tag)}</small></span><span class="book-details"><small>${escape(book.category)} · ${book.pages.length} halaman</small><strong>${escape(book.title)}</strong><span>${escape(book.description)}</span><span class="book-status">${done?'✓ Selesai dibaca':position!==undefined?`Lanjut halaman ${position+1}`:'Buka buku'}</span></span></button>`;
     }).join(''):'<div class="library-empty"><h2>Belum ada buku yang cocok.</h2><p>Coba kata lain, misalnya “sapaan”, “angka”, atau “grammar”.</p><button type="button" class="secondary" id="clear-book-search">Reset pencarian</button></div>';
   }
   function openBook(id){const book=books.find(b=>b.id===id);if(!book)return;reading={book,page:saved.positions[id]??0};$('#reader-dialog').showModal();renderReader();}
@@ -46,7 +46,7 @@
     if(reading.page<reading.book.pages.length-1){reading.page++;renderReader();$('#reader-title').focus();}
     else{
       if(!saved.completed.includes(reading.book.id))saved.completed.push(reading.book.id);
-      save();renderLibrary();$('#reader-dialog').close();window.pijarumi.notify('Buku selesai. Sekarang coba kata-katanya di game!');
+      save();renderLibrary();$('#reader-dialog').close();window.pijarumi.notify('Buku selesai. Lanjutkan soal pemahaman di Petualangan pada jenjang yang sama.');
     }
   }
   $('#book-grid').addEventListener('click',event=>{

@@ -1,6 +1,7 @@
-/* Original Pijarumi learning material. Rank names describe this practice path, not a proficiency certificate. */
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PijarumiAdventureContent=factory();})(typeof globalThis!=='undefined'?globalThis:this,()=>('use strict',
-{
+/* Original Pijarumi material. School stages are learning guides, not certification. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./curriculum-content.js'));else root.PijarumiAdventureContent=factory(root.PijarumiCurriculum);})(typeof globalThis!=='undefined'?globalThis:this,(curriculum)=>{
+'use strict';
+const data={
   "characters": [
     {
       "id": "lumi",
@@ -1811,5 +1812,8 @@
       ]
     }
   ]
-}
-));
+};
+for(const stage of curriculum.stages){const rank=data.levels.find(r=>r.id===stage.level);rank.name+=' · '+stage.stage;rank.tag=stage.tag;rank.description=stage.tag+'. Pilih sesuai bekalmu; jenjang ini panduan belajar, bukan sertifikasi atau pengganti kurikulum sekolah.';}
+data.lessons=data.levels.flatMap(rank=>[...data.lessons.filter(l=>l.level===rank.id),...curriculum.lessons.filter(l=>l.level===rank.id)]);
+return data;
+});
