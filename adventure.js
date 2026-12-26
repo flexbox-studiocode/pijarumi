@@ -86,6 +86,7 @@
     body.innerHTML='<div class="adventure-result '+(passed?'is-passed':'')+'">'+mascots.render(passed?'lumi':'bimo')+'<span class="section-kicker">'+(active.promoted?'JENJANG BARU TERCAPAI':passed?'SATU LANGKAH LAGI TUNTAS':'TERUS BELAJAR, TANPA BURU-BURU')+'</span><h3>'+active.score+' dari '+active.item.questions.length+' jawaban tepat</h3><p>'+(passed?'Pemahaman ini tercatat. Kamu boleh mengulang kapan saja.':'Baca kembali materinya, lalu coba lagi. Skor terbaikmu tetap disimpan.')+'</p><div class="adventure-result-actions"><button type="button" class="secondary" data-restart-adventure>Baca ulang</button><button type="button" class="primary" data-close-adventure>Kembali ke petualangan</button></div><small>Progres petualangan tersimpan untuk akun ini di perangkat ini.</small></div>';
     $('#adventure-title').focus();
   }
+  window.addEventListener('pijarumi:open-practice',event=>{const item=content.lessons.find(l=>l.id===event.detail?.id);if(!item)return;level=item.level;tab='lesson';location.hash='petualangan';show();if(dialog.open)dialog.close();open('lesson',item.id,$('#adventure-next'));});
   $('#rank-list').addEventListener('click',event=>{const b=event.target.closest('[data-rank]');if(b){level=b.dataset.rank;show();}});
   document.querySelectorAll('[data-adventure-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.adventureTab;show();}));
   $('#adventure-cards').addEventListener('click',event=>{const b=event.target.closest('[data-open-adventure]');if(b)open(tab,b.dataset.openAdventure,b);});

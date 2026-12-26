@@ -31,6 +31,8 @@
   function openBook(id){const book=books.find(b=>b.id===id);if(!book)return;reading={book,page:saved.positions[id]??0};$('#reader-dialog').showModal();renderReader();}
   function renderReader(){
     const {book,page}=reading,chapter=book.pages[page];
+    $('#reader-level').textContent=book.stage||'Dasar';
+    $('#reader-practice').hidden=!window.PijarumiAdventureContent?.lessons.some(item=>item.id===book.id);
     $('#reader-series').textContent=`${book.category} · ${book.title}`;
     $('#reader-title').textContent=chapter.title;
     $('#reader-position').textContent=`${page+1} / ${book.pages.length}`;
@@ -55,6 +57,7 @@
   });
   $('#book-search').addEventListener('input',event=>{query=event.target.value.trim().toLocaleLowerCase('id');renderLibrary();});
   document.querySelectorAll('[data-book-category]').forEach(button=>button.addEventListener('click',()=>{category=button.dataset.bookCategory;document.querySelectorAll('[data-book-category]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderLibrary();}));
+  $('#reader-practice').addEventListener('click',()=>{if(!reading)return;const id=reading.book.id;$('#reader-dialog').close();window.dispatchEvent(new CustomEvent('pijarumi:open-practice',{detail:{id}}));});
   $('#reader-close').addEventListener('click',()=>$('#reader-dialog').close());
   $('#reader-prev').addEventListener('click',()=>{if(reading&&reading.page>0){reading.page--;renderReader();$('#reader-title').focus();}});
   $('#reader-next').addEventListener('click',nextPage);
