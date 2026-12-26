@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..');
 require('esbuild').buildSync({entryPoints:[path.join(root,'src/cloud.js')],bundle:true,minify:true,format:'iife',platform:'browser',target:['es2020'],outfile:path.join(root,'cloud.bundle.js'),legalComments:'linked'});
 const output=path.join(root,'dist');
 fs.mkdirSync(output,{recursive:true});
-for(const file of ['index.html','style.css','refresh.css','auth.css','polish.css','explore.css','school.css','finish.css','adventure.css','mobile-polish.css','redesign.css','native-app.css','sound-core.js','sound.js','native-ui.js','experience.js','adventure-content.js','adventure-core.js','mascots.js','adventure.js','school-core.js','school.js','curriculum-content.js','learning-content.js','play-core.js','explore.js','app.js','progress.js','pwa.js','auth.js','config.js','cloud.bundle.js','sw.js','manifest.webmanifest']){
+for(const file of ['index.html','style.css','refresh.css','auth.css','polish.css','explore.css','school.css','finish.css','adventure.css','mobile-polish.css','redesign.css','native-app.css','mobile-life.css','mascot-life.js','sound-core.js','sound.js','native-ui.js','experience.js','adventure-content.js','adventure-core.js','mascots.js','adventure.js','school-core.js','school.js','curriculum-content.js','learning-content.js','play-core.js','explore.js','app.js','progress.js','pwa.js','auth.js','config.js','cloud.bundle.js','sw.js','manifest.webmanifest']){
   fs.copyFileSync(path.join(root,file),path.join(output,file));
 }
 for(const dir of ['fonts','audio'])fs.cpSync(path.join(root,dir),path.join(output,dir),{recursive:true});

@@ -8,7 +8,7 @@
     "start": "node server.cjs",
     "build": "node scripts/build.cjs",
     "icons": "node scripts/build-icons.cjs",
-    "check": "node --check sound-core.js && node --check sound.js && node --check native-ui.js && node --check app.js && node --check auth.js && node --check progress.js && node --check pwa.js && node --check sw.js && node --check server.cjs && node --check curriculum-content.js && node --check learning-content.js && node --check play-core.js && node --check explore.js && node --check school.js && node --check school-core.js && node --check adventure-content.js && node --check adventure-core.js && node --check adventure.js && node --check mascots.js && node --check experience.js",
+    "check": "node --check mascot-life.js && node --check sound-core.js && node --check sound.js && node --check native-ui.js && node --check app.js && node --check auth.js && node --check progress.js && node --check pwa.js && node --check sw.js && node --check server.cjs && node --check curriculum-content.js && node --check learning-content.js && node --check play-core.js && node --check explore.js && node --check school.js && node --check school-core.js && node --check adventure-content.js && node --check adventure-core.js && node --check adventure.js && node --check mascots.js && node --check experience.js",
     "test": "node --test tests/*.test.cjs"
   },
   "dependencies": {

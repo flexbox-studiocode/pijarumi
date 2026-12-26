@@ -106,7 +106,7 @@
   dialog.addEventListener('close',()=>{stopVoice();const opener=active?.opener;active=null;body.replaceChildren();if(opener?.isConnected)opener.focus();else if(location.hash==='#petualangan')$('#adventure-next').focus();});
   window.addEventListener('pijarumi:progress',()=>{const next=window.pijarumi.getAccount();if(next===account)return;dialog.close();body.replaceChildren();account=next;state=load();level=content.levels[core.summary(state,content).current].id;show();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice();});
-  const heroAvatar=$('.hero-art .lumi-large');if(heroAvatar)heroAvatar.outerHTML=mascots.render('lumi').replace('class="character-art','class="lumi-large character-art');
+  const heroAvatar=$('.hero-art .lumi-large');if(heroAvatar)heroAvatar.outerHTML='<button type="button" id="hero-greet" class="hero-greet" aria-label="Sapa Lumi">'+mascots.render('lumi').replace('class="character-art','class="lumi-large character-art')+'<span class="hero-greet-hint" aria-hidden="true">Sapa Lumi</span></button><span id="hero-lumi-message" class="lumi-reaction-message" role="status" aria-live="polite"></span>';
   $('#adventure-home-mascot').innerHTML=mascots.render('lumi');
   $('#adventure-heading-mascot').innerHTML='<button type="button" id="adventure-heading-greet" class="companion-greet" aria-label="Sapa Lumi, teman belajarmu">'+mascots.render('lumi')+'</button>';
   
@@ -130,7 +130,8 @@
   $('#adventure-home-mascot').innerHTML='<button type="button" id="adventure-greet" aria-label="Sapa Lumi, maskot Pijarumi">'+mascots.render('lumi')+'</button>';
 
   const shortGreetings=['Satu materi dulu? Aku temani.','Belum tepat? Kita coba lagi.','Dengar, lalu tirukan perlahan.'];
-  function greet(event){const index=greeting++%greetings.length,message=greetings[index];$('#companion-message').textContent=shortGreetings[index];const el=event.currentTarget;el.classList.remove('is-waving');void el.offsetWidth;el.classList.add('is-waving');if(el.id==='adventure-greet')window.pijarumi.notify(message);}
+  function greet(event){const index=greeting++%greetings.length,message=greetings[index];$('#companion-message').textContent=shortGreetings[index];const el=event.currentTarget;if(el.id==='hero-greet')$('#hero-lumi-message').textContent=shortGreetings[index];if(el.id==='adventure-greet')window.pijarumi.notify(message);}
+  $('#hero-greet')?.addEventListener('click',greet);
   $('#adventure-greet').addEventListener('click',greet);
   $('#adventure-heading-greet').addEventListener('click',greet);
 

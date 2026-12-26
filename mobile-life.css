@@ -1,0 +1,76 @@
+/* Visible companions animate; catalogue illustrations stay still. */
+body .character-art,body .character-art *{animation:none!important}
+.character-art .character-body{transform-origin:105px 150px}
+.character-art .mascot-wing-left{transform-origin:72px 132px}
+.character-art .mascot-wing-right{transform-origin:135px 132px}
+.character-art .mascot-antennae{transform-origin:105px 67px}
+.character-art .mascot-eye-pair{transform-box:fill-box;transform-origin:center}
+.character-art[data-alive=true] .character-body{animation:life-hover 5.6s cubic-bezier(.45,0,.55,1) infinite!important}
+.character-art[data-alive=true] .mascot-eye-pair{animation:life-blink 7.8s linear infinite!important}
+.character-art[data-alive=true] .mascot-wing-left{animation:life-left-wing 2.8s ease-in-out infinite!important}
+.character-art[data-alive=true] .mascot-wing-right{animation:life-right-wing 2.8s ease-in-out infinite!important}
+.character-art[data-alive=true] .mascot-antennae{animation:life-antennae 5.6s ease-in-out infinite!important}
+.character-art[data-alive=true] .mascot-glow{animation:life-glow 5.6s ease-in-out infinite!important}
+.is-waving .character-art[data-alive=true] .mascot-wave-arm{animation:life-wave .85s ease-in-out 1!important;transform-origin:133px 142px}
+.is-waving .character-art[data-alive=true] .character-body{animation:life-greeting .85s ease-in-out 1!important}
+[data-speaking=true] .character-art[data-alive=true] .mascot-speaking-mouth{animation:life-speaking .6s ease-in-out infinite!important;transform-box:fill-box;transform-origin:center}
+@keyframes life-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+@keyframes life-blink{0%,42%,45%,83%,86%,100%{transform:scaleY(1)}43.5%,84.5%{transform:scaleY(.12)}}
+@keyframes life-left-wing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(7deg)}}
+@keyframes life-right-wing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-7deg)}}
+@keyframes life-antennae{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes life-glow{0%,100%{opacity:.8}50%{opacity:1}}
+@keyframes life-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-20deg)}40%,80%{transform:rotate(10deg)}}
+@keyframes life-greeting{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-5px) rotate(-4deg)}70%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes life-speaking{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+.hero-greet{border:0;background:none;padding:0;display:grid;place-items:center;width:100%;border-radius:30px;color:var(--app-green);cursor:pointer}
+.hero-greet:focus-visible{outline:3px solid #5277e0;outline-offset:3px}
+.hero-greet-hint{font-size:10px;font-weight:750;letter-spacing:.015em;color:#4a6643;background:#f5f9e9;border:1px solid #cadca8;border-radius:20px;padding:5px 10px;margin-top:-16px;position:relative}
+.lumi-reaction-message{position:absolute;bottom:10px;right:12px;background:#fff;border:1px solid #d3dfc0;border-radius:13px 13px 3px 13px;padding:8px 10px;max-width:160px;font-size:11px;line-height:1.5;color:#3e573b;z-index:2}
+.lumi-reaction-message:empty{display:none}
+.native-shortcuts .ui-icon{width:21px;height:21px;color:#38603f;flex-shrink:0}
+.native-shortcuts button{display:flex;align-items:center;justify-content:center;gap:8px}
+.native-tap{animation:life-press .18s ease-out!important}
+@keyframes life-press{0%,100%{transform:scale(1)}45%{transform:scale(.975)}}
+@media(max-width:700px){
+  .workspace{padding:24px 18px 108px!important}
+  .topbar{height:64px!important;background:#f4f7f2!important;backdrop-filter:none!important}
+  .mobile-brand{font-size:20px!important;letter-spacing:-.7px!important}.mobile-brand .brand-mark{width:27px;height:27px}
+  .top-stats .stat{background:#e8eee2!important;font-size:10px!important;border-radius:12px!important}
+  .sidebar{inset:auto 12px calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;height:68px!important;border-radius:24px!important;padding:7px!important;background:#fff!important;border:1px solid #dde6d7!important;box-shadow:0 6px 24px #173a2415!important;backdrop-filter:none!important}
+  .sidebar nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px!important;height:100%}
+  .sidebar .nav-item{padding:6px 2px!important;min-height:52px!important;gap:4px!important;font-size:10px!important;border-radius:17px!important;color:#65755e!important}
+  .sidebar .nav-item.active{color:#285437!important;background:#e8f3d8!important}
+  .sidebar .nav-item .nav-icon{height:20px!important}.sidebar .nav-item .ui-icon{width:20px!important;height:20px!important}
+  .page-heading{margin:0 0 20px!important}.page-heading h1{font-size:29px!important;line-height:1.16!important;margin:0 0 10px!important;letter-spacing:-1px!important}.page-heading p{font-size:13px!important;margin:0!important}
+  .native-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;margin:0 0 18px!important;overflow:visible!important}
+  .native-shortcuts button{flex-direction:column;gap:7px;padding:12px 5px!important;min-height:72px;font-size:11px!important;border-radius:18px!important;background:#fff!important;line-height:1.3}
+  .hero{grid-template-columns:minmax(0,1fr) 125px!important;padding:0!important;min-height:246px!important;gap:0!important;border-radius:26px!important;border:1px solid #d4e3b4!important;background:#e3efc7!important;margin-bottom:0!important;box-shadow:none!important}
+  .hero .hero-copy{padding:24px 0 24px 21px!important}.hero h2{font-size:28px!important;line-height:1.15!important;margin:14px 0 8px!important;max-width:10ch}
+  .hero .hero-copy>p{font-size:12px!important;margin-bottom:10px!important}.hero .lesson-facts{margin:10px 0 16px!important;font-size:10px!important;gap:8px!important}
+  .hero .hero-art{padding:0 10px 8px 0!important;min-width:0!important}.hero .hero-art:before{width:112px!important;height:112px!important;background:#cfdfad!important}
+  .hero .hero-art .character-art{width:130px!important;max-width:100%!important;height:157px!important;margin:0!important;transform:none!important}
+  .hero .primary{font-size:12px!important;padding:11px 14px!important;min-height:46px!important;max-width:100%;line-height:1.35!important}
+  .lumi-reaction-message{right:10px;bottom:9px;max-width:115px;font-size:10px;padding:7px 8px}.hero-greet-hint{font-size:9px;margin-top:-9px;padding:5px 8px}
+  .club-overview{gap:8px!important;margin:14px 0 20px!important}.club-stat{padding:13px 10px!important;border-radius:18px!important}.club-stat>span{font-size:8px!important;letter-spacing:.04em!important;line-height:1.5}.club-stat strong{font-size:19px!important}.club-stat small{display:none!important}
+  .adventure-home{border-radius:23px!important;box-shadow:none!important;padding:18px 16px!important;gap:12px!important}.adventure-home h2{font-size:22px!important;line-height:1.2!important}.adventure-home p{font-size:12px!important;line-height:1.6!important}
+  .unit,.daily-card,.word-card,.school-card{box-shadow:none!important;border-radius:22px!important}.lesson-row{border-radius:17px!important;min-height:78px!important}.lesson-label strong{font-size:15px!important}.lesson-label small{font-size:11px!important}
+  .explore-heading h1{font-size:29px!important;line-height:1.15!important;margin:8px 0 12px!important}.explore-heading{margin-bottom:16px!important}.section-heading h2{font-size:20px!important}
+  .book-grid{gap:12px!important}.book-card{border-radius:21px!important}.book-cover{height:auto!important;min-height:155px!important;padding:15px!important;justify-content:space-between!important}.book-cover strong{font-size:18px!important;line-height:1.23!important;letter-spacing:-.5px!important}.book-details{padding:12px!important}.book-details>strong{display:none}.book-details>small{font-size:10px!important;line-height:1.5!important}.book-status{font-size:11px!important;margin-top:8px!important}
+  .adventure-heading{grid-template-columns:minmax(0,1fr) 110px!important;gap:12px!important;margin:0 0 18px!important;padding-top:0!important}.adventure-heading h1{font-size:29px!important;line-height:1.14!important;letter-spacing:-.8px!important}.adventure-heading .companion-stage{width:110px!important;min-height:165px!important}.companion-stage #companion-message{font-size:10px;line-height:1.4;padding:7px 9px}.companion-ground{height:32px!important;bottom:10px!important}
+  .adventure-intro{padding:20px!important;border-radius:22px!important;box-shadow:none!important;background:#fff!important}.adventure-intro h2{font-size:21px!important}.adventure-controls{margin:10px 0 14px!important}
+  .rank-list{scrollbar-width:none!important;gap:8px!important}.rank-chip{flex-basis:145px!important;min-width:145px!important;padding:12px!important;min-height:68px!important}.rank-chip strong{font-size:12px!important;line-height:1.35}
+  .adventure-tabs{top:64px!important;background:#f4f7f2!important;backdrop-filter:none!important;padding:9px 0!important;gap:6px!important}.adventure-tabs button{border-radius:13px!important;font-weight:700!important}.adventure-tabs button[aria-pressed=true]{background:#255944!important;color:#fff!important;box-shadow:none!important}
+  .adventure-card{display:grid!important;grid-template-columns:86px minmax(0,1fr)!important;box-shadow:none!important;border-radius:22px!important}.adventure-card-art{height:100%!important;min-height:144px!important}.adventure-card-art>.character-art{width:85px!important;height:110px!important;max-width:100%!important}.adventure-card-art>span{display:none}.adventure-card-copy{padding:16px!important}.adventure-card-copy h3{font-size:17px!important;line-height:1.3!important}.adventure-card-copy>p{font-size:12px!important;line-height:1.55!important}.adventure-card-copy>small{font-size:10px!important}.adventure-card-copy .primary{min-height:41px!important;font-size:12px!important;padding:10px 14px!important}
+  .adventure-dialog-header{gap:10px!important;padding:18px 17px!important}.adventure-dialog-header h2{font-size:20px!important;line-height:1.25!important}.adventure-header-tools{gap:5px!important}.round-close,.club-reading-size{min-width:38px!important;width:38px!important;height:38px!important;min-height:38px!important;border-radius:13px!important}
+  .reader-scroll,.adventure-body{padding:19px!important}.adventure-body>h3{font-size:20px!important;letter-spacing:-.4px!important}.reader-character{background:#f1f6e9!important;border:1px solid #e0e8d8!important;border-radius:18px!important}.adventure-answer,.answer-option{font-size:15px!important;border-radius:17px!important;min-height:54px!important}
+  dialog::backdrop{backdrop-filter:none!important;background:#142c24a6!important}.page.active{animation:mobile-arrive .22s ease-out!important}.adventure-dialog[open],.reader-dialog[open],.play-dialog[open]{animation:mobile-sheet .24s cubic-bezier(.2,.7,.2,1)!important}
+  .achievement-link{margin-bottom:18px!important}.library-footnote,.adventure-disclaimer{padding-bottom:20px!important}.native-sound-dialog{border-radius:25px!important}
+}
+@media(max-width:360px){.workspace{padding-left:14px!important;padding-right:14px!important}.hero{grid-template-columns:minmax(0,1fr) 103px!important}.hero .hero-copy{padding-left:17px!important}.hero h2{font-size:25px!important}.hero .hero-art .character-art{width:108px!important;height:139px!important}.hero .hero-art:before{width:92px!important;height:92px!important}.native-shortcuts button{font-size:10px!important}.adventure-heading{grid-template-columns:minmax(0,1fr) 94px!important}.adventure-heading .companion-stage{width:94px!important}.adventure-heading h1{font-size:26px!important}.lumi-reaction-message{max-width:94px;font-size:9px}.adventure-card{grid-template-columns:72px minmax(0,1fr)!important}.adventure-card-art>.character-art{width:73px!important}.adventure-card-copy{padding:14px!important}}
+@keyframes mobile-arrive{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes mobile-sheet{from{opacity:.7;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* Preferences win over every idle, press, page, and dialog animation above. */
+@media(prefers-reduced-motion:reduce){body *,body *::before,body *::after{animation:none!important;transition:none!important}html body .page.active,html body dialog[open],html body .native-tap,:root :is(#belajar,#petualangan,#adventure-dialog) .character-art *{animation:none!important}}
+html[data-pijarumi-motion=reduce] body *,html[data-pijarumi-motion=reduce] body *::before,html[data-pijarumi-motion=reduce] body *::after{animation:none!important;transition:none!important}
+html[data-pijarumi-motion=reduce] .page.active,html[data-pijarumi-motion=reduce] dialog[open],html[data-pijarumi-motion=reduce] .native-tap,html[data-pijarumi-motion=reduce] :is(#belajar,#petualangan,#adventure-dialog) .character-art *{animation:none!important}

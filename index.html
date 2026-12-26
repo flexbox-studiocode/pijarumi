@@ -23,6 +23,7 @@
   <link rel="preload" href="fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="redesign.css">
   <link rel="stylesheet" href="native-app.css">
+  <link rel="stylesheet" href="mobile-life.css">
   <script src="progress.js" defer></script>
   <script src="school-core.js" defer></script>
   <script src="app.js" defer></script>
@@ -43,6 +44,7 @@
   <script src="sound-core.js" defer></script>
   <script src="sound.js" defer></script>
   <script src="native-ui.js" defer></script>
+  <script src="mascot-life.js" defer></script>
 </head>
 <body class="auth-gated"><a class="skip-link" href="#main-content">Langsung ke ruang belajar</a>
   <script>if('serviceWorker' in navigator){let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!refreshing){refreshing=true;location.reload();}});}</script>
@@ -111,7 +113,7 @@
       <section id="belajar" class="page active">
         <div class="page-heading"><div><div class="eyebrow">PIJARUMI ENGLISH CLUB</div><h1>Siap belajar<br>hari ini?</h1><p>Pilih satu langkah. Lumi menemanimu.</p></div><div class="heading-stamp"><span>✳</span><small>SMALL STEPS<br>BIG GLOW</small></div></div>
         <section class="install-banner"><span class="install-mark"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#pijarumi-mark"/></svg></span><div><strong>Satu tap, langsung belajar.</strong><p>Jadikan Pijarumi teman belajar di layar utama HP-mu.</p></div><button id="install-button" class="secondary" data-install>Pasang aplikasi</button></section>
-        <nav class="native-shortcuts" aria-label="Pilih kegiatan"><button type="button" data-page="petualangan">Materi & soal</button><button type="button" data-page="materi">Buku saku</button><button type="button" data-page="game">Main game</button></nav><div class="content-grid"><div class="learning-column">
+        <nav class="native-shortcuts" aria-label="Pilih kegiatan"><button type="button" <button type="button" data-page="petualangan"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chat"/></svg><span>Materi & soal</span></button><button type="button" data-page="materi"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-book"/></svg><span>Buku saku</span></button><button type="button" data-page="game"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-game"/></svg><span>Main game</span></button></nav><div class="content-grid"><div class="learning-column">
           <section class="hero"><div class="hero-copy"><span class="pill">PELAJARAN BERIKUTNYA</span><h2 id="next-lesson-title">Hello, dunia!</h2><p id="next-lesson-description">Sapaan sehari-hari</p><div class="lesson-facts"><span>5 soal</span><span>Level A1</span></div><button class="primary" id="continue-button">Mulai belajar</button><span class="hero-caption">Lumi menemanimu, satu kata setiap hari.</span></div><div class="hero-art"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span><span class="hello-bubble">You got this!</span><svg class="lumi-large" role="img" aria-label="Lumi si kunang-kunang ungu"><use href="#lumi"/></svg><span class="mascot-shadow"></span></div></section>
           <div class="club-overview" aria-label="Ringkasan belajarmu"><div class="club-stat"><span>PELAJARAN DASAR</span><strong id="club-lessons-count">0 / 5</strong><small>Langkah pertamamu</small></div><div class="club-stat"><span>PETUALANGAN</span><strong id="club-adventure-count">0 / 54</strong><small>Materi, dialog, cerita</small></div><div class="club-stat"><span>HARI INI</span><strong id="club-daily-status">0 XP</strong><small>Target harian 30 XP</small></div></div><div class="quick-stats"><div><span class="quick-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"/></svg></span><span><strong>5 menit</strong><small>Waktu untuk belajar</small></span></div><div><span class="quick-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-book"/></svg></span><span><strong>25 ungkapan</strong><small>Untuk langkah pertamamu</small></span></div><div><span class="quick-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-level"/></svg></span><span><strong>Level A1</strong><small>Mulai dari dasar</small></span></div></div>
           <section class="adventure-home"><div id="adventure-home-mascot"></div><div><h2>Temukan cerita<br>berikutnya.</h2><p>Materi dan soal dari SD sampai kuliah.</p><small id="adventure-home-progress">54 kegiatan untuk dijelajahi</small><button type="button" class="primary" data-page="petualangan">Jelajahi petualangan</button></div></section>
