@@ -36,3 +36,6 @@ button:disabled{cursor:default}button:not(:disabled):active{transform:translateY
 
 /* secondary action buttons */
 .primary:hover{background:#1c4937!important}.secondary{background:#fff!important;border:1px solid var(--app-line)!important;color:var(--app-ink)!important;border-radius:14px!important;min-height:44px;font-weight:650!important}
+
+/* form fields */
+input,select,textarea{border:1px solid #cedbcf!important;border-radius:14px!important;background:#fff!important;color:var(--app-ink)!important;font-size:16px!important}
