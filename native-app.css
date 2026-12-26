@@ -42,3 +42,6 @@ input,select,textarea{border:1px solid #cedbcf!important;border-radius:14px!impo
 
 /* section labels */
 .section-kicker,.eyebrow{font-family:inherit!important;color:var(--app-muted)!important;font-weight:700!important;letter-spacing:.1em!important;font-size:11px!important}
+
+/* desktop sidebar palette */
+.sidebar{background:#16392c!important;border:0!important;color:#f4f7ef!important}.sidebar .brand{color:#fff!important}.sidebar-caption{color:#a9c4b4!important}
