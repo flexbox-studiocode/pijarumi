@@ -45,3 +45,6 @@ input,select,textarea{border:1px solid #cedbcf!important;border-radius:14px!impo
 
 /* desktop sidebar palette */
 .sidebar{background:#16392c!important;border:0!important;color:#f4f7ef!important}.sidebar .brand{color:#fff!important}.sidebar-caption{color:#a9c4b4!important}
+
+/* navigation selection states */
+.sidebar .nav-item{border-radius:15px!important;color:#c3d8cb!important;font-size:14px!important;font-weight:600!important}.sidebar .nav-item.active{background:var(--app-lime)!important;color:#203822!important;box-shadow:none!important}.sidebar .nav-item:hover{background:#264c3c!important}.sidebar .nav-item.active:hover{background:#cdeb5a!important}
