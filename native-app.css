@@ -1,2 +1,5 @@
 /* Pijarumi app surfaces and locally hosted typography. */
 @font-face{font-family:"Nunito Sans";font-style:normal;font-weight:200 1000;font-display:swap;src:url("fonts/nunito-sans-latin.woff2") format("woff2")}
+
+/* app palette */
+:root{--app-ink:#172b24;--app-green:#255944;--app-lime:#d8f36a;--app-paper:#f4f7f2;--app-muted:#64756c;--app-line:#dfe7df;--app-radius:24px;color-scheme:light}
