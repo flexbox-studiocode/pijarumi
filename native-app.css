@@ -69,3 +69,6 @@ input,select,textarea{border:1px solid #cedbcf!important;border-radius:14px!impo
 
 /* dialog surfaces */
 dialog{border:1px solid var(--app-line)!important;border-radius:28px!important;box-shadow:0 28px 100px #15362730!important;background:#fff!important;color:var(--app-ink)!important}dialog::backdrop{background:#10281fcc!important;backdrop-filter:blur(7px)}
+
+/* reader and answer surfaces */
+.adventure-dialog-header,.reader-top,.reader-bottom,.adventure-bottom{background:#fff!important;border-color:var(--app-line)!important}.adventure-body,.reader-scroll{background:#fff!important}.adventure-prose,.reader-lead{font-size:17px!important;line-height:1.8!important;max-width:65ch;white-space:pre-line}.adventure-examples>div,.reader-example{border:1px solid var(--app-line)!important;border-radius:18px!important;background:#f7f9f5!important;padding:18px!important}.adventure-answer,.answer-option{border:2px solid var(--app-line)!important;border-radius:17px!important;min-height:56px;background:#fff!important;font-family:inherit!important;font-size:16px!important}.adventure-answer.is-correct,.answer-option.correct{background:#e4f2dc!important;border-color:#69a35d!important}.adventure-answer.is-wrong,.answer-option.wrong{background:#fff0ed!important;border-color:#da8574!important}
