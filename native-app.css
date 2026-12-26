@@ -6,3 +6,6 @@
 
 /* canvas scrolling */
 html{background:var(--app-paper);scroll-padding-top:84px}
+
+/* local body typography */
+body,button,input,select,textarea{font-family:"Nunito Sans",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-synthesis:none}
