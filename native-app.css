@@ -33,3 +33,6 @@ button:disabled{cursor:default}button:not(:disabled):active{transform:translateY
 
 /* primary action buttons */
 .primary{background:var(--app-green)!important;color:#fff!important;border:1px solid var(--app-green)!important;border-radius:16px!important;box-shadow:0 3px 0 #163c2c!important;min-height:48px;font-size:15px!important;font-weight:700!important;padding:13px 22px!important}
+
+/* secondary action buttons */
+.primary:hover{background:#1c4937!important}.secondary{background:#fff!important;border:1px solid var(--app-line)!important;color:var(--app-ink)!important;border-radius:14px!important;min-height:44px;font-weight:650!important}
