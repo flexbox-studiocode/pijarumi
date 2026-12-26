@@ -60,3 +60,6 @@ input,select,textarea{border:1px solid #cedbcf!important;border-radius:14px!impo
 
 /* library summaries */
 .library-footnote,.page-subtitle{font-size:13px!important;color:var(--app-muted)!important}.library-footnote{max-width:70ch}.library-summary,.play-summary{background:#e9efdf!important;border:0!important;border-radius:16px!important;padding:14px 18px!important;font-size:13px!important}.explore-heading p{max-width:48ch!important;font-size:15px!important}
+
+/* rank selection cards */
+.rank-chip{background:#fff!important;border:1px solid var(--app-line)!important;border-radius:16px!important;box-shadow:none!important}.rank-chip[aria-pressed=true]{background:#e6efdc!important;border-color:#749e73!important}.rank-chip strong{font-size:14px!important}.rank-chip small{font-size:11px!important}.rank-number{background:var(--app-green)!important;color:#fff!important;border-radius:12px!important}
