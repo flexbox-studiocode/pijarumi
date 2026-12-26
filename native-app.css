@@ -30,3 +30,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #52
 
 /* pressed and disabled buttons */
 button:disabled{cursor:default}button:not(:disabled):active{transform:translateY(2px) scale(.985)!important}
+
+/* primary action buttons */
+.primary{background:var(--app-green)!important;color:#fff!important;border:1px solid var(--app-green)!important;border-radius:16px!important;box-shadow:0 3px 0 #163c2c!important;min-height:48px;font-size:15px!important;font-weight:700!important;padding:13px 22px!important}
