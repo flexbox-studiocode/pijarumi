@@ -54,3 +54,6 @@ input,select,textarea{border:1px solid #cedbcf!important;border-radius:14px!impo
 
 /* book cover colour groups */
 .book-card.peach .book-cover{background:#f8e5d3!important}.book-card.blue .book-cover{background:#e1e9ff!important}.book-card.lilac .book-cover{background:#ebe5f9!important}.book-card.butter .book-cover{background:#f5efcd!important}.book-card.mint .book-cover{background:#e0efd9!important}
+
+/* scrollable book filters */
+.book-filters{gap:8px!important;flex-wrap:nowrap!important;overflow:auto!important;scrollbar-width:none;padding:4px 0 12px!important}.book-filters button{flex:0 0 auto;min-height:40px;border-radius:12px!important;border:1px solid var(--app-line)!important;background:#fff!important;color:var(--app-muted)!important;font-size:13px!important;font-weight:650!important}.book-filters button[aria-pressed=true]{background:var(--app-green)!important;color:#fff!important;border-color:var(--app-green)!important}
