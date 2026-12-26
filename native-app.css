@@ -48,3 +48,6 @@ input,select,textarea{border:1px solid #cedbcf!important;border-radius:14px!impo
 
 /* navigation selection states */
 .sidebar .nav-item{border-radius:15px!important;color:#c3d8cb!important;font-size:14px!important;font-weight:600!important}.sidebar .nav-item.active{background:var(--app-lime)!important;color:#203822!important;box-shadow:none!important}.sidebar .nav-item:hover{background:#264c3c!important}.sidebar .nav-item.active:hover{background:#cdeb5a!important}
+
+/* book card layout */
+.book-grid{gap:18px!important}.book-card{border-radius:22px!important;border:1px solid var(--app-line)!important;background:#fff!important;box-shadow:none!important;overflow:hidden}.book-cover{min-height:154px!important;background:#e6eedf!important}.book-cover strong{font-size:23px!important;line-height:1.15!important;letter-spacing:-.04em!important;font-family:inherit!important}.book-details{padding:18px!important}.book-details>span:not(.book-status){display:none}.book-details strong{font-size:17px!important;line-height:1.3!important}.book-card:hover{box-shadow:0 8px 22px #203c2912!important;transform:translateY(-3px)}
