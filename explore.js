@@ -33,7 +33,7 @@
     const {book,page}=reading,chapter=book.pages[page];
     $('#reader-level').textContent=book.stage||'Dasar';
     $('#reader-practice').hidden=!window.PijarumiAdventureContent?.lessons.some(item=>item.id===book.id);
-    $('#reader-series').textContent=`${book.category} · ${book.title}`;
+    $('#reader-series').textContent=book.stage?book.title:`${book.category} · ${book.title}`;
     $('#reader-title').textContent=chapter.title;
     $('#reader-position').textContent=`${page+1} / ${book.pages.length}`;
     $('#reader-progress').value=page+1;$('#reader-progress').max=book.pages.length;

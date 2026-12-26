@@ -99,3 +99,11 @@ dialog{border:1px solid var(--app-line)!important;border-radius:28px!important;b
 /* system and in-app reduced motion */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.native-home svg{transform:none!important}}
 html[data-pijarumi-motion=reduce] *,html[data-pijarumi-motion=reduce] *::before,html[data-pijarumi-motion=reduce] *::after{animation:none!important;transition:none!important}
+
+/* Narrow-screen corrections verified against the rendered app. */
+.sidebar{scrollbar-width:none}.sidebar::-webkit-scrollbar{display:none}
+.companion-stage #adventure-heading-mascot,.companion-greet{width:100%;max-width:100%;min-width:0}.companion-greet{padding:0!important}.companion-greet .character-art{width:100%!important;max-width:100%;height:auto!important}
+.reader-character{display:flex!important;align-items:center!important;gap:12px!important;min-height:0!important;padding:10px 14px!important;margin-bottom:20px!important}.reader-character .character-art{width:58px!important;height:66px!important;flex:0 0 58px}.reader-character>span{font-size:12px!important}
+.adventure-body>h3{font-size:22px!important;line-height:1.35!important}.native-reading-part summary{font-size:15px!important}
+html[data-club-reading=large] .adventure-prose,html[data-club-reading=large] .native-reading-part p{font-size:20px!important;line-height:1.85!important}
+@media(max-width:700px){.adventure-library-link{display:none!important}.explore-heading p{margin-bottom:0!important}.library-summary{margin:16px 0!important}.adventure-body>h3{font-size:20px!important}.reader-bottom{display:grid!important;grid-template-columns:auto minmax(30px,1fr) auto!important;gap:8px!important}#reader-prev{grid-column:1;grid-row:1}#reader-position{grid-column:2;grid-row:1;text-align:center;font-size:11px}#reader-next{grid-column:3;grid-row:1;font-size:11px!important;padding:10px!important;min-width:0!important}#reader-prev{font-size:11px!important;padding:10px!important}#reader-practice:not([hidden]){grid-column:1/-1;grid-row:2;width:100%;font-size:12px!important;min-height:38px!important}.library-footnote{padding-bottom:18px}}

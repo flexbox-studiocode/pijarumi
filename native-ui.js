@@ -10,6 +10,5 @@
   }).observe(body,{childList:true,subtree:true});
   function catalogue(){const content=window.PijarumiAdventureContent,library=window.PijarumiContent;if(!content||!library)return;$('#native-book-count').textContent=library.books.length+' buku · contoh & suara';$('#native-activity-count').textContent=window.PijarumiAdventureCore.items(content).length+' kegiatan · SD sampai kuliah';}
   window.addEventListener('pijarumi:content',catalogue);catalogue();
-  // Reading a book may jump directly to its assessed module, without changing account state.
-  document.addEventListener('pijarumi:practice',event=>{const item=window.PijarumiAdventureContent.lessons.find(l=>l.id===event.detail?.id);if(!item)return;location.hash='petualangan';window.dispatchEvent(new CustomEvent('pijarumi:open-practice',{detail:{id:item.id}}));});
+
 })();

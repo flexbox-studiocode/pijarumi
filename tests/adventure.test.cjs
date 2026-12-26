@@ -35,7 +35,7 @@ function adventureHarness(options={}){
   if(options.speech){context.SpeechSynthesisUtterance=function(text){this.text=text;};context.window.speechSynthesis={speak:voice=>voices.push(voice),cancel(){}};}
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../adventure.js'),'utf8'),context);
 
-  return {element,storage,voices,notices,switchAccount(next){account=next;events['pijarumi:progress']();}};
+  return {element,storage,voices,notices,openPractice(id){events['pijarumi:open-practice']({detail:{id}});},switchAccount(next){account=next;events['pijarumi:progress']();}};
 }
 test('changing account closes the adventure, clears previous content and restores only that account progress',()=>{
   const app=adventureHarness();assert.equal(app.element('#adventure-overview').textContent,'1 dari 54 latihan tuntas');
@@ -65,3 +65,5 @@ test('stop speech clears the speaking pose and unavailable audio leaves reading 
   const app=adventureHarness({speech:true});requestVoice(app);app.voices[0].onstart();app.element('#adventure-stop-speech').events.click();assert.equal(app.element('#adventure-stop-speech').hidden,true);assert.equal(app.element('#adventure-dialog').attributes['data-speaking'],'false');
   const silent=adventureHarness();requestVoice(silent);assert.equal(silent.voices.length,0);assert.equal(silent.element('#adventure-dialog').open,true);assert.ok(silent.notices[0].includes('Teks tetap bisa dibaca'));
 });
+
+test('graded book practice opens the matching advanced lesson and ignores unknown ids',()=>{const app=adventureHarness();app.openPractice('uni-data');assert.equal(app.element('#adventure-dialog').open,true);assert.equal(app.element('#adventure-title').textContent,'Kuliah · Membaca data dan membatasi klaim');assert.ok(app.element('#adventure-body').innerHTML.includes('40%'));app.openPractice('missing');assert.equal(app.element('#adventure-title').textContent,'Kuliah · Membaca data dan membatasi klaim');});
