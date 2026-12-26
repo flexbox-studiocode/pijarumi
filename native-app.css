@@ -21,3 +21,6 @@ h1{font-weight:800!important;line-height:1.09!important;text-wrap:balance}
 
 /* section heading weights */
 h2,h3{font-weight:750!important;line-height:1.22!important;text-wrap:balance}
+
+/* reading rhythm and touch targets */
+p{line-height:1.65}button,a,input,select,summary{touch-action:manipulation}button{cursor:pointer}
