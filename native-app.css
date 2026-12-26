@@ -84,3 +84,6 @@ dialog{border:1px solid var(--app-line)!important;border-radius:28px!important;b
 
 /* interaction and mascot motion */
 .native-tap{animation:native-tap .2s ease-out}.hero-art .character-art{animation:native-bob 4.5s ease-in-out infinite}.native-celebrate{animation:native-win .5s cubic-bezier(.2,.8,.2,1)}.page.active{animation:native-enter .24s ease-out}dialog[open]{animation:native-enter .22s ease-out}.auth-intro h1{font-family:inherit!important;font-style:normal!important;letter-spacing:-.045em!important}.auth-intro{background:#e2eccb!important;color:var(--app-ink)!important}.auth-form-column{background:#fff!important}.auth-intro-copy p{font-size:15px!important}.auth-features{display:none!important}.auth-panel-tag{background:#c8df9b!important;color:#3b5936!important}.login-install{background:#f3f7ed!important;border:1px solid var(--app-line)!important;border-radius:18px!important}
+
+/* transition keyframes */
+@keyframes native-tap{50%{filter:brightness(.92);transform:scale(.97)}}@keyframes native-bob{50%{transform:translateY(-8px) rotate(2deg)}}@keyframes native-win{45%{transform:scale(1.035)}100%{transform:scale(1)}}@keyframes native-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
