@@ -37,3 +37,7 @@ test('concurrent install taps share one pending browser prompt',async()=>{
  a.events.beforeinstallprompt({preventDefault(){},prompt:()=>{count++;return pending;},userChoice:Promise.resolve({outcome:'dismissed'})});
  const first=a.element('#login-install-button').events.click();await a.element('#install-button').events.click();assert.equal(count,1);assert.equal(a.element('#install-dialog').open,false);resolve();await first;
 });
+
+test('already installed apps never open redundant installation help',async()=>{
+ const a=app();a.installed();await a.element('#login-install-button').events.click();assert.equal(a.element('#install-dialog').open,false);
+});
