@@ -8,7 +8,7 @@
   function status(text,error=false){$('#school-status').textContent=text;$('#school-status').classList.toggle('error',error);}
   function adminMessage(text,error=false){$('#admin-message').textContent=text;$('#admin-message').classList.toggle('error',error);}
   function fail(error){return error?.code==='40001'?'Materi sudah diubah dari perangkat lain. Muat ulang materi sebelum menyimpan.':error?.code==='42501'?'Akses ditolak. Pastikan akunmu sudah diberi peran admin.':error?.message?.match(/Kode tidak ditemukan|Kode kelas atau nama|Isi materi/)?error.message:'Belum berhasil terhubung. Periksa internet lalu coba lagi.';}
-  async function all(factory){let items=[],offset=0;for(;;){const {data,error}=await factory().range(offset,offset+999);if(error)throw error;items.push(...data);if(data.length<1000)return items;offset+=1000;}}
+  async function all(factory){let items=[],offset=0;const token=generation;for(;;){if(token!==generation)return [];const {data,error}=await factory().range(offset,offset+999);if(token!==generation)return [];if(error)throw error;items.push(...data);if(data.length<1000)return items;offset+=1000;}}
   function updateAccess(){document.querySelectorAll('[data-school-admin]').forEach(e=>{e.hidden=!isAdmin;});$('#admin-workspace').hidden=!isAdmin;$('#admin-denied').hidden=isAdmin;$('#school-join-form').querySelectorAll('input,button').forEach(e=>{e.disabled=!user;});}
   function applyContent(data){
     const safe=data.filter(r=>core.valid(r.kind,r.content_key,r.payload));
