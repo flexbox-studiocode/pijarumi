@@ -45,8 +45,9 @@
     }
     result.completed=[...completed].sort();return result;
   }
-  function load(account='guest',storage=root.localStorage){
+  function load(account='guest',storage){
     try{
+      storage=storage||root.localStorage;
       const saved=storage.getItem(PREFIX+account);if(saved)return merge(JSON.parse(saved));
       if(account==='guest'){
         const old=validSummary(JSON.parse(storage.getItem('pijarumi-progress-v1')));
