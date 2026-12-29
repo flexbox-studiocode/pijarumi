@@ -17,7 +17,7 @@
     window.pijarumi.setLessons(lessons);window.dispatchEvent(new CustomEvent('pijarumi:content'));
   }
   try{const cached=JSON.parse(localStorage.getItem('pijarumi-published-v1')||'[]');if(Array.isArray(cached))applyContent(cached);}catch{/* Keep bundled content when the cache is unavailable. */}
-  async function content(){const {data,error}=await client.from('pijarumi_content').select('kind,content_key,payload,revision,updated_at');if(error)throw error;overrides=data;applyContent(data);try{localStorage.setItem('pijarumi-published-v1',JSON.stringify(data));}catch{/* Bundled material remains available offline. */}}
+  async function content(){const token=generation;const {data,error}=await client.from('pijarumi_content').select('kind,content_key,payload,revision,updated_at');if(error)throw error;if(token!==generation)return;overrides=data;applyContent(data);try{localStorage.setItem('pijarumi-published-v1',JSON.stringify(data));}catch{/* Bundled material remains available offline. */}}
   async function connect(){
     const token=++generation;client=window.pijarumiAuth?.getClient();const next=window.pijarumiAuth?.getUser();user=next?.email_confirmed_at?next:null;isAdmin=false;classes=[];rows=[];selectedClass=null;editing=null;$('#class-detail').hidden=true;$('#content-editor').replaceChildren();$('#my-class-list').replaceChildren();$('#teacher-class-list').replaceChildren();$('#roster-body').replaceChildren();$('#class-code').textContent='';$('#class-detail-title').textContent='';$('#edit-class-title').value='';$('#teacher-class-count').textContent='0';$('#teacher-student-count').textContent='0';$('#export-roster').disabled=true;$('#school-join-form').reset();adminMessage('');updateAccess();
     if(!user||!client){status('Masuk akun untuk bergabung ke kelas.');return;}
@@ -25,7 +25,7 @@
     try{
       const role=await client.from('pijarumi_admins').select('user_id').eq('user_id',user.id).maybeSingle();if(role.error)throw role.error;if(token!==generation)return;isAdmin=Boolean(role.data);updateAccess();
       await content();if(token!==generation)return;
-      await myClasses();if(isAdmin){await teacherClasses();renderEditorOptions();}status('Pilih kelasmu atau bergabung dengan kode dari guru.');
+      await myClasses();if(token!==generation)return;if(isAdmin){await teacherClasses();renderEditorOptions();}status('Pilih kelasmu atau bergabung dengan kode dari guru.');
     }catch(error){if(token===generation)status(fail(error),true);}
   }
   async function myClasses(){
