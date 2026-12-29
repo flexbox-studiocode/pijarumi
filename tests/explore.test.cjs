@@ -39,3 +39,8 @@ test('reader continues with its open edition while the catalogue receives an upd
 test('invalid topic selections still open a working matching game',()=>{
  for(const value of ['-1','999','not-a-topic','1.5']){const a=libraryApp();a.el('#game-topic').value=value;a.openGame('match');assert.match(a.el('#game-content').innerHTML,/match-board/);assert.match(a.el('#game-content').innerHTML,/0 \/ 4 pasangan/);}
 });
+
+test('matching and sentence counters adapt to shorter lesson packs',()=>{
+ const catalogue=structuredClone(content);catalogue.topics[0].pairs.length=2;catalogue.topics[0].sentences.length=1;
+ const a=libraryApp({}, {content:catalogue});a.openGame('match');assert.match(a.el('#game-content').innerHTML,/0 \/ 2 pasangan/);a.el('#game-dialog').close();a.openGame();assert.match(a.el('#game-content').innerHTML,/Kalimat 1 \/ 1/);
+});
