@@ -9,3 +9,9 @@ test('real HTTP root and HEAD agree on type, length and a body-free response',as
 test('non-read methods cannot masquerade as a successful static request',async()=>{
  for(const method of ['POST','PUT','DELETE','PATCH']){const r=await fetch(base+'/index.html',{method});assert.equal(r.status,405);assert.equal(r.headers.get('allow'),'GET, HEAD');}
 });
+test('audio range requests return exactly the requested bytes',async()=>{
+ const data=fs.readFileSync(path.join(__dirname,'../audio/tap.mp3'));
+ for(const [range,start,end] of [['bytes=0-19',0,19],['bytes=20-',20,data.length-1],['bytes=-12',data.length-12,data.length-1]]){
+  const r=await fetch(base+'/audio/tap.mp3',{headers:{Range:range}});assert.equal(r.status,206);assert.equal(r.headers.get('content-range'),`bytes ${start}-${end}/${data.length}`);assert.deepEqual(Buffer.from(await r.arrayBuffer()),data.subarray(start,end+1));
+ }
+});
