@@ -9,3 +9,8 @@ test('cloud UUID casing cannot award the same attempt twice',()=>{
  const e=event();assert.equal(P.summary(P.merge({events:[e,{...e,id:id.toLowerCase()}]})).xp,30);
  assert.equal(P.cleanEvent({...e,id:{toString:()=>id}}),null);
 });
+test('legacy migration remains visible when saving is refused',()=>{
+ const storage={getItem:k=>k==='pijarumi-progress-v1'?JSON.stringify({xp:25,completed:[0],days:{}}):null,setItem(){throw Error('QuotaExceeded');}};
+ assert.equal(P.summary(P.load('guest',storage)).xp,25);
+ assert.equal(P.summary(P.load('another',storage)).xp,0);
+});
