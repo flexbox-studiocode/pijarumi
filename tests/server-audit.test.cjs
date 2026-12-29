@@ -15,3 +15,8 @@ test('audio range requests return exactly the requested bytes',async()=>{
   const r=await fetch(base+'/audio/tap.mp3',{headers:{Range:range}});assert.equal(r.status,206);assert.equal(r.headers.get('content-range'),`bytes ${start}-${end}/${data.length}`);assert.deepEqual(Buffer.from(await r.arrayBuffer()),data.subarray(start,end+1));
  }
 });
+test('invalid and unsatisfiable ranges return 416 without the full track',async()=>{
+ for(const range of ['bytes=999999999-','bytes=10-2','bytes=-0','bytes=','bytes=1-2,4-5','bytes=NaN-10']){
+ const r=await fetch(base+'/audio/tap.mp3',{headers:{Range:range}});assert.equal(r.status,416,range);assert.match(r.headers.get('content-range'),/^bytes \*\/\d+$/);assert.equal((await r.arrayBuffer()).byteLength,0);
+ }
+});
