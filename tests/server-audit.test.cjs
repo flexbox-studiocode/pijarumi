@@ -20,3 +20,7 @@ test('invalid and unsatisfiable ranges return 416 without the full track',async(
  const r=await fetch(base+'/audio/tap.mp3',{headers:{Range:range}});assert.equal(r.status,416,range);assert.match(r.headers.get('content-range'),/^bytes \*\/\d+$/);assert.equal((await r.arrayBuffer()).byteLength,0);
  }
 });
+test('private source, environment files and malformed URL escapes are unavailable',async()=>{
+ for(const file of ['/.env','/.git/config','/package.json','/server.cjs','/tests/progress.test.cjs','/node_modules/@supabase/supabase-js/package.json'])assert.equal((await fetch(base+file)).status,404,file);
+ assert.equal((await fetch(base+'/%ZZ')).status,400);assert.equal((await fetch(base+'/config.js')).headers.get('x-content-type-options'),'nosniff');
+});
