@@ -120,7 +120,7 @@
     const button=document.querySelector('#auth-submit');button.disabled=true;button.textContent='Sebentar, ya…';message('');
     const email=document.querySelector('#auth-email')?.value.trim();
     const password=document.querySelector('#auth-password')?.value;
-    importGuest=Boolean(document.querySelector('#import-guest')?.checked);
+    importGuest=mode==='login'&&Boolean(document.querySelector('#import-guest')?.checked);
     try{
       if(mode==='reset'){
         if(Date.now()<(resetCooldowns.get(email)||0)){message('Tunggu satu menit sebelum meminta tautan pemulihan lagi. Periksa juga Spam.');return;}
@@ -147,7 +147,7 @@
         else{verificationEmail=email;mode='verify';rememberVerification();await setUser(null);renderAuth();}
       }
     }catch(error){if(generation===accountGeneration){if(error?.code==='user_already_exists'||error?.code==='email_exists'){showExistingSignup(email);}else if(error?.code==='email_not_confirmed'){verificationEmail=email;mode='verify';rememberVerification();renderAuth();}else message(friendlyError(error),true);}}
-    finally{signupInProgress=false;busy=false;if(mode==='verify')verificationCooldown();const current=document.querySelector('#auth-submit');if(current){current.disabled=!client;current.textContent={login:'Masuk',signup:'Daftar & kirim verifikasi',reset:'Kirim tautan pemulihan',recovery:'Simpan kata sandi'}[mode];}}
+    finally{signupInProgress=false;busy=false;importGuest=false;if(mode==='verify')verificationCooldown();const current=document.querySelector('#auth-submit');if(current){current.disabled=!client;current.textContent={login:'Masuk',signup:'Daftar & kirim verifikasi',reset:'Kirim tautan pemulihan',recovery:'Simpan kata sandi'}[mode];}}
   }
   async function setUser(next,carry=false,celebrate=false){
     if(next&&!next.email_confirmed_at){verificationEmail=next.email||verificationEmail;mode='verify';next=null;}
