@@ -5,3 +5,7 @@ test('calendar validation accepts leap days and rejects impossible months and da
  for(const day of ['2027-02-29','2028-02-30','2028-04-31','2028-00-01','2028-13-01'])assert.equal(P.cleanEvent(event(day)),null);
  assert.equal(P.summary({events:[event()]}).xp,30);
 });
+test('cloud UUID casing cannot award the same attempt twice',()=>{
+ const e=event();assert.equal(P.summary(P.merge({events:[e,{...e,id:id.toLowerCase()}]})).xp,30);
+ assert.equal(P.cleanEvent({...e,id:{toString:()=>id}}),null);
+});
