@@ -19,7 +19,7 @@
   let syncRunning=false,syncAgain=false,accountGeneration=0;
   let status='Progres disimpan di perangkat ini.';
   if(/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.supabaseUrl||'')&&config.supabasePublishableKey){
-    client=window.PijarumiSupabase.createClient(config.supabaseUrl,config.supabasePublishableKey);
+    try{client=window.PijarumiSupabase?.createClient(config.supabaseUrl,config.supabasePublishableKey)||null;}catch{/* Keep the login gate usable if initialization fails. */}
   }
   const escape=text=>String(text).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   function updateAccess(){
