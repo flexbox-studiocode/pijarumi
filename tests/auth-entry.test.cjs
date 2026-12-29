@@ -13,16 +13,16 @@ function app(options={}){
   const query={select(){return this;},eq(){return this;},order(){return this;},range:async()=>({data:[],error:null})};
   const auth={
     onAuthStateChange:fn=>{onAuth=fn;},
-    signUp:async(args)=>{requests.push({kind:'signup',...args});if(options.signupSession)onAuth('SIGNED_IN',options.signupSession);return {data:{user:options.signupUser||options.signupSession?.user,session:options.signupSession||null},error:options.signupError||null};},
+    signUp:async(args)=>{requests.push({kind:'signup',...args});if(options.signupSession)onAuth('SIGNED_IN',options.signupSession);return {data:{user:options.emptySignup?null:(options.signupUser||options.signupSession?.user||{id:'new-user',identities:[{provider:'email'}]}),session:options.signupSession||null},error:options.signupError||null};},
     resend:async(args)=>{requests.push({kind:'resend',...args});return {error:options.resendError||null};},
     signOut:async()=>{onAuth('SIGNED_OUT',null);return {error:null};},
-    signInWithPassword:async()=>({data:{session:null},error:{code:'email_not_confirmed'}}),
+    signInWithPassword:async()=>options.loginResult||({data:{session:null},error:{code:'email_not_confirmed'}}),
     resetPasswordForEmail:async(email,opts)=>{requests.push({email,...opts});return {error:null};}
   };
-  const context={console,URL,navigator:{onLine:true},location:{href:'https://example.com/pijarumi/?source=installed'},setTimeout,clearTimeout,queueMicrotask,document:{body:{classList:{contains:c=>classes.has(c),toggle:(c,on)=>on?classes.add(c):classes.delete(c)}},querySelector:element,querySelectorAll:()=>[]},window:{PIJARUMI_CONFIG:{supabaseUrl:'https://test.supabase.co',supabasePublishableKey:'public-test-key'},PijarumiSupabase:{createClient:()=>({auth,from:()=>query})},pijarumi:{getAccount:()=>account,switchAccount:id=>{account=id;},getLedger:()=>({events:[]}),mergeCloud(){},notify(){}},addEventListener(){}}};
+  const context={console,URL,URLSearchParams,navigator:{onLine:true},location:{href:options.href||'https://example.com/pijarumi/?source=installed'},setTimeout,clearTimeout,queueMicrotask,document:{body:{classList:{contains:c=>classes.has(c),toggle:(c,on)=>on?classes.add(c):classes.delete(c)}},querySelector:element,querySelectorAll:()=>[]},window:{PIJARUMI_CONFIG:{supabaseUrl:'https://test.supabase.co',supabasePublishableKey:'public-test-key'},PijarumiSupabase:options.noSDK?null:{createClient:()=>{if(options.initError)throw Error('SDK unavailable');return {auth,from:()=>query};}},pijarumi:{getAccount:()=>account,switchAccount:id=>{account=id;},getLedger:()=>({events:[]}),mergeCloud(){},notify(){}},addEventListener(){}}};
   const storage=options.storage||new Map();context.sessionStorage={getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)};if(options.clock)context.Date={now:options.clock};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../auth.js'),'utf8'),context);
-  return {element,requests,storage,gated:()=>classes.has('auth-gated'),emit:async(event,session)=>{onAuth(event,session);await new Promise(resolve=>setTimeout(resolve,10));}};
+  return {element,requests,storage,context,gated:()=>classes.has('auth-gated'),emit:async(event,session)=>{onAuth(event,session);await new Promise(resolve=>setTimeout(resolve,10));}};
 }
 test('logged-out visitors see login first and cannot dismiss it with Escape',()=>{
   const a=app();assert.equal(a.gated(),true);assert.equal(a.element('#auth-dialog').open,true);
