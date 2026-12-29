@@ -3,18 +3,23 @@
   const VERSION=2, PREFIX='pijarumi-ledger-v2:';
   const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const day=/^\d{4}-\d{2}-\d{2}$/;
+  function validDay(value){
+    if(typeof value!=='string'||!day.test(value))return false;
+    const date=new Date(value+'T00:00:00Z');
+    return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;
+  }
   const empty=()=>({version:VERSION,events:[]});
   function validSummary(value){
     const result={completed:[],xp:0,days:{}};
     if(!value||typeof value!=='object')return result;
     result.completed=[...new Set((Array.isArray(value.completed)?value.completed:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<5))];
     result.xp=Number.isSafeInteger(value.xp)?Math.max(0,Math.min(value.xp,100000000)):0;
-    for(const [key,xp] of Object.entries(value.days||{})){if(day.test(key)&&Number.isSafeInteger(xp)&&xp>0&&xp<=100000000)result.days[key]=xp;}
+    for(const [key,xp] of Object.entries(value.days||{})){if(validDay(key)&&Number.isSafeInteger(xp)&&xp>0&&xp<=100000000)result.days[key]=xp;}
     return result;
   }
   function cleanEvent(event){
     if(!event||typeof event!=='object'||!uuid.test(event.id))return null;
-    if(event.kind==='attempt'&&Number.isInteger(event.lesson)&&event.lesson>=0&&event.lesson<5&&Number.isInteger(event.score)&&event.score>=0&&event.score<=5&&day.test(event.day)){
+    if(event.kind==='attempt'&&Number.isInteger(event.lesson)&&event.lesson>=0&&event.lesson<5&&Number.isInteger(event.score)&&event.score>=0&&event.score<=5&&validDay(event.day)){
       return {id:event.id,kind:'attempt',lesson:event.lesson,score:event.score,day:event.day};
     }
     if(event.kind==='import'&&event.snapshot&&typeof event.snapshot==='object')return {id:event.id,kind:'import',snapshot:validSummary(event.snapshot)};
