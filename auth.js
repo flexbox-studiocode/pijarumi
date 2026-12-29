@@ -131,6 +131,7 @@
         signupInProgress=true;
         const result=await client.auth.signUp({email,password,options:{emailRedirectTo:emailRedirectTo}});
         if(result.error)throw result.error;
+        if(!result.data?.user){throw {status:502};}
         // An obfuscated duplicate-signup response does not mean an email was sent.
         if(!result.data?.session&&Array.isArray(result.data?.user?.identities)&&result.data.user.identities.length===0){showExistingSignup(email);return;}
         verificationEmail=email;resendAfter=Date.now()+60000;rememberVerification();mode='verify';
