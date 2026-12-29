@@ -111,7 +111,7 @@
     try{
       const {error}=await client.auth.resend({type:'signup',email:verificationEmail,options:{emailRedirectTo:emailRedirectTo}});if(error)throw error;
       resendAfter=Date.now()+60000;rememberVerification();message('Jika akun menunggu verifikasi, email akan dikirim ulang. Periksa Gmail dan folder Spam.');
-    }catch(error){message(friendlyError(error),true);}finally{busy=false;verificationCooldown();}
+    }catch(error){if(error?.status===429||error?.code==='over_email_send_rate_limit'){resendAfter=Date.now()+60000;rememberVerification();}message(friendlyError(error),true);}finally{busy=false;verificationCooldown();}
   }
   async function submit(event){
     event.preventDefault();if(!client||busy)return;
