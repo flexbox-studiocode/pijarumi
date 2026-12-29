@@ -18,11 +18,11 @@
     return result;
   }
   function cleanEvent(event){
-    if(!event||typeof event!=='object'||!uuid.test(event.id))return null;
+    if(!event||typeof event!=='object'||typeof event.id!=='string'||!uuid.test(event.id))return null;
     if(event.kind==='attempt'&&Number.isInteger(event.lesson)&&event.lesson>=0&&event.lesson<5&&Number.isInteger(event.score)&&event.score>=0&&event.score<=5&&validDay(event.day)){
-      return {id:event.id,kind:'attempt',lesson:event.lesson,score:event.score,day:event.day};
+      return {id:event.id.toLowerCase(),kind:'attempt',lesson:event.lesson,score:event.score,day:event.day};
     }
-    if(event.kind==='import'&&event.snapshot&&typeof event.snapshot==='object')return {id:event.id,kind:'import',snapshot:validSummary(event.snapshot)};
+    if(event.kind==='import'&&event.snapshot&&typeof event.snapshot==='object')return {id:event.id.toLowerCase(),kind:'import',snapshot:validSummary(event.snapshot)};
     return null;
   }
   function merge(...ledgers){
