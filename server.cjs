@@ -12,7 +12,19 @@ function createServer(){return http.createServer((req,res)=>{
   const file=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));
   if(!file.startsWith(root+path.sep)){res.writeHead(403).end('Forbidden');return;}
   if(!publicFiles.has(path.relative(root,file).split(path.sep).join('/'))){res.writeHead(404).end('Not found');return;}
-  fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end('Not found');return;}res.writeHead(200,{'Content-Type':types[path.extname(file)],'Cache-Control':'no-cache','Content-Length':data.length});res.end(req.method==='HEAD'?undefined:data);});
+  fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end('Not found');return;}const headers={'Content-Type':types[path.extname(file)],'Cache-Control':'no-cache','Content-Length':data.length,'Accept-Ranges':'bytes'};
+    if(req.method==='GET'&&req.headers.range){
+      const match=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+      let start=0,end=data.length-1;
+      if(match&&(match[1]||match[2])){
+        if(match[1]){start=Number(match[1]);if(match[2])end=Math.min(Number(match[2]),end);}
+        else start=Math.max(0,data.length-Number(match[2]));
+      }else start=NaN;
+      if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>end||start>=data.length){res.writeHead(416,{'Content-Range':'bytes */'+data.length}).end();return;}
+      headers['Content-Range']='bytes '+start+'-'+end+'/'+data.length;headers['Content-Length']=end-start+1;
+      res.writeHead(206,headers).end(data.subarray(start,end+1));return;
+    }
+    res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:data);});
 });}
 module.exports={createServer};
 if(require.main===module)createServer().listen(port,'127.0.0.1',()=>console.log(`Pijarumi siap: http://127.0.0.1:${port}`));
