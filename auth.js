@@ -17,6 +17,7 @@
   let signupInProgress=false,verificationEmail='',resendAfter=0,verificationTimer;
   const pendingKey='pijarumi-pending-verification-v1';
   let syncRunning=false,syncAgain=false,accountGeneration=0;
+  const resetCooldowns=new Map();
   let status='Progres disimpan di perangkat ini.';
   if(/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.supabaseUrl||'')&&config.supabasePublishableKey){
     try{client=window.PijarumiSupabase?.createClient(config.supabaseUrl,config.supabasePublishableKey)||null;}catch{/* Keep the login gate usable if initialization fails. */}
@@ -122,7 +123,9 @@
     importGuest=Boolean(document.querySelector('#import-guest')?.checked);
     try{
       if(mode==='reset'){
+        if(Date.now()<(resetCooldowns.get(email)||0)){message('Tunggu satu menit sebelum meminta tautan pemulihan lagi. Periksa juga Spam.');return;}
         const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:emailRedirectTo});if(error)throw error;
+        resetCooldowns.set(email,Date.now()+60000);
         message('Jika emailmu terdaftar, tautan pemulihan akan dikirim. Periksa kotak masuk dan spam.');
       }else if(mode==='recovery'){
         const {error}=await client.auth.updateUser({password});if(error)throw error;
