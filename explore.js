@@ -28,7 +28,7 @@
       return `<button type="button" class="book-card ${book.color}" data-book="${book.id}" aria-label="Baca ${escape(book.title)}"><span class="book-cover" aria-hidden="true"><span class="book-series">PIJARUMI · ${escape(book.stage||'Dasar')}</span><strong>${escape(book.cover)}</strong>${icon('book')}<small>${escape(book.tag)}</small></span><span class="book-details"><small>${escape(book.category)} · ${book.pages.length} halaman</small><strong>${escape(book.title)}</strong><span>${escape(book.description)}</span><span class="book-status">${done?'✓ Selesai dibaca':position!==undefined?`Lanjut halaman ${position+1}`:'Buka buku'}</span></span></button>`;
     }).join(''):'<div class="library-empty"><h2>Belum ada buku yang cocok.</h2><p>Coba kata lain, misalnya “sapaan”, “angka”, atau “grammar”.</p><button type="button" class="secondary" id="clear-book-search">Reset pencarian</button></div>';
   }
-  function openBook(id){const book=books.find(b=>b.id===id);if(!book)return;reading={book,page:saved.positions[id]??0};$('#reader-dialog').showModal();renderReader();}
+  function openBook(id){const book=books.find(b=>b.id===id);if(!book)return;reading={book:JSON.parse(JSON.stringify(book)),page:saved.positions[id]??0};$('#reader-dialog').showModal();renderReader();}
   function renderReader(){
     const {book,page}=reading,chapter=book.pages[page];
     $('#reader-level').textContent=book.stage||'Dasar';
