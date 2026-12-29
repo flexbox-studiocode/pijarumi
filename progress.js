@@ -11,10 +11,10 @@
   const empty=()=>({version:VERSION,events:[]});
   function validSummary(value){
     const result={completed:[],xp:0,days:{}};
-    if(!value||typeof value!=='object')return result;
+    if(!value||typeof value!=='object'||Array.isArray(value))return result;
     result.completed=[...new Set((Array.isArray(value.completed)?value.completed:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<5))];
     result.xp=Number.isSafeInteger(value.xp)?Math.max(0,Math.min(value.xp,100000000)):0;
-    for(const [key,xp] of Object.entries(value.days||{})){if(validDay(key)&&Number.isSafeInteger(xp)&&xp>0&&xp<=100000000)result.days[key]=xp;}
+    for(const [key,xp] of Object.entries(value.days&&typeof value.days==='object'&&!Array.isArray(value.days)?value.days:{})){if(validDay(key)&&Number.isSafeInteger(xp)&&xp>0&&xp<=100000000)result.days[key]=xp;}
     return result;
   }
   function cleanEvent(event){
