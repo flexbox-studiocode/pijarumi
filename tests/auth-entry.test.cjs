@@ -114,3 +114,7 @@ test('mail rate limits and server failures are visible without claiming successf
 test('verification recovery preserves email and never automatically sends a password reset',async()=>{
  const a=app();await a.emit('SIGNED_IN',{user:{id:'pending',email:'new@gmail.com',email_confirmed_at:null}});a.element('#verification-forgot-password').events.click();assert.match(a.element('#auth-content').innerHTML,/Kirim tautan pemulihan/);assert.equal(a.element('#auth-email').value,'new@gmail.com');assert.equal(a.requests.length,0);assert.equal(a.storage.size,0);assert.equal(a.gated(),true);
 });
+
+test('missing and failed cloud initialization keeps a visible disabled login gate',()=>{
+ for(const options of [{noSDK:true},{initError:true}]){const a=app(options);assert.equal(a.gated(),true);assert.equal(a.element('#auth-dialog').open,true);assert.equal(a.element('#auth-submit').disabled,true);assert.match(a.element('#auth-message').textContent,/belum tersedia/);}
+});
