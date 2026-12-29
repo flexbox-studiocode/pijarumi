@@ -6,7 +6,7 @@
     if(!p||typeof p!=='object'||Array.isArray(p)||!text(p.title,80))return false;
     try{if(JSON.stringify(p).length>50000)return false;}catch{return false;}
     if(kind==='book')return keys.includes(key)&&Array.isArray(p.pages)&&p.pages.length===3&&p.pages.every(x=>x&&text(x.title,100)&&text(x.text,4000)&&text(x.tip,2000)&&Array.isArray(x.examples)&&x.examples.length>=3&&x.examples.length<=8&&x.examples.every(e=>Array.isArray(e)&&e.length===2&&e.every(t=>text(t,250))));
-    return kind==='lesson'&&/^[0-4]$/.test(key)&&text(p.subtitle,120)&&Array.isArray(p.questions)&&p.questions.length===5&&p.questions.every(q=>q&&text(q.word,200)&&text(q.meaning,200)&&Array.isArray(q.options)&&q.options.length===4&&new Set(q.options).size===4&&q.options.every(t=>text(t,200))&&q.options.includes(q.meaning));
+    return kind==='lesson'&&/^[0-4]$/.test(key)&&text(p.subtitle,120)&&Array.isArray(p.questions)&&p.questions.length===5&&p.questions.every(q=>q&&text(q.word,200)&&text(q.meaning,200)&&Array.isArray(q.options)&&q.options.length===4&&new Set(q.options.map(v=>typeof v==='string'?v.trim():v)).size===4&&q.options.every(t=>text(t,200))&&q.options.includes(q.meaning));
   }
   function roster(members,events,summarize){
     const grouped=new Map();for(const event of events){if(!grouped.has(event.user_id))grouped.set(event.user_id,[]);grouped.get(event.user_id).push({...event.payload,id:event.id});}
