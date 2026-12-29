@@ -8,7 +8,7 @@
     for(const item of items(content)){const score=raw.scores?.[item.key];if(Number.isInteger(score)&&score>=0&&score<=item.questions.length)result.scores[item.key]=score;}
     return result;
   }
-  const passed=(score,total)=>Number.isInteger(score)&&score>=Math.ceil(total*2/3);
+  const passed=(score,total)=>Number.isInteger(total)&&total>0&&Number.isInteger(score)&&score<=total&&score>=Math.ceil(total*2/3);
   function record(state,type,id,score,content){
     const next=clean(state,content),item=items(content).find(item=>item.type===type&&item.id===id);
     if(item&&Number.isInteger(score)&&score>=0&&score<=item.questions.length)next.scores[item.key]=Math.max(next.scores[item.key]??0,score);
