@@ -65,8 +65,9 @@
   $('#reader-body').addEventListener('click',event=>{const button=event.target.closest('[data-pronounce]');if(button)speak(button.dataset.pronounce);});
   function speak(text){
     if(!('speechSynthesis' in window)){window.pijarumi.notify('Suara belum tersedia di browser ini.');return;}
-    window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-GB';utterance.rate=.8;utterance.onerror=()=>window.pijarumi.notify('Suara Inggris belum tersedia di perangkat ini.');window.speechSynthesis.speak(utterance);
+    window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-GB';utterance.rate=.8;utterance.onerror=event=>{if(!['canceled','interrupted'].includes(event.error))window.pijarumi.notify('Suara Inggris belum tersedia di perangkat ini.');};try{window.speechSynthesis.speak(utterance);}catch{window.pijarumi.notify('Suara belum bisa diputar. Teks tetap bisa dibaca.');}
   }
+  document.addEventListener?.('visibilitychange',()=>{if(document.hidden&&'speechSynthesis' in window)window.speechSynthesis.cancel();});
   $('#reader-dialog').addEventListener('close',()=>{reading=null;if('speechSynthesis' in window)window.speechSynthesis.cancel();});
   $('#game-topic').innerHTML=topics.map((topic,i)=>`<option value="${i}">${escape(topic.name)}</option>`).join('');
   function startGame(type){
