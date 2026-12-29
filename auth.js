@@ -50,7 +50,7 @@
   function updateProfile(){
     document.querySelector('#profile-name').textContent=user?'Teman belajar Lumi':'Penjelajah baru';
     document.querySelector('#profile-status').textContent=user?'Akun terhubung':'Mode tamu · Masuk akun';
-    document.querySelector('.avatar').textContent=user?'☺':'K';
+    document.querySelector('.avatar').textContent=user?(user.email||'A').slice(0,1).toUpperCase():'K';
     const sync=document.querySelector('#sync-status');if(sync)sync.textContent=status;
   }
   function setStatus(text){status=text;updateProfile();}
@@ -84,7 +84,7 @@
       verificationCooldown();document.querySelector('#auth-title').focus?.();return;
     }
     if(user&&mode!=='recovery'){
-      content.innerHTML=`<div class="account-panel"><span class="account-avatar">☺</span><h2 id="auth-title">Pijarmu punya rumah.</h2><p>${escape(user.email||'Akun Pijarumi')}</p><p class="sync-status" id="sync-status">${escape(status)}</p><p class="account-entry">Mode ${entryRole==='teacher'?'Guru':'Siswa'}</p><div class="account-actions"><button class="primary full-width" id="open-entry-space">${entryRole==='teacher'?'Buka ruang guru':'Lanjut belajar'}</button><button class="secondary full-width" id="switch-entry-space">${entryRole==='teacher'?'Belajar sebagai siswa':'Masuk ruang guru'}</button><button class="secondary full-width" id="sync-now">Sinkronkan</button><button class="secondary full-width" id="logout-button">Keluar akun</button></div><p class="auth-footer">Progres akun tersimpan terpisah dari progres tamu. Login di perangkat lain untuk melanjutkan.</p></div>`;
+      content.innerHTML=`<div class="account-panel"><span class="account-avatar">${escape((user.email||'A').slice(0,1).toUpperCase())}</span><h2 id="auth-title">Pijarmu punya rumah.</h2><p>${escape(user.email||'Akun Pijarumi')}</p><p class="sync-status" id="sync-status">${escape(status)}</p><p class="account-entry">Mode ${entryRole==='teacher'?'Guru':'Siswa'}</p><div class="account-actions"><button class="primary full-width" id="open-entry-space">${entryRole==='teacher'?'Buka ruang guru':'Lanjut belajar'}</button><button class="secondary full-width" id="switch-entry-space">${entryRole==='teacher'?'Belajar sebagai siswa':'Masuk ruang guru'}</button><button class="secondary full-width" id="sync-now">Sinkronkan</button><button class="secondary full-width" id="logout-button">Keluar akun</button></div><p class="auth-footer">Progres akun tersimpan terpisah dari progres tamu. Login di perangkat lain untuk melanjutkan.</p></div>`;
       function openEntry(){dialog.close();location.hash=entryRole==='teacher'?'admin':'belajar';window.dispatchEvent?.(new CustomEvent('pijarumi:auth'));}
       document.querySelector('#open-entry-space').addEventListener('click',openEntry);
       document.querySelector('#switch-entry-space').addEventListener('click',()=>{if(busy)return;chooseEntry(entryRole==='teacher'?'student':'teacher');openEntry();});
