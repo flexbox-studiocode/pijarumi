@@ -26,3 +26,8 @@ test('both install buttons share the native prompt and installed state',async()=
   await a.element('#login-install-button').events.click();assert.equal(prompts,1);assert.equal(prevented,true);
   a.installed();for(const button of a.buttons){assert.equal(button.disabled,true);assert.equal(button.textContent,'Sudah terpasang');}
 });
+
+test('rejected native installation falls back to help and can be retried',async()=>{
+ const a=app();a.events.beforeinstallprompt({preventDefault(){},prompt:async()=>{throw Error('not available');}});
+ await a.element('#login-install-button').events.click();assert.equal(a.element('#install-dialog').open,true);assert.match(a.element('#install-instructions').innerHTML,/Android/);
+});
