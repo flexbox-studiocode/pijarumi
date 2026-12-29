@@ -27,10 +27,10 @@ test('private source, environment files and malformed URL escapes are unavailabl
 
 test('photographs are served byte-for-byte as WebP within the mobile asset budget',async()=>{
  let total=0;
- for(const name of ['library','pencils','rabbit','lion','grasshopper']){
+ for(const name of ['library','pencils','rabbit','lion','grasshopper','classroom','globe','food']){
   const file='/images/'+name+'.webp',data=fs.readFileSync(path.join(__dirname,'..',file));total+=data.length;
   const r=await fetch(base+file);assert.equal(r.status,200,file);assert.equal(r.headers.get('content-type'),'image/webp');assert.deepEqual(Buffer.from(await r.arrayBuffer()),data);
  }
- assert.ok(total<500000,'all five photos must stay below 500 KB');
+ assert.ok(total<600000,'all eight photos must stay below 600 KB');
  const credits=await fetch(base+'/image-credits.html');assert.equal(credits.status,200);assert.match(await credits.text(),/pexels.com\/license/);
 });

@@ -34,7 +34,7 @@
     const collection={lesson:content.lessons,dialogue:content.dialogues,story:content.stories}[tab];
     $('#adventure-cards').innerHTML=collection.filter(item=>item.level===level).map((item,i)=>{
       const score=state.scores[tab+':'+item.id],done=core.passed(score,item.questions.length);
-      const photo=({'fable-hare-tortoise':'rabbit','fable-lion-mouse':'lion','fable-ant-grasshopper':'grasshopper'})[item.id]||(tab==='dialogue'?'pencils':'library');
+      const photo=({'fable-hare-tortoise':'rabbit','fable-lion-mouse':'lion','fable-ant-grasshopper':'grasshopper'})[item.id]||(/food|shopping/.test(item.id)?'food':tab==='dialogue'?'classroom':tab==='story'?'globe':['pencils','classroom','globe','library'][i%4]);
       return '<article class="adventure-card '+selected.color+'"><div class="adventure-card-art"><img class="adventure-photo" src="images/'+photo+'.webp" width="900" height="675" alt="" loading="lazy" decoding="async"><span>'+label[tab]+' '+(i+1)+'</span></div><div class="adventure-card-copy"><small>'+selected.name+' · '+item.questions.length+' soal pemahaman</small><h3>'+escape(item.title)+'</h3><p>'+escape(item.goal||item.setting||item.subtitle)+'</p><span class="adventure-status">'+(done?'✓ Tuntas':score!==undefined?'Skor terbaik '+score+'/'+item.questions.length:'Siap dijelajahi')+'</span><button type="button" class="secondary" data-open-adventure="'+item.id+'">'+(done?'Buka lagi':'Buka '+label[tab].toLowerCase())+'</button></div></article>';
     }).join('');
     $('#adventure-home-progress').textContent=result.completed+'/'+result.total+' latihan · '+rank.name;

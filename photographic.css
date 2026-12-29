@@ -48,3 +48,35 @@ body .cinema-entry-copy .primary,body .fable-copy .primary{background:#a85235!im
 
 /* Reset the former decorative ring so the photo shade covers the full book. */
 body .book-card .book-cover:after{width:auto;height:auto;border:0;border-radius:0;opacity:1}body .book-card .book-cover{border-left:0!important;box-shadow:none!important}body .book-card .book-details>strong{display:block!important}body .book-card .book-details>small{color:#69715f!important}body .book-card .book-status{background:#f0ebdf!important;color:#526348!important}
+
+/* Mobile refresh: compact editorial cards, brighter accents and quiet controls. */
+body .book-card.peach .book-cover:after{background:linear-gradient(180deg,#632f227d,#572f22dc)}
+body .book-card.blue .book-cover:after{background:linear-gradient(180deg,#163d5770,#163d57df)}
+body .book-card.mint .book-cover:after{background:linear-gradient(180deg,#174e4170,#174e41df)}
+body .book-card.butter .book-cover:after{background:linear-gradient(180deg,#5a431b80,#493817e3)}
+body .book-card.lilac .book-cover:after{background:linear-gradient(180deg,#3b315370,#352c4bdf)}
+body .book-cover-photo{object-position:50% 45%}
+body .book-card:nth-child(3n) .book-cover-photo{object-position:70% 50%}
+@media(max-width:700px){
+ body .topbar{background:#faf8f3f5!important}.top-stats .stat{background:#e6eef7!important;color:#32516d!important}
+ body .page-heading{margin-bottom:16px!important}body .page-heading h1{font-size:30px!important;letter-spacing:-1.2px!important}body .page-heading>div>p{max-width:31ch;line-height:1.6!important}
+ body .native-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;margin-bottom:18px!important;overflow:visible!important}
+ body .native-shortcuts button{min-width:0!important;min-height:56px!important;padding:10px 7px!important;border-radius:15px!important;display:flex;gap:5px!important;flex-direction:column!important;background:#e7eef8!important;color:#304f70!important}
+ body .native-shortcuts button:nth-child(2){background:#f6e6c3!important;color:#695024!important}body .native-shortcuts button:nth-child(3){background:#f8e2d9!important;color:#834631!important}.native-shortcuts .ui-icon{opacity:1!important}
+ body .hero{grid-template-columns:1fr!important;background:#e4eff5!important;min-height:0!important;border:0!important;border-radius:22px!important}
+ body .hero .hero-art{order:-1;min-height:145px!important;height:145px!important}.hero-photo{object-position:center 40%!important}
+ body .hero .hero-copy{padding:21px!important;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+ body .hero .hero-copy .pill,body .hero .hero-copy h2,body .hero .hero-copy>p{grid-column:1/-1}body .hero .hero-copy .pill{color:#496279!important;font-size:9px!important}body .hero .hero-copy h2{font-size:28px!important;margin:8px 0!important;color:#27485e!important}body .hero .hero-copy>p{margin:0!important;color:#516574!important}
+ body .hero .lesson-facts{margin:15px 0 0!important;gap:5px!important;color:#496279!important}body .hero .primary{background:#a34732!important;border-color:#a34732!important;margin-top:14px!important;min-height:44px!important;padding:11px 13px!important}
+ body .hero .hero-art #hero-greet{left:auto!important;right:14px!important;bottom:12px!important;background:#fffbf1f0!important;width:56px!important;height:56px!important}body .hero .hero-art #hero-greet .character-art{width:50px!important;height:50px!important;max-width:50px!important}
+ body .club-overview{margin:13px 0 20px!important;background:#fffdf9!important}.club-stat{padding:13px 11px!important}.club-stat:nth-child(2){background:#f2edfa!important}.club-stat:nth-child(3){background:#fcf0d8!important}.club-stat strong{font-size:21px!important}.club-stat>span{font-size:8px!important;color:#586451!important}
+ body .adventure-home{background:#eee8f7!important;border:0!important;border-radius:20px!important;padding:20px!important;gap:12px!important}.adventure-home h2{color:#4e3d69!important;font-size:23px!important}.adventure-home .primary{background:#66517d!important;border-color:#66517d!important}.adventure-home p,.adventure-home small{color:#665675!important}
+ body .discover-card{min-height:140px!important}.discover-photo{min-height:140px!important}.discover-books{background:#f6edd9!important}.discover-games{background:#e8eef8!important}
+ body .cinema-entry{background:#f8e6dc!important;border:0!important}.cinema-entry-copy h2{color:#783f2e!important}.school-entry{border-radius:18px!important}
+ body .book-grid{gap:15px 12px!important}.book-card{box-shadow:none!important}body .book-card .book-cover{min-height:156px!important;padding:13px!important;border-radius:15px 15px 0 0!important}body .book-card .book-cover strong{font-size:22px!important;line-height:1.15!important}.book-card .book-cover .book-series{font-size:8px!important;letter-spacing:1px!important}.book-card .book-cover small{font-size:9px!important}
+ body .book-card .book-details{padding:12px!important;gap:7px!important}body .book-card .book-details>strong{font-size:13px!important;line-height:1.45!important;letter-spacing:-.2px!important}body .book-card .book-details>small{font-size:9px!important}body .book-card .book-status{font-size:10px!important;margin-top:auto!important;padding:5px 7px!important;align-self:flex-start;border-radius:6px!important}
+ body .library-summary{background:#e7eef7!important;color:#3d5672!important;border:0!important;border-radius:16px!important}.library-summary .ui-icon{color:#456681!important}.book-filters{gap:7px!important}.book-filters button{border-radius:11px!important}.book-filters button[aria-pressed=true]{background:#365b78!important;border-color:#365b78!important;color:#fff!important}
+ body .sidebar{border-radius:21px!important;box-shadow:0 -3px 18px #34483a08!important}body .sidebar .nav-item{color:#637060!important;font-size:10px!important}body .sidebar .nav-item.active{background:#e5edf6!important;color:#2b526f!important}body .sidebar .nav-item.active .nav-icon{background:none!important}
+ body.auth-gated #auth-dialog #login-companion:not([hidden]){background:#e6eef7!important}body.auth-gated #auth-dialog .login-photo:after{background:linear-gradient(90deg,#e6eef7,transparent 35%)!important}body.auth-gated #auth-dialog #login-lumi-note{color:#3c5670!important}body #auth-content .auth-entry-options{background:#eaf0f7!important}body #auth-content .auth-entry-options button[aria-pressed=true]{color:#305572!important;border-color:#c5d5e4!important}body.auth-gated #auth-dialog #auth-submit{background:#365b78!important;border-color:#365b78!important}
+}
+@media(max-width:360px){body .hero .hero-copy{padding:18px!important;column-gap:6px}body .hero .hero-copy h2{font-size:26px!important}body .hero .primary{font-size:10px!important;padding:10px!important}body .hero .lesson-facts{font-size:9px!important}body .book-card .book-cover strong{font-size:20px!important}}
