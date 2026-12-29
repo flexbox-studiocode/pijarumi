@@ -7,6 +7,7 @@ self.addEventListener('fetch',event=>{
   // Auth, database traffic, and third-party resources are never stored in the app-shell cache.
   if(event.request.method!=='GET'||url.origin!==self.location.origin)return;
   const scope=new URL(self.registration.scope).pathname;
+  if(!url.pathname.startsWith(scope))return;
   const relative='./'+url.pathname.slice(scope.length);
   if(relative==='./config.js'){
     event.respondWith(fetch(event.request).then(async response=>{if(response.ok){const cache=await caches.open(CACHE);await cache.put(event.request,response.clone());}return response;}).catch(()=>caches.match(event.request,{ignoreSearch:true})));return;
