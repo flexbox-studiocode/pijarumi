@@ -12,5 +12,5 @@
     return members.map(member=>{const own=grouped.get(member.user_id)||[],summary=summarize({events:own});return {...member,completed:summary.completed.length,xp:summary.xp,attempts:own.filter(e=>e.kind==='attempt').length,lastDay:Object.keys(summary.days).sort().at(-1)||'Belum belajar'};});
   }
   function csv(rows){const cell=value=>{let s=String(value??'');if(/^\s*[=+@-]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};return '\ufeff'+[['Nama','Pelajaran selesai','Total XP','Jumlah latihan','Terakhir belajar'],...rows.map(r=>[r.display_name,r.completed,r.xp,r.attempts,r.lastDay])].map(row=>row.map(cell).join(',')).join('\r\n');}
-  return {valid,roster,csv};
+  return {valid,roster,csv,bookKeys:Object.freeze([...keys])};
 });
