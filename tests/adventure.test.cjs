@@ -72,3 +72,17 @@ test('passing decisions reject impossible totals and out-of-range scores',()=>{
  for(const [score,total] of [[999,3],[1,0],[0,0],[2,-1],[3,2.5],[NaN,3]])assert.equal(core.passed(score,total),false);
  assert.equal(core.passed(2,3),true);assert.equal(core.passed(3,5),false);assert.equal(core.passed(4,5),true);
 });
+
+test('adventure answers show encouraging Lumi outcomes and celebrate completed practice',()=>{
+ const app=adventureHarness();app.openPractice('hello');
+ for(let i=0;i<3;i++)app.element('#adventure-next-step').events.click();
+ const click=(attribute,value)=>app.element('#adventure-body').events.click({target:{closest:()=>({dataset:{adventureAnswer:String(value)},hasAttribute:name=>name===attribute})}});
+ const questions=content.lessons.find(l=>l.id==='hello').questions;
+ questions.forEach((q,i)=>{
+  const correct=i!==1;click('data-adventure-answer',correct?q.answer:(q.answer+1)%q.options.length);
+  assert.ok(app.element('#adventure-feedback').innerHTML.includes('data-lumi-outcome="'+(correct?'correct':'retry')+'"'));
+  click('data-next-question');
+ });
+ assert.match(app.element('#adventure-body').innerHTML,/data-lumi-outcome="complete"/);
+ assert.equal(JSON.parse(app.storage.get(core.keyFor('alice'))).scores['lesson:hello'],2);
+});

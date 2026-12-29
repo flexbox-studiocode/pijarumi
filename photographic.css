@@ -92,3 +92,23 @@ body .book-card:nth-child(3n) .book-cover-photo{object-position:70% 50%}
  body #hero-greet:focus-visible,body #login-greet:focus-visible{outline:3px solid #365b78!important;outline-offset:3px}
 }
 @media(max-width:360px){body.auth-gated #auth-dialog #login-lumi-note{font-size:10px!important}body .hero-art .lumi-reaction-message{font-size:10px!important;right:96px!important}}
+
+/* A compact feedback companion leaves answer options and the next action prominent. */
+body #lesson-dialog .quiz-companion{display:flex;align-items:center;gap:10px;min-height:58px;margin:0 0 12px;padding:0 12px;border-radius:15px;background:#edf1f8;color:#4e5973}
+body #lesson-dialog .quiz-companion .character-art{width:58px;height:58px;flex:0 0 58px;overflow:visible}
+body #lesson-dialog .quiz-companion span{font-size:12px;font-weight:700;line-height:1.45}
+body #lesson-dialog .quiz-companion[data-lumi-outcome=correct]{background:#e8f2dc;color:#3c5e30}
+body #lesson-dialog .quiz-companion[data-lumi-outcome=retry]{background:#fbefda;color:#785627}
+body #lesson-dialog .result>.character-art{width:126px!important;height:126px!important;margin:4px auto 8px;display:block;overflow:visible}
+body .adventure-feedback>.character-art{width:76px!important;height:84px!important;flex:0 0 76px;overflow:visible}
+body .adventure-result>.character-art{width:132px!important;height:132px!important;overflow:visible}
+@media(max-width:700px){body #lesson-dialog .quiz-companion{min-height:50px;margin-bottom:8px;padding:0 8px;gap:7px}body #lesson-dialog .quiz-companion .character-art{width:50px;height:50px;flex-basis:50px}body #lesson-dialog .quiz-companion span{font-size:11px}body #lesson-dialog .result>.character-art{width:112px!important;height:112px!important}body .adventure-feedback>.character-art{width:60px!important;height:70px!important;flex-basis:60px}}
+@media(max-width:700px){
+ body #lesson-dialog{width:calc(100% - 20px)!important;max-width:540px!important;max-height:calc(100dvh - 20px)!important;padding:0!important;border:0!important;box-sizing:border-box!important;overflow-x:hidden!important}
+ body #lesson-dialog .lesson-shell{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;padding:22px 18px!important}
+ body #lesson-dialog #quiz-content,body #lesson-dialog .quiz-bottom{min-width:0!important;max-width:100%!important}
+ body #lesson-dialog .answer-options{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;min-width:0!important}
+ body #lesson-dialog .answer-option{min-width:0!important;padding:13px 9px!important;font-size:13px!important;overflow-wrap:anywhere!important;gap:7px!important}
+ body #lesson-dialog .prompt-word{min-width:0!important;padding:18px!important;gap:8px!important}body #lesson-dialog .prompt-word strong{font-size:28px!important;overflow-wrap:anywhere!important}
+ body #lesson-dialog .quiz-bottom{gap:12px!important;flex-wrap:wrap!important}body #lesson-dialog #feedback{overflow-wrap:anywhere!important}
+}

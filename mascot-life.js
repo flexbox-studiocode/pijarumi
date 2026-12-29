@@ -4,7 +4,7 @@
     const actors=new Set(),visible=new Set(),reactions=new Map(),frames=new Map(),turns=new WeakMap();
     const media=win.matchMedia('(prefers-reduced-motion: reduce)');
     const reduced=()=>media.matches||doc.documentElement.dataset.pijarumiMotion==='reduce';
-    const eligible=el=>el.matches?.('.character-art')&&!el.closest('.adventure-card,.cast-member')&&el.closest('.hero-art,.companion-stage,.adventure-home,.reader-character,.dialogue-stage,.story-scene,.login-companion');
+    const eligible=el=>el.matches?.('.character-art')&&!el.closest('.adventure-card,.cast-member')&&el.closest('.hero-art,.companion-stage,.adventure-home,.reader-character,.dialogue-stage,.story-scene,.login-companion,.quiz-companion,.adventure-feedback,.adventure-result,.result');
     function clearReaction(button){win.clearTimeout(reactions.get(button));if(frames.has(button))win.cancelAnimationFrame(frames.get(button));reactions.delete(button);frames.delete(button);button.classList.remove('is-waving','is-curious');delete button.dataset.lumiReaction;}
     function sync(){const dialogs=[...doc.querySelectorAll('dialog[open]')],top=dialogs[dialogs.length-1];const allowed=!doc.hidden&&!reduced();for(const el of actors)el.dataset.alive=String(allowed&&visible.has(el)&&el.isConnected&&(!top||top.contains(el)));for(const button of new Set([...reactions.keys(),...frames.keys()])){const actor=button.querySelector('.character-art');if(!allowed||!button.isConnected||actor?.dataset.alive!=='true')clearReaction(button);}}
     const observer=win.IntersectionObserver?new win.IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting&&entry.intersectionRatio>0)visible.add(entry.target);else visible.delete(entry.target);}sync();},{threshold:[0,.15]}):null;
