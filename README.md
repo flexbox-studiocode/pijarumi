@@ -43,7 +43,7 @@ git push personal main
 
 ## Buku materi dan game
 
-Menu **Buku** memuat 8 buku saku A1 / 24 halaman: sapaan, perkenalan, warna, angka, makanan, kata ganti, to be, serta a/an dan bentuk jamak. Materi ditulis untuk Pijarumi. Tiap buku memiliki contoh, terjemahan, tips, pencarian/kategori, tombol pengucapan, dan pilihan memperbesar teks. Buku dibaca di aplikasi, bukan berkas PDF.
+Menu **Buku** memuat 32 buku saku / 96 halaman: 8 buku dasar A1 dan 24 buku berjenjang dari SD 1–3 sampai kuliah. Materi ditulis untuk Pijarumi. Tiap buku memiliki contoh, terjemahan, tips, pencarian/kategori, tombol pengucapan, dan pilihan memperbesar teks. Buku dibaca di aplikasi, bukan berkas PDF.
 
 Penanda halaman dan tanda selesai disimpan **per akun di perangkat ini**; belum disinkronkan lintas perangkat. Pengucapan bergantung pada suara Inggris yang tersedia di perangkat. Materi dan game masuk cache offline setelah pemuatan awal aplikasi berhasil.
 
@@ -52,7 +52,7 @@ Menu **Main** berisi dua game tanpa batas waktu, masing-masing dengan 5 topik:
 - **Cocok Kata**: 4 pasangan Inggris–Indonesia; pilihan diacak, jawaban salah dapat dicoba lagi, hasil menampilkan jumlah percobaan.
 - **Susun Kalimat**: 3 kalimat per ronde; ketuk potongan kata, hapus atau susun ulang, periksa jawaban, lalu lanjut. Ada tautan kembali ke materi topik yang dipilih.
 
-Jumlah ronde selesai tersimpan per akun di perangkat. Game latihan bebas tidak menambah XP atau membuka urutan pelajaran; progres pelajaran dan sinkronisasi yang sudah ada tetap terpisah. Navigasi HP: Belajar, Buku, Main, Koleksi, Akun. Pencapaian tersedia lewat kartu target harian di beranda.
+Jumlah ronde selesai tersimpan per akun di perangkat. Game latihan bebas tidak menambah XP atau membuka urutan pelajaran; progres pelajaran dan sinkronisasi yang sudah ada tetap terpisah. Navigasi HP menyediakan Belajar, Petualangan, Buku, dan Game; akun dibuka dari tombol profil. Pencapaian tersedia lewat kartu target harian di beranda.
 
 ## Kelas dan ruang guru
 
@@ -163,3 +163,7 @@ Pendaftaran mengirim permintaan Supabase signUp dengan emailRedirectTo menuju al
 Alur daftar menampilkan tiga langkah, alamat tujuan, tombol Buka Gmail, panduan Spam/Promosi, koreksi alamat, serta kirim ulang dengan jeda 60 detik yang terlihat. Alamat yang menunggu disimpan sementara di sessionStorage tab selama maksimal 30 menit, tanpa kata sandi atau token. Penyimpanan itu hanya memulihkan tampilan verifikasi dan tidak membuka akses. Email lain selain Gmail tetap didukung. Akun yang sudah aktif tidak dipaksa mendaftar ulang: gunakan Masuk atau Lupa kata sandi.
 
 Pengujian menggunakan klien auth tiruan untuk menguji redirect signup/resend, pemblokiran akun belum terverifikasi, cooldown, pemulihan langkah setelah refresh, serta pembersihan data saat berhasil masuk. Pemeriksaan konfigurasi SMTP bukan bukti email telah tiba di inbox Gmail; pengiriman dan penerimaan sungguhan perlu pendaftaran baru dengan alamat milik pengguna.
+
+## Audit fungsi dan email
+
+Lihat [catatan audit 29 Desember 2026](docs/audit-2026-12-29.md) untuk perbaikan, hasil pengujian, dan batas verifikasi email. Template Supabase merupakan pengaturan backend tersendiri; melakukan git push tidak mengubah nama pengirim SMTP.
