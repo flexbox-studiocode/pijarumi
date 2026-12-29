@@ -70,7 +70,7 @@
   $('#reader-dialog').addEventListener('close',()=>{reading=null;if('speechSynthesis' in window)window.speechSynthesis.cancel();});
   $('#game-topic').innerHTML=topics.map((topic,i)=>`<option value="${i}">${escape(topic.name)}</option>`).join('');
   function startGame(type){
-    const topic=Number($('#game-topic').value)||0;
+    const selected=Number($('#game-topic').value),topic=Number.isInteger(selected)&&selected>=0&&selected<topics.length?selected:0;
     game={type,topic,finished:false,message:'',attempts:0,round:0,chosen:[],checked:false};
     if(type==='match')game.match=play.createMatch(topics[topic].pairs);
     else game.tokens=play.shuffle(topics[topic].sentences[0].words.map((word,id)=>({word,id})));
