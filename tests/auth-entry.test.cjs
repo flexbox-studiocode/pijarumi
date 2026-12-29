@@ -133,3 +133,9 @@ test('rate-limited verification requests start a cooldown instead of hammering t
  let now=100000;const a=app({clock:()=>now,resendError:{code:'over_email_send_rate_limit',status:429}});a.element('#switch-auth').events.click();a.element('#auth-email').value='a@gmail.com';a.element('#auth-password').value='test-password';await a.element('#auth-form').events.submit({preventDefault(){}});now+=61000;
  await a.element('#resend-verification').events.click();await a.element('#resend-verification').events.click();assert.equal(a.requests.filter(r=>r.kind==='resend').length,1);assert.equal(a.element('#resend-verification').disabled,true);assert.match(a.element('#auth-message').textContent,/Tunggu|Batas/);a.element('#verification-login').events.click();
 });
+
+test('expired account links display a useful recovery action without opening learning',()=>{
+ for(const href of ['https://example.com/#error=access_denied&error_code=otp_expired','https://example.com/?error=access_denied&error_description=private']){
+ const a=app({href});assert.equal(a.gated(),true);assert.match(a.element('#auth-message').textContent,/kedaluwarsa/);assert.doesNotMatch(a.element('#auth-message').textContent,/private/);
+ }
+});
