@@ -118,3 +118,8 @@ test('verification recovery preserves email and never automatically sends a pass
 test('missing and failed cloud initialization keeps a visible disabled login gate',()=>{
  for(const options of [{noSDK:true},{initError:true}]){const a=app(options);assert.equal(a.gated(),true);assert.equal(a.element('#auth-dialog').open,true);assert.equal(a.element('#auth-submit').disabled,true);assert.match(a.element('#auth-message').textContent,/belum tersedia/);}
 });
+
+test('empty signup responses never announce a successful email request',async()=>{
+ const a=app({emptySignup:true});a.element('#switch-auth').events.click();a.element('#auth-email').value='a@gmail.com';a.element('#auth-password').value='test-password';await a.element('#auth-form').events.submit({preventDefault(){}});
+ assert.equal(a.storage.size,0);assert.equal(a.gated(),true);assert.match(a.element('#auth-message').textContent,/gagal memproses/);assert.doesNotMatch(a.element('#auth-content').innerHTML,/Verifikasi emailmu dulu/);
+});
