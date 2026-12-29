@@ -128,3 +128,8 @@ test('repeat password reset submissions send only one request per minute',async(
  let now=100000;const a=app({clock:()=>now});a.element('#forgot-password').events.click();a.element('#auth-email').value='a@gmail.com';
  const submit=()=>a.element('#auth-form').events.submit({preventDefault(){}});await submit();await submit();assert.equal(a.requests.length,1);assert.match(a.element('#auth-message').textContent,/satu menit/);now+=61000;await submit();assert.equal(a.requests.length,2);
 });
+
+test('rate-limited verification requests start a cooldown instead of hammering the provider',async()=>{
+ let now=100000;const a=app({clock:()=>now,resendError:{code:'over_email_send_rate_limit',status:429}});a.element('#switch-auth').events.click();a.element('#auth-email').value='a@gmail.com';a.element('#auth-password').value='test-password';await a.element('#auth-form').events.submit({preventDefault(){}});now+=61000;
+ await a.element('#resend-verification').events.click();await a.element('#resend-verification').events.click();assert.equal(a.requests.filter(r=>r.kind==='resend').length,1);assert.equal(a.element('#resend-verification').disabled,true);assert.match(a.element('#auth-message').textContent,/Tunggu|Batas/);a.element('#verification-login').events.click();
+});
