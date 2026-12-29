@@ -74,3 +74,23 @@ body .character-art,body .character-art *{animation:none!important}
 @media(prefers-reduced-motion:reduce){body *,body *::before,body *::after{animation:none!important;transition:none!important}html body .page.active,html body dialog[open],html body .native-tap,:root :is(#belajar,#petualangan,#adventure-dialog) .character-art *{animation:none!important}}
 html[data-pijarumi-motion=reduce] body *,html[data-pijarumi-motion=reduce] body *::before,html[data-pijarumi-motion=reduce] body *::after{animation:none!important;transition:none!important}
 html[data-pijarumi-motion=reduce] .page.active,html[data-pijarumi-motion=reduce] dialog[open],html[data-pijarumi-motion=reduce] .native-tap,html[data-pijarumi-motion=reduce] :is(#belajar,#petualangan,#adventure-dialog) .character-art *{animation:none!important}
+
+/* Small, transform-only gestures; no particles, video, or animation loop in JS. */
+.character-art .mascot-gaze{transform-box:fill-box;transform-origin:center}
+body .character-art[data-alive=true] .mascot-gaze{animation:life-look 9s ease-in-out infinite!important}
+body .character-art[data-alive=true] .character-shadow{animation:life-shadow 5.6s ease-in-out infinite!important;transform-origin:104px 193px}
+body .character-art[data-alive=true] .mascot-wing-left{animation:life-left-wing 2.4s ease-in-out infinite!important}
+body .character-art[data-alive=true] .mascot-wing-right{animation:life-right-wing 2.4s ease-in-out infinite!important}
+body .is-waving .character-art[data-alive=true] .mascot-wave-arm{animation:life-wave 1.2s ease-in-out 1!important}
+body .is-waving .character-art[data-alive=true] .character-body{animation:life-hello 1.2s cubic-bezier(.3,0,.3,1) 1!important}
+body .is-curious .character-art[data-alive=true] .character-body{animation:life-curious 1.2s ease-in-out 1!important}
+body .is-curious .character-art[data-alive=true] .mascot-gaze{animation:life-curious-eyes 1.2s ease-in-out 1!important}
+body .is-waving .character-art[data-alive=true] .mascot-glow{animation:life-hello-glow 1.2s ease-in-out 1!important}
+@keyframes life-look{0%,32%,48%,100%{transform:translateX(0)}36%,44%{transform:translateX(2px)}70%,78%{transform:translateX(-1.5px)}}
+@keyframes life-shadow{0%,100%{transform:scaleX(1);opacity:.09}50%{transform:scaleX(.88);opacity:.06}}
+@keyframes life-hello{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-5deg)}48%{transform:translateY(-3px) rotate(4deg)}72%{transform:translateY(-4px) rotate(-2deg)}}
+@keyframes life-curious{0%,100%{transform:rotate(0)}30%,65%{transform:rotate(8deg) translateY(-2px)}}
+@keyframes life-curious-eyes{0%,100%{transform:translate(0)}30%,65%{transform:translate(2px,-2px)}}
+@keyframes life-hello-glow{0%,100%{opacity:.8}30%,65%{opacity:1}}
+@media(prefers-reduced-motion:reduce){html body .character-art[data-alive=true] *{animation:none!important}}
+html[data-pijarumi-motion=reduce] body .character-art[data-alive=true] *{animation:none!important}

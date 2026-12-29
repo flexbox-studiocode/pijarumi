@@ -80,3 +80,15 @@ body .book-card:nth-child(3n) .book-cover-photo{object-position:70% 50%}
  body.auth-gated #auth-dialog #login-companion:not([hidden]){background:#e6eef7!important}body.auth-gated #auth-dialog .login-photo:after{background:linear-gradient(90deg,#e6eef7,transparent 35%)!important}body.auth-gated #auth-dialog #login-lumi-note{color:#3c5670!important}body #auth-content .auth-entry-options{background:#eaf0f7!important}body #auth-content .auth-entry-options button[aria-pressed=true]{color:#305572!important;border-color:#c5d5e4!important}body.auth-gated #auth-dialog #auth-submit{background:#365b78!important;border-color:#365b78!important}
 }
 @media(max-width:360px){body .hero .hero-copy{padding:18px!important;column-gap:6px}body .hero .hero-copy h2{font-size:26px!important}body .hero .primary{font-size:10px!important;padding:10px!important}body .hero .lesson-facts{font-size:9px!important}body .book-card .book-cover strong{font-size:20px!important}}
+
+/* Give Lumi room to be recognised and tapped without enlarging the page. */
+@media(max-width:700px){
+ body .hero .hero-art #hero-greet{width:74px!important;height:74px!important;right:13px!important;bottom:10px!important;border:1px solid #fff9ed!important;touch-action:manipulation}
+ body .hero .hero-art #hero-greet .character-art{width:68px!important;height:68px!important;max-width:68px!important}
+ body .hero-art .lumi-reaction-message{left:12px!important;right:98px!important;top:12px!important;bottom:auto!important;max-width:210px!important;background:#fffaf2f5!important;border-color:#e5decf!important;font-size:11px!important;pointer-events:none}
+ body.auth-gated #auth-dialog #login-greet{width:58px!important;height:65px!important;flex-basis:58px!important}
+ body.auth-gated #auth-dialog #login-lumi-art,body.auth-gated #auth-dialog #login-lumi-art .character-art{width:65px!important;height:65px!important}
+ body.auth-gated #auth-dialog #login-lumi-note{min-width:0!important;font-size:11px!important}
+ body #hero-greet:focus-visible,body #login-greet:focus-visible{outline:3px solid #365b78!important;outline-offset:3px}
+}
+@media(max-width:360px){body.auth-gated #auth-dialog #login-lumi-note{font-size:10px!important}body .hero-art .lumi-reaction-message{font-size:10px!important;right:96px!important}}
