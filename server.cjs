@@ -11,7 +11,7 @@ function createServer(){return http.createServer((req,res)=>{
   const file=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));
   if(!file.startsWith(root+path.sep)){res.writeHead(403).end('Forbidden');return;}
   if(!publicFiles.has(path.relative(root,file).split(path.sep).join('/'))){res.writeHead(404).end('Not found');return;}
-  fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end('Not found');return;}res.writeHead(200,{'Content-Type':types[path.extname(file)],'Cache-Control':'no-cache'});res.end(data);});
+  fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end('Not found');return;}res.writeHead(200,{'Content-Type':types[path.extname(file)],'Cache-Control':'no-cache','Content-Length':data.length});res.end(req.method==='HEAD'?undefined:data);});
 });}
 module.exports={createServer};
 if(require.main===module)createServer().listen(port,'127.0.0.1',()=>console.log(`Pijarumi siap: http://127.0.0.1:${port}`));
