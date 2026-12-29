@@ -223,5 +223,16 @@
     });
   }
   window.pijarumiAuth={getClient:()=>client,getUser:()=>mode==='recovery'?null:user};
+  document.addEventListener?.('visibilitychange',()=>{
+    if(!document.hidden)return;
+    const input=document.querySelector('#auth-password'),button=document.querySelector('#toggle-password');
+    if(input){input.type='password';if(button){button.textContent='Lihat';button.setAttribute('aria-label','Tampilkan kata sandi');}}
+  });
   renderAuth();updateProfile();updateAccess();
+  const callback=new URL(location.href),fragment=new URLSearchParams(callback.hash.slice(1));
+  if(callback.searchParams.has('error')||fragment.has('error')){
+    message('Tautan akun tidak berlaku atau sudah kedaluwarsa. Minta tautan baru melalui kirim ulang verifikasi atau Lupa kata sandi.',true);
+    for(const key of ['error','error_code','error_description']){callback.searchParams.delete(key);fragment.delete(key);}
+    callback.hash=fragment.toString();window.history?.replaceState(null,'',callback.href);
+  }
 })();
