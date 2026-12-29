@@ -123,3 +123,8 @@ test('empty signup responses never announce a successful email request',async()=
  const a=app({emptySignup:true});a.element('#switch-auth').events.click();a.element('#auth-email').value='a@gmail.com';a.element('#auth-password').value='test-password';await a.element('#auth-form').events.submit({preventDefault(){}});
  assert.equal(a.storage.size,0);assert.equal(a.gated(),true);assert.match(a.element('#auth-message').textContent,/gagal memproses/);assert.doesNotMatch(a.element('#auth-content').innerHTML,/Verifikasi emailmu dulu/);
 });
+
+test('repeat password reset submissions send only one request per minute',async()=>{
+ let now=100000;const a=app({clock:()=>now});a.element('#forgot-password').events.click();a.element('#auth-email').value='a@gmail.com';
+ const submit=()=>a.element('#auth-form').events.submit({preventDefault(){}});await submit();await submit();assert.equal(a.requests.length,1);assert.match(a.element('#auth-message').textContent,/satu menit/);now+=61000;await submit();assert.equal(a.requests.length,2);
+});
