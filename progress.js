@@ -50,7 +50,7 @@
       const saved=storage.getItem(PREFIX+account);if(saved)return merge(JSON.parse(saved));
       if(account==='guest'){
         const old=validSummary(JSON.parse(storage.getItem('pijarumi-progress-v1')));
-        if(old.xp||old.completed.length){const ledger={version:VERSION,events:[{id:root.crypto.randomUUID(),kind:'import',snapshot:old}]};save(account,ledger,storage);return ledger;}
+        if(old.xp||old.completed.length){const ledger={version:VERSION,events:[{id:root.crypto.randomUUID(),kind:'import',snapshot:old}]};try{save(account,ledger,storage);}catch{/* Preserve readable legacy progress when storage is full. */}return ledger;}
       }
     }catch{}
     return empty();
