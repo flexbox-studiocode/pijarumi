@@ -31,3 +31,7 @@ test('a university book opens through the real reader and saves page progress',(
   const saved=JSON.parse(app.storage.get('pijarumi-library-v1:guest'));
   assert.equal(saved.positions['uni-data'],1);
 });
+
+test('reader continues with its open edition while the catalogue receives an update',()=>{
+ const catalogue=structuredClone(content),a=libraryApp({}, {content:catalogue});a.openBook('greetings');const original=catalogue.books[0].pages[1].title;catalogue.books[0].pages[1].title='Updated heading';a.el('#reader-next').events.click();assert.equal(a.el('#reader-title').textContent,original);a.el('#reader-dialog').close();a.openBook('greetings');assert.equal(a.el('#reader-title').textContent,'Updated heading');
+});
