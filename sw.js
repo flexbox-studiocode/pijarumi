@@ -17,7 +17,7 @@ self.addEventListener('fetch',event=>{
   }
   if(['./audio/lumi-loop.mp3','./audio/tap.mp3'].includes(relative)){
     if(event.request.headers?.has('range'))return;
-    event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{if(response.ok){const saved=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,saved)).catch(()=>{}));}return response;})));return;
+    event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{if(response.status===200){const saved=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,saved)).catch(()=>{}));}return response;})));return;
   }
   if(!FILES.includes(relative))return;
   event.respondWith(caches.match(event.request,{ignoreSearch:true}).then(cached=>cached||fetch(event.request)));
