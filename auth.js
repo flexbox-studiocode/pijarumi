@@ -201,7 +201,7 @@
       if(syncAgain){syncAgain=false;if(user)queueMicrotask(()=>sync());}
     }
   }
-  document.querySelectorAll('[data-account]').forEach(button=>button.addEventListener('click',()=>{mode='login';renderAuth();dialog.showModal();}));
+  document.querySelectorAll('[data-account]').forEach(button=>button.addEventListener('click',()=>{if(busy)return;mode='login';renderAuth();if(!dialog.open)dialog.showModal();}));
   dialog.addEventListener('cancel',event=>{if(document.body.classList.contains('auth-gated'))event.preventDefault();});
   // Password fields leave the DOM immediately when the dialog is dismissed.
   dialog.addEventListener('close',()=>{content.querySelectorAll('input').forEach(input=>{input.value='';});});
