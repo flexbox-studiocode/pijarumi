@@ -67,3 +67,8 @@ test('stop speech clears the speaking pose and unavailable audio leaves reading 
 });
 
 test('graded book practice opens the matching advanced lesson and ignores unknown ids',()=>{const app=adventureHarness();app.openPractice('uni-data');assert.equal(app.element('#adventure-dialog').open,true);assert.equal(app.element('#adventure-title').textContent,'Kuliah · Membaca data dan membatasi klaim');assert.ok(app.element('#adventure-body').innerHTML.includes('40%'));app.openPractice('missing');assert.equal(app.element('#adventure-title').textContent,'Kuliah · Membaca data dan membatasi klaim');});
+
+test('passing decisions reject impossible totals and out-of-range scores',()=>{
+ for(const [score,total] of [[999,3],[1,0],[0,0],[2,-1],[3,2.5],[NaN,3]])assert.equal(core.passed(score,total),false);
+ assert.equal(core.passed(2,3),true);assert.equal(core.passed(3,5),false);assert.equal(core.passed(4,5),true);
+});
