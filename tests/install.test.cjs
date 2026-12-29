@@ -31,3 +31,9 @@ test('rejected native installation falls back to help and can be retried',async(
  const a=app();a.events.beforeinstallprompt({preventDefault(){},prompt:async()=>{throw Error('not available');}});
  await a.element('#login-install-button').events.click();assert.equal(a.element('#install-dialog').open,true);assert.match(a.element('#install-instructions').innerHTML,/Android/);
 });
+
+test('concurrent install taps share one pending browser prompt',async()=>{
+ const a=app();let resolve,count=0;const pending=new Promise(r=>{resolve=r;});
+ a.events.beforeinstallprompt({preventDefault(){},prompt:()=>{count++;return pending;},userChoice:Promise.resolve({outcome:'dismissed'})});
+ const first=a.element('#login-install-button').events.click();await a.element('#install-button').events.click();assert.equal(count,1);assert.equal(a.element('#install-dialog').open,false);resolve();await first;
+});
