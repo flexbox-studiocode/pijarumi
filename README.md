@@ -171,3 +171,9 @@ Lihat [catatan audit 29 Desember 2026](docs/audit-2026-12-29.md) untuk perbaikan
 ## Login siswa, guru, dan Google
 
 Halaman masuk memiliki pilihan Siswa/Guru serta tombol Masuk dengan Google. Guru tetap harus disetujui melalui peran server; pilihan login tidak memberikan izin admin. Panel akun dapat mengganti ruang belajar dan ruang guru. Integrasi Google memerlukan pengaturan provider oleh pemilik sebelum dapat dipakai. Lihat [panduan aktivasi dan batas peran](docs/google-and-teacher-login.md).
+
+## Dongeng dan bioskop
+
+Bioskop dongeng tersedia dari beranda dan Petualangan. Tiga fabel tradisional ditulis ulang untuk anak: Kelinci dan Kura-kura, Singa dan Tikus, serta Semut dan Belalang. Setiap film animasi interaktif memiliki lima adegan, teks Inggris–Indonesia, narasi perangkat opsional, putar/jeda, pemilih adegan, dan layar penuh. Film memerlukan satu ketukan untuk mulai; halaman tersembunyi atau ditutup menghentikan pemutaran. Mode gerak terbatas menampilkan pose statis dengan teks lengkap. Total katalog menjadi 57 kegiatan termasuk 9 dongeng, dengan 213 soal pemahaman. Film tidak menambah XP sendiri; Baca & latihan memakai penyimpanan progres dongeng yang sudah ada.
+
+Animasi SVG disimpan lokal dan masuk cache aplikasi. Narasi mengikuti ketersediaan suara perangkat dan tidak merekam mikrofon. Saat dilanjutkan dari jeda, narasi mengulang kalimat pada adegan tersebut agar tetap utuh. Musik baru yang diminta pada rilis ini belum dipasang karena pengunduhan hasil Sound gagal; musik yang telah ada tetap tersedia melalui pengaturan suara.

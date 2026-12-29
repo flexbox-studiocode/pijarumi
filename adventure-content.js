@@ -1,5 +1,5 @@
 /* Original Pijarumi material. School stages are learning guides, not certification. */
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./curriculum-content.js'));else root.PijarumiAdventureContent=factory(root.PijarumiCurriculum);})(typeof globalThis!=='undefined'?globalThis:this,(curriculum)=>{
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./curriculum-content.js'),require('./fable-content.js'));else root.PijarumiAdventureContent=factory(root.PijarumiCurriculum,root.PijarumiFables);})(typeof globalThis!=='undefined'?globalThis:this,(curriculum,fables)=>{
 'use strict';
 const data={
   "characters": [
@@ -1815,5 +1815,6 @@ const data={
 };
 for(const stage of curriculum.stages){const rank=data.levels.find(r=>r.id===stage.level);rank.name+=' · '+stage.stage;rank.tag=stage.tag;rank.description=stage.tag+'. Pilih sesuai bekalmu; jenjang ini panduan belajar, bukan sertifikasi atau pengganti kurikulum sekolah.';}
 data.lessons=data.levels.flatMap(rank=>[...data.lessons.filter(l=>l.level===rank.id),...curriculum.lessons.filter(l=>l.level===rank.id)]);
+data.stories.push(...fables.stories);
 return data;
 });

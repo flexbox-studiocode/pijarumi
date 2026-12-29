@@ -3,10 +3,10 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const curriculum=require('../curriculum-content.js'),core=require('../adventure-core.js');
 test('deferred browser scripts expose graded books and assessed modules without CommonJS',()=>{
   const context=vm.createContext({});
-  for(const file of ['curriculum-content.js','learning-content.js','adventure-content.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),context);
+  for(const file of ['curriculum-content.js','learning-content.js','fable-content.js','adventure-content.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),context);
   const books=context.PijarumiContent.books,content=context.PijarumiAdventureContent;
   assert.equal(books.length,32);assert.equal(content.lessons.length,42);
-  assert.equal(core.items(content).reduce((sum,item)=>sum+item.questions.length,0),204);
+  assert.equal(core.items(content).reduce((sum,item)=>sum+item.questions.length,0),213);
   assert.equal(new Set(books.map(b=>b.id)).size,books.length);
   for(const stage of curriculum.stages){
     const graded=books.filter(b=>b.stage===stage.stage);assert.equal(graded.length,4);
