@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 function app(options={}){
-  const elements=new Map(),classes=new Set(['auth-gated']),requests=[];let account='guest',onAuth;
+  const elements=new Map(),classes=new Set(['auth-gated']),requests=[],switches=[];let account='guest',onAuth;
   const element=selector=>{
     if(elements.has(selector))return elements.get(selector);
     const el={open:false,value:'',innerHTML:'',textContent:'',disabled:false,events:{},classList:{toggle(){}},addEventListener(name,fn){this.events[name]=fn;},setAttribute(){},querySelectorAll:()=>[],showModal(){this.open=true;},close(){this.open=false;this.events.close?.();}};
@@ -12,6 +12,7 @@ function app(options={}){
   };
   const query={select(){return this;},eq(){return this;},order(){return this;},range:async()=>({data:[],error:null})};
   const auth={
+    signInWithOAuth:async args=>{requests.push({kind:'google',...args});return options.oauthResult||{data:{url:'https://accounts.google.com/'},error:null};},
     onAuthStateChange:fn=>{onAuth=fn;},
     signUp:async(args)=>{requests.push({kind:'signup',...args});if(options.signupSession)onAuth('SIGNED_IN',options.signupSession);return {data:{user:options.emptySignup?null:(options.signupUser||options.signupSession?.user||{id:'new-user',identities:[{provider:'email'}]}),session:options.signupSession||null},error:options.signupError||null};},
     resend:async(args)=>{requests.push({kind:'resend',...args});return {error:options.resendError||null};},
@@ -19,10 +20,10 @@ function app(options={}){
     signInWithPassword:async()=>options.loginResult||({data:{session:null},error:{code:'email_not_confirmed'}}),
     resetPasswordForEmail:async(email,opts)=>{requests.push({email,...opts});return {error:null};}
   };
-  const context={console,URL,URLSearchParams,navigator:{onLine:true},location:{href:options.href||'https://example.com/pijarumi/?source=installed'},setTimeout,clearTimeout,queueMicrotask,document:{body:{classList:{contains:c=>classes.has(c),toggle:(c,on)=>on?classes.add(c):classes.delete(c)}},querySelector:element,querySelectorAll:()=>[]},window:{PIJARUMI_CONFIG:{supabaseUrl:'https://test.supabase.co',supabasePublishableKey:'public-test-key'},PijarumiSupabase:options.noSDK?null:{createClient:()=>{if(options.initError)throw Error('SDK unavailable');return {auth,from:()=>query};}},pijarumi:{getAccount:()=>account,switchAccount:id=>{account=id;},getLedger:()=>({events:[]}),mergeCloud(){},notify(){}},addEventListener(){}}};
+  const context={console,URL,URLSearchParams,fetch:async()=>{if(options.settingsFailure)throw Error('network');return {ok:true,json:async()=>({external:{google:options.googleEnabled===true}})};},navigator:{onLine:true},location:{href:options.href||'https://example.com/pijarumi/?source=installed'},setTimeout,clearTimeout,queueMicrotask,document:{body:{classList:{contains:c=>classes.has(c),toggle:(c,on)=>on?classes.add(c):classes.delete(c)}},querySelector:element,querySelectorAll:()=>[]},window:{PIJARUMI_CONFIG:{supabaseUrl:'https://test.supabase.co',supabasePublishableKey:'public-test-key'},PijarumiSupabase:options.noSDK?null:{createClient:()=>{if(options.initError)throw Error('SDK unavailable');return {auth,from:()=>query};}},pijarumi:{getAccount:()=>account,switchAccount:(id,carry)=>{switches.push({id,carry});account=id;},getLedger:()=>({events:[]}),mergeCloud(){},notify(){}},addEventListener(){}}};
   const storage=options.storage||new Map();context.sessionStorage={getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)};if(options.clock)context.Date={now:options.clock};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../auth.js'),'utf8'),context);
-  return {element,requests,storage,context,gated:()=>classes.has('auth-gated'),emit:async(event,session)=>{onAuth(event,session);await new Promise(resolve=>setTimeout(resolve,10));}};
+  return {element,requests,storage,switches,context,gated:()=>classes.has('auth-gated'),emit:async(event,session)=>{onAuth(event,session);await new Promise(resolve=>setTimeout(resolve,10));}};
 }
 test('logged-out visitors see login first and cannot dismiss it with Escape',()=>{
   const a=app();assert.equal(a.gated(),true);assert.equal(a.element('#auth-dialog').open,true);
@@ -138,4 +139,38 @@ test('expired account links display a useful recovery action without opening lea
  for(const href of ['https://example.com/#error=access_denied&error_code=otp_expired','https://example.com/?error=access_denied&error_description=private']){
  const a=app({href});assert.equal(a.gated(),true);assert.match(a.element('#auth-message').textContent,/kedaluwarsa/);assert.doesNotMatch(a.element('#auth-message').textContent,/private/);
  }
+});
+
+test('entry selector defaults to student and teacher selection persists without granting account access',()=>{
+ const a=app();assert.equal(a.context.window.pijarumiAuth.getEntryRole(),'student');a.element('#auth-email').value='teacher@example.com';a.element('#auth-teacher').events.click();
+ assert.equal(a.context.window.pijarumiAuth.getEntryRole(),'teacher');assert.equal(a.element('#auth-email').value,'teacher@example.com');assert.match(a.element('#auth-content').innerHTML,/Akses guru harus diaktifkan/);assert.equal(a.gated(),true);assert.equal(a.context.window.pijarumiAuth.getUser(),null);
+ const restored=app({storage:a.storage});assert.equal(restored.context.window.pijarumiAuth.getEntryRole(),'teacher');assert.equal(restored.gated(),true);
+});
+test('Google action uses the chosen workspace and only profile identity scopes',async()=>{
+ const a=app({googleEnabled:true});a.element('#auth-teacher').events.click();a.element('#auth-password').value='never-store-this';a.element('#import-guest').checked=true;await a.element('#google-signin').events.click();
+ const request=a.requests.find(r=>r.kind==='google');assert.equal(request.provider,'google');assert.equal(request.options.redirectTo,'https://example.com/pijarumi/');assert.equal(request.options.scopes,'openid email profile');assert.equal(request.options.queryParams.prompt,'select_account');assert.equal(a.element('#auth-password').value,'');assert.equal(a.gated(),true);assert.doesNotMatch([...a.storage.values()].join(''),/never-store-this/);
+});
+test('disabled Google provider leaves email login available without a broken redirect',async()=>{
+ const a=app();await a.element('#google-signin').events.click();assert.equal(a.requests.length,0);assert.match(a.element('#auth-message').textContent,/Google belum diaktifkan/);assert.equal(a.element('#auth-submit').disabled,false);assert.equal(a.element('#google-signin').disabled,false);assert.equal(a.gated(),true);
+});
+test('offline and failed Google checks do not create a session or leave the form busy',async()=>{
+ for(const settingsFailure of [true,false]){const a=app({settingsFailure,googleEnabled:true});if(!settingsFailure)a.context.navigator.onLine=false;await a.element('#google-signin').events.click();assert.equal(a.requests.length,0);assert.equal(a.gated(),true);assert.equal(a.element('#auth-submit').disabled,false);}
+});
+test('OAuth errors clear pending import intent and preserve email login',async()=>{
+ const a=app({googleEnabled:true,oauthResult:{error:{code:'provider_disabled'}}});await a.element('#google-signin').events.click();assert.equal(a.storage.has('pijarumi-google-intent-v1'),false);assert.equal(a.element('#auth-submit').disabled,false);assert.equal(a.gated(),true);
+});
+test('verified teacher entry routes to the teacher workspace and refresh does not steal navigation',async()=>{
+ const a=app();a.element('#auth-teacher').events.click();const session={user:{id:'teacher',email_confirmed_at:'2026-12-29'}};await a.emit('SIGNED_IN',session);assert.equal(a.context.location.hash,'admin');a.context.location.hash='#materi';await a.emit('TOKEN_REFRESHED',session);assert.equal(a.context.location.hash,'#materi');a.element('#welcome-continue').events.click();
+});
+test('Google callback consumes workspace intent only once and never accepts expired intent',async()=>{
+ for(const expired of [false,true]){
+  const storage=new Map([['pijarumi-google-intent-v1',JSON.stringify({role:'teacher',carryGuest:true,createdAt:expired?1:Date.now()})]]);const a=app({storage});await a.emit('INITIAL_SESSION',{user:{id:'google-user',email_confirmed_at:'2026-12-29',app_metadata:{providers:['google']}}});assert.equal(storage.has('pijarumi-google-intent-v1'),false);assert.equal(a.context.window.pijarumiAuth.getEntryRole(),expired?'student':'teacher');assert.equal(a.switches[0].carry,!expired);assert.equal(a.gated(),false);
+ }
+});
+
+test('cancelled Google callbacks clear intent and offer a retry without granting access',()=>{
+ const storage=new Map([['pijarumi-google-intent-v1',JSON.stringify({createdAt:Date.now(),role:'teacher',carryGuest:true})]]);const a=app({storage,href:'https://example.com/#error=access_denied'});assert.equal(a.gated(),true);assert.match(a.element('#auth-message').textContent,/Google dibatalkan/);assert.equal(storage.has('pijarumi-google-intent-v1'),false);
+});
+test('student entry leaves a stale teacher URL without opening teacher controls',async()=>{
+ const a=app({href:'https://example.com/#admin'});a.context.location.hash='#admin';await a.emit('SIGNED_IN',{user:{id:'student',email_confirmed_at:'2026-12-29'}});assert.equal(a.context.location.hash,'belajar');a.element('#welcome-continue').events.click();
 });

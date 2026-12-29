@@ -46,3 +46,28 @@
 @media(max-width:360px){body.auth-gated #auth-dialog{padding-left:14px!important;padding-right:14px!important}body.auth-gated #auth-dialog .auth-form-column{padding:18px!important;border-radius:23px!important}body.auth-gated #auth-dialog #auth-content h2{font-size:24px!important}#login-greet{flex-basis:68px;width:68px;height:72px}#login-lumi-art,#login-lumi-art .character-art{width:75px;height:75px}#login-lumi-note{font-size:12px}body.auth-gated #auth-dialog #login-companion:not([hidden]){gap:9px;margin-bottom:18px;min-height:78px}}
 @media(prefers-reduced-motion:reduce){:root #auth-dialog #login-companion .character-art *{animation:none!important;transition:none!important}}
 html[data-pijarumi-motion=reduce] #auth-dialog #login-companion .character-art *{animation:none!important;transition:none!important}
+
+/* Entry choice changes the workspace; teacher permissions remain server-managed. */
+#auth-content .auth-entry-options{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:18px 0 15px;border:1px solid #e2e8dc;border-radius:16px;background:#f4f7ef}
+#auth-content .auth-entry-options button{display:flex;justify-content:center;align-items:center;gap:9px;min-height:44px;border:1px solid transparent;border-radius:11px;background:transparent;color:#60705b;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
+#auth-content .auth-entry-options button[aria-pressed=true]{background:#fff;border-color:#dbe5d4;color:#255944;box-shadow:0 2px 5px #213a2610}
+#auth-content .auth-entry-options svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#auth-content .teacher-entry-note{margin:-3px 0 15px;color:#627059;font-size:12px;line-height:1.6;text-align:left}
+#auth-content .google-signin{display:flex;align-items:center;justify-content:center;gap:12px;min-height:47px;border:1px solid #d9dfd4;border-radius:13px;background:#fff;color:#283b2d;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+#auth-content .google-signin:hover{background:#f7f9f4}#auth-content .google-signin:disabled{cursor:wait;opacity:.65}
+#auth-content .google-letter{font:bold 23px Arial,sans-serif;color:#4285f4}
+#auth-content .auth-email-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:#798372;font-size:11px}
+#auth-content .auth-email-divider:before,#auth-content .auth-email-divider:after{content:'';flex:1;height:1px;background:#e6eadf}
+#auth-content .auth-entry-options button:focus-visible,#auth-content .google-signin:focus-visible{outline:3px solid #a0b97e;outline-offset:3px}
+#auth-content .account-entry{font-size:13px;color:#537145}
+@media(max-width:700px){
+ body.auth-gated #auth-dialog #login-companion:not([hidden]){min-height:60px;margin-bottom:15px;padding-top:2px;padding-bottom:2px}
+ body.auth-gated #auth-dialog #login-greet{height:60px;flex-basis:64px;width:64px}
+ body.auth-gated #auth-dialog #login-lumi-art,body.auth-gated #auth-dialog #login-lumi-art .character-art{width:69px;height:69px}
+ body.auth-gated #auth-dialog #auth-content .auth-entry-options{margin:0 0 12px;padding:4px}
+ body.auth-gated #auth-dialog #auth-content .auth-entry-options button{min-height:43px;font-size:13px}
+ body.auth-gated #auth-dialog #auth-content .google-signin{min-height:46px;font-size:13px}
+ body.auth-gated #auth-dialog #auth-content .auth-email-divider{margin:13px 0}
+ body.auth-gated #auth-dialog #auth-content>p:not(.auth-note):not(.auth-privacy){margin-bottom:15px!important}
+ body.auth-gated #auth-dialog #auth-content .auth-note{margin-top:16px!important}
+}

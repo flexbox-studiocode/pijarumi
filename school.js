@@ -23,7 +23,7 @@
     if(!user||!client){status('Masuk akun untuk bergabung ke kelas.');return;}
     status('Memuat kelasmu…');
     try{
-      const role=await client.from('pijarumi_admins').select('user_id').eq('user_id',user.id).maybeSingle();if(role.error)throw role.error;if(token!==generation)return;isAdmin=Boolean(role.data);updateAccess();
+      const role=await client.from('pijarumi_admins').select('user_id').eq('user_id',user.id).maybeSingle();if(role.error)throw role.error;if(token!==generation)return;isAdmin=Boolean(role.data)&&window.pijarumiAuth?.getEntryRole?.()!=='student';updateAccess();
       await content();if(token!==generation)return;
       await myClasses();if(token!==generation)return;if(isAdmin){await teacherClasses();renderEditorOptions();}status('Pilih kelasmu atau bergabung dengan kode dari guru.');
     }catch(error){if(token===generation)status(fail(error),true);}

@@ -167,3 +167,7 @@ Pengujian menggunakan klien auth tiruan untuk menguji redirect signup/resend, pe
 ## Audit fungsi dan email
 
 Lihat [catatan audit 29 Desember 2026](docs/audit-2026-12-29.md) untuk perbaikan, hasil pengujian, dan batas verifikasi email. Template Supabase merupakan pengaturan backend tersendiri; melakukan git push tidak mengubah nama pengirim SMTP.
+
+## Login siswa, guru, dan Google
+
+Halaman masuk memiliki pilihan Siswa/Guru serta tombol Masuk dengan Google. Guru tetap harus disetujui melalui peran server; pilihan login tidak memberikan izin admin. Panel akun dapat mengganti ruang belajar dan ruang guru. Integrasi Google memerlukan pengaturan provider oleh pemilik sebelum dapat dipakai. Lihat [panduan aktivasi dan batas peran](docs/google-and-teacher-login.md).
