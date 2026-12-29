@@ -33,14 +33,14 @@
     if(!dialog.open)dialog.showModal();
   }
   buttons.forEach(button=>button.addEventListener('click',install));
-  document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click',()=>document.getElementById(button.dataset.close).close()));
+  document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click',()=>document.getElementById(button.dataset.close)?.close()));
   function updateConnection(){document.querySelector('#connection-status').hidden=navigator.onLine;}
   window.addEventListener('online',updateConnection);window.addEventListener('offline',updateConnection);
   window.matchMedia('(display-mode: standalone)').addEventListener?.('change',updateInstall);
   updateConnection();updateInstall();
   if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js').catch(()=>{
-      document.querySelector('.install-banner p').textContent='Belajar online tersedia. Penyimpanan materi offline belum aktif di browser ini.';
+      const note=document.querySelector('.install-banner p');if(note)note.textContent='Belajar online tersedia. Penyimpanan materi offline belum aktif di browser ini.';
     });
   }
 })();
