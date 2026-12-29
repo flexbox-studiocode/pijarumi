@@ -36,6 +36,7 @@
   document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click',()=>document.getElementById(button.dataset.close).close()));
   function updateConnection(){document.querySelector('#connection-status').hidden=navigator.onLine;}
   window.addEventListener('online',updateConnection);window.addEventListener('offline',updateConnection);
+  window.matchMedia('(display-mode: standalone)').addEventListener?.('change',updateInstall);
   updateConnection();updateInstall();
   if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js').catch(()=>{
